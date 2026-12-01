@@ -3,13 +3,13 @@
     "name": "Study Assets",
     "type": "folder",
     "fileId": "",
-    "size": 6228205764,
+    "size": 6236968376,
     "children": [
       {
         "name": "Biology",
         "type": "folder",
         "fileId": "",
-        "size": 692451052,
+        "size": 701213664,
         "children": [
           {
             "name": "Chapterwise PYQs",
@@ -121,7 +121,7 @@
             "name": "Notes and Mind maps",
             "type": "folder",
             "fileId": "",
-            "size": 101097649,
+            "size": 109245734,
             "children": [
               {
                 "name": "Biology - Important Diagrams.pdf",
@@ -159,11 +159,39 @@
                 "addedAt": "2026-09-23"
               },
               {
+                "name": "Biology Definitions .pdf",
+                "type": "file",
+                "fileId": "1mmAkQp1-MSKEKfbdx52m6NG9KFIXyGKX",
+                "size": 176388,
+                "addedAt": "2026-12-01"
+              },
+              {
                 "name": "Biology Revision Notes and mind maps.pdf",
                 "type": "file",
                 "fileId": "1_-qvej8zlXX3as3qUKn73wfecUz2Vq-i",
                 "size": 47124319,
                 "addedAt": "2026-09-23"
+              },
+              {
+                "name": "Formula Sheet __ Victory PRO 2027.pdf",
+                "type": "file",
+                "fileId": "1SMekNOGnJvO3jwnsabauZQqb3fCf9Q3f",
+                "size": 6719077,
+                "addedAt": "2026-12-01"
+              },
+              {
+                "name": "ICSE Biology Most Important Diagrams.pdf",
+                "type": "file",
+                "fileId": "1dleRVEtLwYrmonSGVI2j7VA0RAxQqaqi",
+                "size": 967141,
+                "addedAt": "2026-12-01"
+              },
+              {
+                "name": "X Bio Location.pdf",
+                "type": "file",
+                "fileId": "1fJ88Fjpd9fUHPE_gI36bG2XazPNxdGqR",
+                "size": 285479,
+                "addedAt": "2026-12-01"
               }
             ]
           },
@@ -171,7 +199,7 @@
             "name": "Question Banks",
             "type": "folder",
             "fileId": "",
-            "size": 540151155,
+            "size": 540765682,
             "children": [
               {
                 "name": "Biology - Model Test Papers - Goyal.pdf",
@@ -235,6 +263,13 @@
                 "fileId": "1Aaosg4_1J7mMBBFVC262swm-4BzZ2iFn",
                 "size": 919031,
                 "addedAt": "2026-09-17"
+              },
+              {
+                "name": "SUGGESTIVE QUESTIONS OF ICSE 2026 BIOLOGY.pdf",
+                "type": "file",
+                "fileId": "1qaJE14SoDKooR8KtT7c_xOay49bnT-WG",
+                "size": 614527,
+                "addedAt": "2026-12-01"
               }
             ]
           },
