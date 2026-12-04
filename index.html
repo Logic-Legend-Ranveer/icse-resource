@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
+    
+    <script>
+  if (window.location.pathname.includes("http") || window.location.pathname.includes("[")) {
+    window.location.replace("/");
+  }
+</script>
+    
     <!-- Structured Data for Search Engine & AI Crawlers -->
 <script type="application/ld+json">
 {
