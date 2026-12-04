@@ -54,6 +54,13 @@ function AppShell() {
   const [selectedQuizIds, setSelectedQuizIds] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState("");
 
+
+  useEffect(() => {
+  if (window.location.pathname.includes("http") || window.location.pathname.includes("[")) {
+    window.history.replaceState(null, "", "/");
+  }
+}, []);
+  
   useEffect(() => {
     let cancelled = false;
     Promise.all([fetchFilesJson(), fetchQuizManifest(), fetchSynonyms(), fetchExceptions()])
