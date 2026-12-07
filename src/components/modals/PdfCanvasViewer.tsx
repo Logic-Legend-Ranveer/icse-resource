@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import "pdfjs-dist/web/pdf_viewer.css";
 import { AlertTriangle, Check, Copy, Loader2, Trash2 } from "lucide-react";
 import {
   getFileHighlights,
@@ -66,7 +67,23 @@ interface ActiveHighlightPopover {
   y: number;
 }
 
+interface EmptySpaceDragState {
+  active: boolean;
+  textLayerEl: HTMLDivElement;
+  hasAnchor: boolean;
+}
+
+interface CaretPosition {
+  offsetNode: Node;
+  offset: number;
+}
+
+type DocumentWithCaretPosition = Document & {
+  caretPositionFromPoint?: (x: number, y: number) => CaretPosition | null;
+};
+
 type PageSizeMap = Map<number, { width: number; height: number }>;
+type PageRotateMap = Map<number, number>;
 type PageMetaMap = Map<number, PageRenderMeta>;
 type RenderTaskMap = Map<number, pdfjsLib.RenderTask>;
 type TextLayerMap = Map<number, pdfjsLib.TextLayer>;
@@ -102,6 +119,23 @@ function getOverlayClass(color: HighlightColor): string {
     HIGHLIGHT_SWATCHES.find((s) => s.color === color)?.overlayClass ??
     "bg-yellow-300/55 hover:bg-yellow-300/75"
   );
+}
+
+/** Resolve exact DOM text node + offset at viewport coordinates */
+function getCaretPoint(
+  clientX: number,
+  clientY: number
+): { node: Node; offset: number } | null {
+  const docWithCaret = document as DocumentWithCaretPosition;
+  if (typeof docWithCaret.caretPositionFromPoint === "function") {
+    const pos = docWithCaret.caretPositionFromPoint(clientX, clientY);
+    if (pos) return { node: pos.offsetNode, offset: pos.offset };
+  }
+  if (typeof document.caretRangeFromPoint === "function") {
+    const range = document.caretRangeFromPoint(clientX, clientY);
+    if (range) return { node: range.startContainer, offset: range.startOffset };
+  }
+  return null;
 }
 
 /** Convert a rect from current totalRotation (0/90/180/270) into canonical 0° normalized coordinates */
@@ -222,7 +256,7 @@ export default function PdfCanvasViewer({
 
   // Per-page unscaled sizes & intrinsic PDF page rotations
   const pageSizesRef = useRef<PageSizeMap>(new Map());
-  const pageIntrinsicRotateRef = useRef(new Map());
+  const pageIntrinsicRotateRef = useRef<PageRotateMap>(new Map());
   const defaultPageSizeRef = useRef<{ width: number; height: number }>({
     width: 595,
     height: 842,
@@ -238,6 +272,7 @@ export default function PdfCanvasViewer({
   const currentPageRef = useRef<number>(1);
   const rotationRef = useRef<number>(0);
   const pendingAnchorRef = useRef<PendingFocalAnchor | null>(null);
+  const emptySpaceDragRef = useRef<EmptySpaceDragState | null>(null);
 
   // Resolve canonical file ID (matches item.driveId / item.id in icse_continue_history_v1)
   const resolvedFileId = useMemo(() => {
@@ -305,6 +340,7 @@ export default function PdfCanvasViewer({
     activeTextLayersRef.current.forEach((tl) => tl.cancel());
     activeTextLayersRef.current.clear();
     pendingAnchorRef.current = null;
+    emptySpaceDragRef.current = null;
 
     const loadingTask = pdfjsLib.getDocument({
       url,
@@ -562,7 +598,6 @@ export default function PdfCanvasViewer({
           startScrollTop + startMidY - pinchContentOffsetTop;
       } else if (e.touches.length === 1) {
         const now = Date.now();
-        // Only trigger double-tap zoom if user did not select text
         const sel = window.getSelection();
         const hasSelection = Boolean(sel && sel.toString().trim().length > 0);
         if (!hasSelection && now - lastTapTime < 280) {
@@ -743,6 +778,7 @@ export default function PdfCanvasViewer({
       if (textLayerDiv) {
         textLayerDiv.style.width = `${w}px`;
         textLayerDiv.style.height = `${h}px`;
+        textLayerDiv.style.setProperty("--scale-factor", String(scale));
         textLayerDiv.style.setProperty("--total-scale-factor", String(scale));
       }
     }
@@ -894,6 +930,7 @@ export default function PdfCanvasViewer({
           textLayerDiv.innerHTML = "";
           textLayerDiv.style.width = `${cssWidth}px`;
           textLayerDiv.style.height = `${cssHeight}px`;
+          textLayerDiv.style.setProperty("--scale-factor", String(scale));
           textLayerDiv.style.setProperty("--total-scale-factor", String(scale));
 
           const textContent = await page.getTextContent();
@@ -990,12 +1027,54 @@ export default function PdfCanvasViewer({
     return () => window.clearInterval(intervalId);
   }, [pdfDoc]);
 
-  // 6. Track text selections inside PDF pages to show Highlight + Copy popover
+  // 6. Track text selections & guard against violent empty-space drag snapping
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
     let selectionTimer: number | undefined;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const drag = emptySpaceDragRef.current;
+      if (!drag || !drag.active) return;
+
+      const hitEl = document.elementFromPoint(
+        e.clientX,
+        e.clientY
+      ) as HTMLElement | null;
+      const isOverTextSpan = Boolean(
+        hitEl &&
+          hitEl !== drag.textLayerEl &&
+          !hitEl.classList.contains("endOfContent") &&
+          drag.textLayerEl.contains(hitEl)
+      );
+
+      if (!isOverTextSpan) return;
+
+      const caret = getCaretPoint(e.clientX, e.clientY);
+      if (!caret || !drag.textLayerEl.contains(caret.node)) return;
+
+      const sel = window.getSelection();
+      if (!sel) return;
+
+      if (!drag.hasAnchor) {
+        const range = document.createRange();
+        range.setStart(caret.node, caret.offset);
+        range.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(range);
+        drag.hasAnchor = true;
+      } else if (sel.rangeCount > 0) {
+        sel.extend(caret.node, caret.offset);
+      }
+    };
+
+    const handlePointerUp = () => {
+      emptySpaceDragRef.current = null;
+      textLayerRefs.current.forEach((layer) => {
+        layer?.classList.remove("selecting");
+      });
+    };
 
     const evaluateSelection = () => {
       const selection = window.getSelection();
@@ -1099,12 +1178,18 @@ export default function PdfCanvasViewer({
       selectionTimer = window.setTimeout(evaluateSelection, 80);
     };
 
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
     document.addEventListener("selectionchange", scheduleEvaluation);
     container.addEventListener("mouseup", scheduleEvaluation);
     container.addEventListener("touchend", scheduleEvaluation);
 
     return () => {
       window.clearTimeout(selectionTimer);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
       document.removeEventListener("selectionchange", scheduleEvaluation);
       container.removeEventListener("mouseup", scheduleEvaluation);
       container.removeEventListener("touchend", scheduleEvaluation);
@@ -1248,28 +1333,26 @@ export default function PdfCanvasViewer({
 
   return (
     <div className="relative h-full w-full min-w-0 max-w-full">
-      {/* Scoped PDF.js TextLayer styling so transparent selectable text aligns cleanly over canvas */}
+      {/* Override PDF.js .textLayer defaults so selection highlight renders cleanly over canvas */}
       <style>{`
-        .pdf-text-layer {
+        .textLayer {
           position: absolute;
           inset: 0;
           overflow: hidden;
+          opacity: 1;
           line-height: 1;
-          text-size-adjust: none;
-          forced-color-adjust: none;
-          transform-origin: 0 0;
           user-select: text;
           -webkit-user-select: text;
         }
-        .pdf-text-layer span,
-        .pdf-text-layer br {
-          color: transparent;
-          position: absolute;
-          white-space: pre;
+        .textLayer span,
+        .textLayer br {
           cursor: text;
-          transform-origin: 0% 0%;
         }
-        .pdf-text-layer ::selection {
+        .textLayer .endOfContent {
+          user-select: none;
+          -webkit-user-select: none;
+        }
+        .textLayer ::selection {
           background: rgba(99, 102, 241, 0.32);
         }
       `}</style>
@@ -1385,7 +1468,7 @@ export default function PdfCanvasViewer({
                 ref={(el) => {
                   pageWrapperRefs.current[index] = el;
                 }}
-                className="relative select-text overflow-hidden rounded bg-white shadow-lg"
+                className="relative select-none overflow-hidden rounded bg-white shadow-lg"
               >
                 {/* 1. Rendered PDF Page Bitmap */}
                 <canvas
@@ -1452,7 +1535,31 @@ export default function PdfCanvasViewer({
                   ref={(el) => {
                     textLayerRefs.current[index] = el;
                   }}
-                  className="pdf-text-layer z-20"
+                  onPointerDown={(e) => {
+                    const textLayerDiv = e.currentTarget;
+                    const target = e.target as HTMLElement | null;
+                    const isDirectTextSpan = Boolean(
+                      target &&
+                        target !== textLayerDiv &&
+                        !target.classList.contains("endOfContent") &&
+                        textLayerDiv.contains(target)
+                    );
+
+                    textLayerDiv.classList.add("selecting");
+
+                    if (!isDirectTextSpan && e.pointerType === "mouse") {
+                      e.preventDefault();
+                      window.getSelection()?.removeAllRanges();
+                      emptySpaceDragRef.current = {
+                        active: true,
+                        textLayerEl: textLayerDiv,
+                        hasAnchor: false,
+                      };
+                    } else {
+                      emptySpaceDragRef.current = null;
+                    }
+                  }}
+                  className="textLayer z-20"
                 />
               </div>
             );
