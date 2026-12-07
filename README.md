@@ -6,7 +6,7 @@ An open-source, zero-database study portal for Class 10 ICSE students. Browse, s
 
 <p align="center">
   <a href="https://icse-resource.pages.dev">
-    <img src="https://icse-resource.pages.dev/preview-image.png" alt="ICSE Resources Preview" width="850" />
+    <img src="https://icse-resource.pages.dev/preview.png" alt="ICSE Resources Preview" width="850" />
   </a>
 </p>
 

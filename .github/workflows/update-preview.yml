@@ -1,0 +1,61 @@
+name: Update Social & Repo Preview Screenshot
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'index.html'
+      - 'public/socials.txt'
+      - '.github/workflows/update-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies & build Vite app
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start preview server and capture 1200x630 screenshot
+        run: |
+          npx vite preview --port 4173 --host 127.0.0.1 &
+          SERVER_PID=$!
+          npx wait-on http://127.0.0.1:4173 --timeout 30000
+          npx playwright screenshot \
+            --browser chromium \
+            --viewport-size="1200,630" \
+            --wait-for-timeout=2500 \
+            http://127.0.0.1:4173 \
+            public/preview.png
+          kill $SERVER_PID || true
+
+      - name: Commit updated preview.png if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet public/preview.png; then
+            git add public/preview.png
+            git commit -m "chore: update front-page preview screenshot [skip ci]"
+            git push
+          else
+            echo "No visual changes detected in preview.png."
+          fi

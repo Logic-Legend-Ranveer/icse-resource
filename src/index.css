@@ -11,15 +11,14 @@
  * is registered here.
  */
 @theme {
-
   /* Typography */
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* Base app surfaces */
-  --color-midnight: #0b0f19; /* primary app background */
+  /* Base app surfaces — crisp contrast against #05070d */
+  --color-midnight: #05070d; /* primary app background */
   --color-surface: #0d121f; /* cards, rows, panels */
-  --color-surface-hover: #121827; /* hover state for interactive surfaces */
-  --color-surface-active: #161d2e; /* pressed / selected state */
+  --color-surface-hover: #131a2e; /* hover state for interactive surfaces */
+  --color-surface-active: #18213a; /* pressed / selected state */
 
   /* Borders & dividers */
   --color-border: #1b2333;
@@ -91,6 +90,17 @@
   }
   to {
     transform: translateX(0);
+  }
+}
+
+@layer utilities {
+  .card-surface {
+    background-color: var(--color-surface);
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .card-surface:hover {
+    background-color: var(--color-surface-hover);
   }
 }
 

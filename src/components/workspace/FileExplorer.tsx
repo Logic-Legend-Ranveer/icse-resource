@@ -40,36 +40,43 @@ export default function FileExplorer({
 
   return (
     <section className="mt-8">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-400">
         <div className="flex flex-wrap items-center gap-1">
           <button
             type="button"
             onClick={() => onGoToCrumb(-1)}
-            className="flex items-center gap-1 rounded px-1.5 py-0.5 transition-colors hover:bg-surface-hover hover:text-slate-200"
+            className="flex items-center gap-1.5 rounded-md px-2 py-1 transition-colors hover:bg-surface-hover hover:text-white cursor-pointer"
           >
-            <Home className="h-3.5 w-3.5" />
+            <Home className="h-3.5 w-3.5 text-violet-400" />
             {rootLabel}
           </button>
-          {path.map((crumb, index) => (
-            <span key={crumb.id} className="flex items-center gap-1">
-              <ChevronRight className="h-3.5 w-3.5 text-slate-700" />
-              <button
-                type="button"
-                onClick={() => onGoToCrumb(index)}
-                className="rounded px-1.5 py-0.5 transition-colors hover:bg-surface-hover hover:text-slate-200"
-              >
-                {crumb.name}
-              </button>
-            </span>
-          ))}
+          {path.map((crumb, index) => {
+            const isLastCrumb = index === path.length - 1;
+            return (
+              <span key={crumb.id} className="flex items-center gap-1">
+                <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
+                <button
+                  type="button"
+                  onClick={() => onGoToCrumb(index)}
+                  className={`rounded-md px-2 py-1 transition-colors hover:bg-surface-hover hover:text-white cursor-pointer ${
+                    isLastCrumb ? "font-medium text-slate-200" : ""
+                  }`}
+                >
+                  {crumb.name}
+                </button>
+              </span>
+            );
+          })}
         </div>
 
         {totalResources > 0 && <span className="text-xs text-slate-500">{countLabel}</span>}
       </div>
 
-      <div className="mt-3 overflow-hidden rounded-xl border border-border bg-surface">
+      <div className="mt-3 flex flex-col gap-2">
         {currentItems.length === 0 ? (
-          <p className="px-4 py-8 text-center text-sm text-slate-500">This folder is empty.</p>
+          <p className="card-surface rounded-xl border px-4 py-8 text-center text-sm text-slate-400">
+            This folder is empty.
+          </p>
         ) : (
           currentItems.map((item, index) => (
             <FileRow

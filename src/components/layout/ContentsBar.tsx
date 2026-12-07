@@ -63,32 +63,31 @@ const DEFAULT_BADGE = "bg-amber-500/15 text-amber-400 ring-amber-400/30";
 
 const ICON_BADGES: Record<string, string> = {
   // STEM
-  physics: "bg-indigo-500/15 text-indigo-400 ring-indigo-400/30",
-  chemistry: "bg-emerald-500/15 text-emerald-400 ring-emerald-400/30",
-  biology: "bg-teal-500/15 text-teal-400 ring-teal-400/30",
-  mathematics: "bg-violet-500/15 text-violet-400 ring-violet-400/30",
+  physics: "bg-indigo-500/22 text-indigo-300 ring-indigo-400/35",
+  chemistry: "bg-emerald-500/22 text-emerald-300 ring-emerald-400/35",
+  biology: "bg-teal-500/22 text-teal-300 ring-teal-400/35",
+  mathematics: "bg-violet-500/22 text-violet-300 ring-violet-400/35",
 
   // Languages
-  english: "bg-sky-500/15 text-sky-400 ring-sky-400/30",
-  "english language": "bg-cyan-500/15 text-cyan-400 ring-cyan-400/30",
-  "english literature": "bg-blue-500/15 text-blue-400 ring-blue-400/30",
-  hindi: "bg-rose-500/15 text-rose-400 ring-rose-400/30",
+  english: "bg-sky-500/22 text-sky-300 ring-sky-400/35",
+  "english language": "bg-cyan-500/22 text-cyan-300 ring-cyan-400/35",
+  "english literature": "bg-blue-500/22 text-blue-300 ring-blue-400/35",
+  hindi: "bg-rose-500/22 text-rose-300 ring-rose-400/35",
 
   // Humanities
-  "history & civics": "bg-amber-500/15 text-amber-400 ring-amber-400/30",
-  geography: "bg-orange-500/15 text-orange-400 ring-orange-400/30",
-  economics: "bg-yellow-500/15 text-yellow-300 ring-yellow-400/30",
+  "history & civics": "bg-amber-500/22 text-amber-300 ring-amber-400/35",
+  geography: "bg-orange-500/22 text-orange-300 ring-orange-400/35",
+  economics: "bg-yellow-500/22 text-yellow-300 ring-yellow-400/35",
 
-  // Commerce, Tech & PE
-  "commercial studies": "bg-purple-500/15 text-purple-400 ring-purple-400/30",
-  "commercial applications": "bg-fuchsia-500/15 text-fuchsia-400 ring-fuchsia-400/30",
-  "computer applications": "bg-cyan-500/15 text-cyan-300 ring-cyan-400/30",
-  "physical education": "bg-lime-500/15 text-lime-400 ring-lime-400/30",
+  // Commerce, Tech & Physical Ed
+  "commercial studies": "bg-purple-500/22 text-purple-300 ring-purple-400/35",
+  "commercial applications": "bg-fuchsia-500/22 text-fuchsia-300 ring-fuchsia-400/35",
+  "computer applications": "bg-cyan-500/22 text-cyan-300 ring-cyan-400/35",
+  "physical education": "bg-lime-500/22 text-lime-300 ring-lime-400/35",
 
   // Other
-  "other subjects": "bg-slate-500/15 text-slate-300 ring-slate-400/25",
-  other_subjects: "bg-slate-500/15 text-slate-300 ring-slate-400/25",
-  "other featured books and notes": "bg-amber-500/15 text-amber-400 ring-amber-400/30",
+  "other subjects": "bg-slate-500/22 text-slate-300 ring-slate-400/30",
+  other_subjects: "bg-slate-500/22 text-slate-300 ring-slate-400/30",
 };
 
 function normalizeKey(name: string): string {

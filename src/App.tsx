@@ -54,6 +54,7 @@ function AppShell() {
   const [selectedQuizIds, setSelectedQuizIds] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState("");
 
+  
   useEffect(() => {
     let cancelled = false;
     Promise.all([fetchFilesJson(), fetchQuizManifest(), fetchSynonyms(), fetchExceptions()])
