@@ -181,7 +181,7 @@ export default function ViewerModal() {
   }
 
   html {
-    background: #0b1120 !important;
+    background: #05070d !important;
     color: #f1f5f9;
   }
 
@@ -191,13 +191,13 @@ export default function ViewerModal() {
     min-width: 200px;
     margin: 0 auto;
     padding: 24px;
-    background: #0b1120 !important;
+    background: #05070d !important;
     color: #f1f5f9 !important;
-    font-family: Arial, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   }
 
   .markdown-body {
-    background: #0b1120 !important;
+    background: #05070d !important;
     color: #f1f5f9 !important;
   }
 
@@ -207,32 +207,35 @@ export default function ViewerModal() {
   }
 
   a {
-    color: #93c5fd !important;
+    color: #818cf8 !important;
   }
 
   table, th, td, hr {
-    border-color: #334155 !important;
+    border-color: #131826 !important;
   }
 
   th {
-    background: #1e293b !important;
+    background: #080c16 !important;
     color: #f1f5f9 !important;
   }
 
   td {
-    background: #0b1120 !important;
+    background: #05070d !important;
     color: #f1f5f9 !important;
   }
 
   blockquote {
+    background: #080c16 !important;
     color: #cbd5e1 !important;
-    border-left-color: #64748b !important;
+    border-left-color: #6366f1 !important;
+    padding: 8px 16px;
+    border-radius: 0 8px 8px 0;
   }
 
   pre, code {
-    background: #1e293b !important;
+    background: #080c16 !important;
     color: #f1f5f9 !important;
-    border-color: #334155 !important;
+    border-color: #161d30 !important;
   }
 
   img {
@@ -288,16 +291,16 @@ export default function ViewerModal() {
       role="dialog"
       aria-modal="true"
       aria-label={viewerFile.name}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-1.5 backdrop-blur-sm sm:p-2"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#020308]/90 p-1.5 backdrop-blur-xs sm:p-2"
       onClick={closeModal}
     >
       {/* Viewport-locked modal frame: top bar, right sidebar, and bottom bar can NEVER overflow */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex h-full w-full max-w-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-2xl"
+        className="relative flex h-full w-full max-w-full flex-col overflow-hidden rounded-xl border border-[#161d30] bg-[#05070d] shadow-[0_28px_70px_-12px_rgba(0,0,0,0.95)]"
       >
         {/* ── TOP HEADER BAR (pinned in front, never stretches rightwards) ──── */}
-        <header className="relative z-40 flex h-11 w-full max-w-full shrink-0 items-center justify-between gap-2 border-b border-border bg-slate-950/95 px-3 backdrop-blur-md">
+        <header className="relative z-40 flex h-11 w-full max-w-full shrink-0 items-center justify-between gap-2 border-b border-[#131826] bg-[#070a12] px-3">
           <h2 className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-100 sm:text-sm">
             {viewerFile.name}
           </h2>
@@ -306,7 +309,7 @@ export default function ViewerModal() {
             onClick={closeModal}
             aria-label="Close viewer"
             title="Close (Esc)"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-surface-hover hover:text-slate-100"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-[#0e1424] hover:text-slate-100"
           >
             <X className="h-4 w-4" />
           </button>
@@ -315,16 +318,16 @@ export default function ViewerModal() {
         {/* ── MAIN BODY ──────────────────────────────────────────────────────── */}
         <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
           {/* Preview area padded for mobile bottom bar & desktop right sidebar */}
-          <div className="h-full w-full min-h-0 min-w-0 overflow-hidden bg-midnight pb-[52px] md:pb-0 md:pr-28">
+          <div className="h-full w-full min-h-0 min-w-0 overflow-hidden bg-[#05070d] pb-[52px] md:pb-0 md:pr-28">
             {status === "loading" && (
-              <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-500">
+              <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400">
                 <Loader2 className="h-6 w-6 animate-spin text-accent-indigo-soft" />
                 <p className="text-sm">Loading preview…</p>
               </div>
             )}
 
             {status === "error" && (
-              <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-slate-500">
+              <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-slate-400">
                 <AlertTriangle className="h-6 w-6 text-danger" />
                 <p className="text-sm">{errorMessage}</p>
               </div>
@@ -336,7 +339,7 @@ export default function ViewerModal() {
                   <iframe
                     srcDoc={htmlSrcDoc}
                     title={viewerFile.name}
-                    className="h-full w-full border-0 bg-white"
+                    className="h-full w-full border-0 bg-[#05070d]"
                     sandbox="allow-scripts allow-same-origin"
                   />
                 ) : isImage && imageUrl ? (
@@ -344,7 +347,7 @@ export default function ViewerModal() {
                     <img
                       src={imageUrl}
                       alt={viewerFile.name}
-                      className="max-h-full max-w-full rounded-lg object-contain"
+                      className="max-h-full max-w-full rounded-lg border border-[#141a2b] object-contain"
                     />
                   </div>
                 ) : isPdf && driveId ? (
@@ -357,7 +360,7 @@ export default function ViewerModal() {
                   <iframe
                     src={`https://drive.google.com/file/d/${encodeURIComponent(driveId!)}/preview`}
                     title={viewerFile.name}
-                    className="h-full w-full border-0"
+                    className="h-full w-full border-0 bg-[#05070d]"
                   />
                 )}
               </>
@@ -365,7 +368,7 @@ export default function ViewerModal() {
           </div>
 
           {/* ── DESKTOP / LAPTOP / TABLET SIDEBAR (pinned right, in front) ──── */}
-          <aside className="absolute inset-y-0 right-0 z-30 hidden w-28 flex-col items-stretch gap-2.5 border-l border-border bg-slate-950/95 p-2.5 backdrop-blur-md md:flex">
+          <aside className="absolute inset-y-0 right-0 z-30 hidden w-28 flex-col items-stretch gap-2.5 border-l border-[#131826] bg-[#070a12] p-2.5 md:flex">
             <a
               href={downloadHref}
               target="_blank"
@@ -390,7 +393,7 @@ export default function ViewerModal() {
               onClick={(event) => {
                 if (actionsDisabled) event.preventDefault();
               }}
-              className={`flex items-center justify-center gap-1.5 rounded-lg border border-border px-2.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:bg-surface-hover ${
+              className={`flex items-center justify-center gap-1.5 rounded-lg border border-[#161d30] bg-[#090d18] px-2.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-accent-indigo/45 hover:bg-[#0e1424] hover:text-slate-100 ${
                 actionsDisabled ? "pointer-events-none opacity-40" : ""
               }`}
             >
@@ -400,29 +403,29 @@ export default function ViewerModal() {
 
             {isPdf && pdfControls && (
               <>
-                <div className="my-0.5 h-px w-full bg-border" />
+                <div className="my-0.5 h-px w-full bg-[#131826]" />
 
                 <button
                   type="button"
                   onClick={pdfControls.rotate}
                   title={`Rotate 90° (Currently ${pdfControls.rotation}°)`}
-                  className="flex items-center justify-center gap-1.5 rounded-lg border border-border bg-slate-900 px-2.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-surface-hover"
+                  className="flex items-center justify-center gap-1.5 rounded-lg border border-[#161d30] bg-[#090d18] px-2.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-accent-indigo/45 hover:bg-[#0e1424]"
                 >
                   <RotateCw className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft" />
                   <span>Rotate</span>
                 </button>
 
-                <div className="flex items-center justify-between rounded-lg border border-border bg-slate-900 px-1 py-1 text-slate-200">
+                <div className="flex items-center justify-between rounded-lg border border-[#161d30] bg-[#090d18] px-1 py-1 text-slate-200">
                   <button
                     type="button"
                     onClick={pdfControls.zoomOut}
                     disabled={pdfControls.scale <= 0.3}
                     title="Zoom out"
-                    className="rounded p-1 hover:bg-surface-hover disabled:opacity-40"
+                    className="rounded p-1 transition-colors hover:bg-[#0e1424] disabled:opacity-40"
                   >
                     <ZoomOut className="h-3.5 w-3.5" />
                   </button>
-                  <span className="text-[11px] font-semibold">
+                  <span className="text-[11px] font-semibold tabular-nums">
                     {Math.round(pdfControls.scale * 100)}%
                   </span>
                   <button
@@ -430,23 +433,23 @@ export default function ViewerModal() {
                     onClick={pdfControls.zoomIn}
                     disabled={pdfControls.scale >= 4}
                     title="Zoom in"
-                    className="rounded p-1 hover:bg-surface-hover disabled:opacity-40"
+                    className="rounded p-1 transition-colors hover:bg-[#0e1424] disabled:opacity-40"
                   >
                     <ZoomIn className="h-3.5 w-3.5" />
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between rounded-lg border border-border bg-slate-900 px-1 py-1 text-slate-200">
+                <div className="flex items-center justify-between rounded-lg border border-[#161d30] bg-[#090d18] px-1 py-1 text-slate-200">
                   <button
                     type="button"
                     onClick={pdfControls.prevPage}
                     disabled={pdfControls.currentPage <= 1}
                     title="Previous page"
-                    className="rounded p-1 hover:bg-surface-hover disabled:opacity-40"
+                    className="rounded p-1 transition-colors hover:bg-[#0e1424] disabled:opacity-40"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                   </button>
-                  <span className="text-[11px] font-semibold">
+                  <span className="text-[11px] font-semibold tabular-nums">
                     {pdfControls.currentPage}/{pdfControls.numPages}
                   </span>
                   <button
@@ -454,7 +457,7 @@ export default function ViewerModal() {
                     onClick={pdfControls.nextPage}
                     disabled={pdfControls.currentPage >= pdfControls.numPages}
                     title="Next page"
-                    className="rounded p-1 hover:bg-surface-hover disabled:opacity-40"
+                    className="rounded p-1 transition-colors hover:bg-[#0e1424] disabled:opacity-40"
                   >
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
@@ -464,10 +467,10 @@ export default function ViewerModal() {
           </aside>
 
           {/* ── MOBILE BOTTOM BAR (pinned bottom, in front) ────────────────── */}
-          <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between gap-2 border-t border-border bg-slate-950/95 px-3 py-2 backdrop-blur-md md:hidden">
+          <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between gap-2 border-t border-[#131826] bg-[#070a12] px-3 py-2 md:hidden">
             {isPdf && pdfControls ? (
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1 rounded-lg border border-border bg-slate-900 px-1.5 py-1 text-xs text-slate-200">
+                <div className="flex items-center gap-1 rounded-lg border border-[#161d30] bg-[#090d18] px-1.5 py-1 text-xs text-slate-200">
                   <button
                     type="button"
                     onClick={pdfControls.prevPage}
@@ -477,7 +480,7 @@ export default function ViewerModal() {
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
-                  <span className="px-1 font-medium">
+                  <span className="px-1 font-medium tabular-nums">
                     {pdfControls.currentPage}/{pdfControls.numPages}
                   </span>
                   <button
@@ -496,7 +499,7 @@ export default function ViewerModal() {
                   onClick={pdfControls.rotate}
                   title="Rotate 90°"
                   aria-label="Rotate"
-                  className="flex items-center gap-1.5 rounded-lg border border-border bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 active:bg-surface-hover"
+                  className="flex items-center gap-1.5 rounded-lg border border-[#161d30] bg-[#090d18] px-3 py-1.5 text-xs font-medium text-slate-200 active:bg-[#0e1424]"
                 >
                   <RotateCw className="h-3.5 w-3.5 text-accent-indigo-soft" />
                   <span>Rotate</span>
@@ -516,7 +519,7 @@ export default function ViewerModal() {
                 onClick={(event) => {
                   if (actionsDisabled) event.preventDefault();
                 }}
-                className={`flex items-center justify-center rounded-lg border border-border p-2 text-slate-300 transition-colors hover:bg-surface-hover ${
+                className={`flex items-center justify-center rounded-lg border border-[#161d30] bg-[#090d18] p-2 text-slate-300 transition-colors hover:bg-[#0e1424] ${
                   actionsDisabled ? "pointer-events-none opacity-40" : ""
                 }`}
               >

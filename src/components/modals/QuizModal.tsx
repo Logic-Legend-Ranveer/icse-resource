@@ -249,17 +249,17 @@ export default function QuizModal() {
       widthClassName="w-[95vw] max-w-2xl md:max-w-3xl"
       heightClassName="max-h-[min(720px,85vh)] md:max-h-[min(680px,85vh)]"
     >
-      <div className="flex h-full flex-col">
+      <div className="flex h-full flex-col bg-[#05070d]">
         <div className="min-h-0 flex-1 overflow-y-auto">
           {phase === "loading" && (
-            <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-slate-500">
+            <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-slate-400">
               <Loader2 className="h-6 w-6 animate-spin text-accent-indigo-soft md:h-7 md:w-7" />
               <p className="text-sm md:text-base">Loading quiz…</p>
             </div>
           )}
 
           {phase === "error" && (
-            <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-slate-500">
+            <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-slate-400">
               <AlertTriangle className="h-6 w-6 text-danger md:h-7 md:w-7" />
               <p className="text-sm md:text-base">{errorMessage}</p>
             </div>
@@ -267,8 +267,8 @@ export default function QuizModal() {
 
           {phase === "configure" && plan && (
             <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center md:gap-4">
-              <p className="text-sm font-medium text-slate-100 md:text-base">How many questions would you like?</p>
-              <p className="text-xs text-slate-500 md:text-sm">
+              <p className="text-sm font-semibold text-slate-100 md:text-base">How many questions would you like?</p>
+              <p className="text-xs text-slate-400 md:text-sm">
                 {plan.totalAvailable} available across {chapterPools.length} chapter{chapterPools.length === 1 ? "" : "s"}
                 {chapterPools.length > 1 ? " · split evenly per chapter" : ""}
               </p>
@@ -285,10 +285,10 @@ export default function QuizModal() {
                   inputMode="numeric"
                   value={countInput}
                   onChange={(e) => setCountInput(e.target.value)}
-                  className="w-28 rounded-lg border border-border-strong bg-surface px-3 py-2 text-center text-lg font-semibold text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent-indigo/40 md:w-32 md:py-2.5 md:text-xl"
+                  className="w-28 rounded-lg border border-[#182034] bg-[#090d18] px-3 py-2 text-center text-lg font-semibold text-slate-100 transition-colors focus:border-accent-indigo focus:outline-none focus:ring-2 focus:ring-accent-indigo/25 md:w-32 md:py-2.5 md:text-xl"
                 />
 
-                <p className="text-xs text-slate-600 md:text-sm">
+                <p className="text-xs text-slate-400 md:text-sm">
                   {plan.total} question{plan.total === 1 ? "" : "s"}
                   {chapterPools.length > 1 ? ` (${plan.perChapter} per chapter)` : ""}
                 </p>
@@ -305,11 +305,12 @@ export default function QuizModal() {
 
           {phase === "taking" && currentQuestion && (
             <div className="p-5 md:p-6">
-              <div className="mb-3 flex items-center justify-between text-xs text-slate-500 md:mb-4 md:text-sm">
+              <div className="mb-3 flex items-center justify-between text-xs text-slate-400 md:mb-4 md:text-sm">
                 <span>
-                  Question {currentIndex + 1} of {questions.length}
+                  Question <span className="font-semibold text-slate-200">{currentIndex + 1}</span> of{" "}
+                  <span className="font-semibold text-slate-200">{questions.length}</span>
                 </span>
-                <span>{subject}</span>
+                <span className="font-medium text-accent-indigo-soft">{subject}</span>
               </div>
 
               <QuestionBlock
@@ -323,16 +324,26 @@ export default function QuizModal() {
 
               {!isCurrentSubmitted && (
                 <div className="mt-3 flex items-center justify-end gap-2 md:mt-4">
-                  <p className="mr-auto text-xs text-slate-600 md:text-sm">
-                    Press <kbd className="rounded border border-border-strong bg-surface px-1 font-mono md:px-1.5">A</kbd>–
-                    <kbd className="rounded border border-border-strong bg-surface px-1 font-mono md:px-1.5">D</kbd> to answer,{" "}
-                    <kbd className="rounded border border-border-strong bg-surface px-1 font-mono md:px-1.5">Enter</kbd> to submit
+                  <p className="mr-auto text-xs text-slate-400 md:text-sm">
+                    Press{" "}
+                    <kbd className="rounded border border-[#182034] bg-[#090d18] px-1.5 py-0.5 font-mono text-slate-300">
+                      A
+                    </kbd>
+                    –
+                    <kbd className="rounded border border-[#182034] bg-[#090d18] px-1.5 py-0.5 font-mono text-slate-300">
+                      D
+                    </kbd>{" "}
+                    to answer,{" "}
+                    <kbd className="rounded border border-[#182034] bg-[#090d18] px-1.5 py-0.5 font-mono text-slate-300">
+                      Enter
+                    </kbd>{" "}
+                    to submit
                   </p>
                   <button
                     type="button"
                     disabled={attempt[currentQuestion.id] === undefined}
                     onClick={handleSubmitCurrent}
-                    className="rounded-lg border border-border-strong bg-surface-hover px-4 py-1.5 text-xs font-medium text-slate-100 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 md:px-5 md:py-2 md:text-sm"
+                    className="rounded-lg border border-[#182034] bg-[#090d18] px-4 py-1.5 text-xs font-medium text-slate-100 transition-colors hover:border-accent-indigo/50 hover:bg-[#0e1424] disabled:cursor-not-allowed disabled:opacity-40 md:px-5 md:py-2 md:text-sm"
                   >
                     Submit Answer
                   </button>
@@ -346,15 +357,15 @@ export default function QuizModal() {
               <ScoreSummary score={score} total={questions.length} percentage={percentage} tier={scoreTier} />
 
               {chapterSegments.length > 0 && (
-                <div className="mt-6 rounded-2xl border border-border bg-surface p-5 md:mt-8 md:p-6">
-                  <p className="mb-4 text-xs font-medium uppercase tracking-wider text-slate-500 md:text-sm">
+                <div className="mt-6 rounded-2xl border border-[#141a2b] bg-[#090d18] p-5 md:mt-8 md:p-6">
+                  <p className="mb-4 text-xs font-medium uppercase tracking-wider text-slate-400 md:text-sm">
                     Accuracy by chapter
                   </p>
                   <ChapterPieChart segments={chapterSegments} />
                 </div>
               )}
 
-              <p className="mb-3 mt-6 text-xs font-medium uppercase tracking-wider text-slate-500 md:mb-4 md:mt-8 md:text-sm">
+              <p className="mb-3 mt-6 text-xs font-medium uppercase tracking-wider text-slate-400 md:mb-4 md:mt-8 md:text-sm">
                 Review your answers
               </p>
               <div className="space-y-4 md:space-y-5">
@@ -374,12 +385,12 @@ export default function QuizModal() {
         </div>
 
         {phase === "taking" && (
-          <div className="flex shrink-0 items-center justify-between border-t border-border px-5 py-3 md:px-6 md:py-4">
+          <div className="flex shrink-0 items-center justify-between border-t border-[#131826] bg-[#070a12] px-5 py-3 md:px-6 md:py-4">
             <button
               type="button"
               disabled={currentIndex === 0}
               onClick={handlePrevious}
-              className="flex items-center gap-1.5 rounded-lg border border-border px-4 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-40 md:px-5 md:py-2 md:text-sm"
+              className="flex items-center gap-1.5 rounded-lg border border-[#161d30] bg-[#090d18] px-4 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-accent-indigo/45 hover:bg-[#0e1424] hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-40 md:px-5 md:py-2 md:text-sm"
             >
               <ArrowLeft className="h-3.5 w-3.5 md:h-4 md:w-4" />
               Previous
@@ -397,7 +408,7 @@ export default function QuizModal() {
         )}
 
         {phase === "results" && (
-          <div className="flex shrink-0 items-center justify-end border-t border-border px-5 py-3 md:px-6 md:py-4">
+          <div className="flex shrink-0 items-center justify-end border-t border-[#131826] bg-[#070a12] px-5 py-3 md:px-6 md:py-4">
             <button
               type="button"
               onClick={() => {
@@ -406,7 +417,7 @@ export default function QuizModal() {
                 setCurrentIndex(0);
                 setPhase("taking");
               }}
-              className="flex items-center gap-1.5 rounded-lg border border-border px-4 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-surface-hover md:px-5 md:py-2 md:text-sm"
+              className="flex items-center gap-1.5 rounded-lg border border-[#161d30] bg-[#090d18] px-4 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-accent-indigo/45 hover:bg-[#0e1424] hover:text-slate-100 md:px-5 md:py-2 md:text-sm"
             >
               <RotateCcw className="h-3.5 w-3.5 md:h-4 md:w-4" />
               Retry
@@ -467,17 +478,20 @@ function ScoreSummary({
 
   const tierStyles = {
     success: {
-      card: "border-success/30 bg-success/[0.06]",
+      card: "border-success/30 bg-[#090d18]",
+      tint: "bg-success/[0.04]",
       text: "text-success-soft",
       stroke: "stroke-success",
     },
     warning: {
-      card: "border-warning/30 bg-warning/[0.06]",
+      card: "border-warning/30 bg-[#090d18]",
+      tint: "bg-warning/[0.04]",
       text: "text-warning-soft",
       stroke: "stroke-warning",
     },
     danger: {
-      card: "border-danger/30 bg-danger/[0.06]",
+      card: "border-danger/30 bg-[#090d18]",
+      tint: "bg-danger/[0.04]",
       text: "text-danger-soft",
       stroke: "stroke-danger",
     },
@@ -485,50 +499,53 @@ function ScoreSummary({
 
   return (
     <div
-      className={`flex flex-col items-center gap-3 rounded-2xl border px-6 py-7 text-center md:gap-3.5 md:px-8 md:py-9 ${tierStyles.card}`}
+      className={`relative overflow-hidden rounded-2xl border px-6 py-7 text-center md:px-8 md:py-9 ${tierStyles.card}`}
     >
-      <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
-        <svg
-          width={size}
-          height={size}
-          viewBox={`0 0 ${size} ${size}`}
-          className="-rotate-90"
-          aria-hidden="true"
-        >
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={strokeWidth}
-            className="text-white/[0.08]"
-          />
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            strokeWidth={strokeWidth}
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={dashOffset}
-            className={tierStyles.stroke}
-          />
-        </svg>
+      <div className={`pointer-events-none absolute inset-0 ${tierStyles.tint}`} aria-hidden="true" />
+      <div className="relative flex flex-col items-center gap-3 md:gap-3.5">
+        <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
+          <svg
+            width={size}
+            height={size}
+            viewBox={`0 0 ${size} ${size}`}
+            className="-rotate-90"
+            aria-hidden="true"
+          >
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={radius}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={strokeWidth}
+              className="text-[#161d30]"
+            />
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={radius}
+              fill="none"
+              strokeWidth={strokeWidth}
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={dashOffset}
+              className={tierStyles.stroke}
+            />
+          </svg>
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <Trophy className={`mb-0.5 h-4 w-4 opacity-80 ${tierStyles.text}`} />
-          <span className={`text-2xl font-semibold tabular-nums tracking-tight md:text-3xl ${tierStyles.text}`}>
-            {displayPercentage}%
-          </span>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <Trophy className={`mb-0.5 h-4 w-4 opacity-80 ${tierStyles.text}`} />
+            <span className={`text-2xl font-semibold tabular-nums tracking-tight md:text-3xl ${tierStyles.text}`}>
+              {displayPercentage}%
+            </span>
+          </div>
         </div>
-      </div>
 
-      <p className="text-sm text-slate-300 md:text-base">
-        You scored <span className="font-semibold tabular-nums text-slate-100">{displayScore}</span> out of{" "}
-        <span className="font-semibold tabular-nums text-slate-100">{total}</span>
-      </p>
+        <p className="text-sm text-slate-300 md:text-base">
+          You scored <span className="font-semibold tabular-nums text-slate-100">{displayScore}</span> out of{" "}
+          <span className="font-semibold tabular-nums text-slate-100">{total}</span>
+        </p>
+      </div>
     </div>
   );
 }
@@ -553,21 +570,17 @@ function ChapterPieChart({ segments }: { segments: ChartSegment[] }) {
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
       <div className="relative shrink-0">
-        <div
-          className="absolute inset-[-20%] -z-10 rounded-full blur-2xl"
-          style={{
-            background: "radial-gradient(circle, rgba(139,92,246,0.35) 0%, rgba(100,116,139,0.18) 55%, transparent 75%)",
-          }}
-          aria-hidden="true"
-        />
-        <svg
-          viewBox={`0 0 ${size} ${size}`}
-          width={size}
-          height={size}
-          className="relative drop-shadow-[0_10px_24px_rgba(139,92,246,0.35)]"
-        >
+        <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} className="relative">
           {total === 0 ? (
-            <circle cx={center} cy={center} r={radius - 1} fill="none" stroke="currentColor" strokeWidth={2} className="text-border-strong" />
+            <circle
+              cx={center}
+              cy={center}
+              r={radius - 1}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              className="text-[#161d30]"
+            />
           ) : (
             arcs.map(({ segment, startAngle, endAngle, fraction }) => {
               if (fraction >= 0.999) {
@@ -594,10 +607,10 @@ function ChapterPieChart({ segments }: { segments: ChartSegment[] }) {
 
       <ul className="w-full min-w-0 space-y-1.5">
         {segments.map((segment) => (
-          <li key={segment.label} className="flex items-center gap-2 text-xs text-slate-400 md:text-sm">
+          <li key={segment.label} className="flex items-center gap-2 text-xs text-slate-300 md:text-sm">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: segment.color }} />
             <span className="min-w-0 flex-1 truncate">{segment.label}</span>
-            <span className="shrink-0 text-slate-500">
+            <span className="shrink-0 tabular-nums text-slate-400">
               {segment.value} correct{total > 0 ? ` · ${Math.round((segment.value / total) * 100)}%` : ""}
             </span>
           </li>
@@ -631,7 +644,7 @@ function QuestionImage({ url, fileId }: { url?: string; fileId?: string }) {
 
   if (sourceIndex >= sources.length) {
     return (
-      <div className="mb-3 flex h-24 items-center justify-center rounded-lg border border-border bg-midnight px-3 text-center text-xs text-slate-600 md:mb-4 md:h-28 md:text-sm">
+      <div className="mb-3 flex h-24 items-center justify-center rounded-lg border border-[#141a2b] bg-[#05070d] px-3 text-center text-xs text-slate-400 md:mb-4 md:h-28 md:text-sm">
         Image couldn't be loaded — make sure it's shared as "Anyone with the link"
       </div>
     );
@@ -640,7 +653,7 @@ function QuestionImage({ url, fileId }: { url?: string; fileId?: string }) {
   return (
     <>
       {!loaded && (
-        <div className="mb-3 flex h-24 items-center justify-center rounded-lg border border-border bg-midnight md:mb-4 md:h-28">
+        <div className="mb-3 flex h-24 items-center justify-center rounded-lg border border-[#141a2b] bg-[#05070d] md:mb-4 md:h-28">
           <Loader2 className="h-5 w-5 animate-spin text-accent-indigo-soft" />
         </div>
       )}
@@ -652,7 +665,7 @@ function QuestionImage({ url, fileId }: { url?: string; fileId?: string }) {
         onLoad={() => setLoaded(true)}
         onError={() => setSourceIndex((i) => i + 1)}
         className={
-          loaded ? "mb-3 max-h-64 w-full rounded-lg border border-border object-contain md:mb-4 md:max-h-80" : "hidden"
+          loaded ? "mb-3 max-h-64 w-full rounded-lg border border-[#141a2b] object-contain md:mb-4 md:max-h-80" : "hidden"
         }
       />
     </>
@@ -661,8 +674,8 @@ function QuestionImage({ url, fileId }: { url?: string; fileId?: string }) {
 
 function QuestionBlock({ index, question, selectedIndex, revealAnswer, onSelect }: QuestionBlockProps) {
   return (
-    <div className="rounded-xl border border-border bg-surface p-4 md:rounded-2xl md:p-6">
-      <p className="mb-3 text-sm font-medium text-slate-100 md:mb-4 md:text-base">
+    <div className="rounded-xl border border-[#141a2b] bg-[#090d18] p-4 transition-colors md:rounded-2xl md:p-6">
+      <p className="mb-3 text-sm font-semibold text-slate-100 md:mb-4 md:text-base">
         {index + 1}. {question.question}
       </p>
       {(question.imageUrl || question.imageFileId) && (
@@ -674,17 +687,18 @@ function QuestionBlock({ index, question, selectedIndex, revealAnswer, onSelect 
           const isCorrect = optionIndex === question.correctAnswer;
           const letter = String.fromCharCode(65 + optionIndex);
 
-          let stateClasses = "border-border bg-midnight text-slate-300 hover:bg-surface-hover";
+          let stateClasses =
+            "border-[#151c2e] bg-[#05070d] text-slate-200 hover:border-accent-indigo/45 hover:bg-[#0c1120]";
           if (revealAnswer) {
             if (isCorrect) {
               stateClasses = "border-success/50 bg-success/10 text-success-soft";
             } else if (isSelected) {
               stateClasses = "border-danger/50 bg-danger/10 text-danger-soft";
             } else {
-              stateClasses = "border-border bg-midnight text-slate-500";
+              stateClasses = "border-[#141a2b] bg-[#05070d] text-slate-500";
             }
           } else if (isSelected) {
-            stateClasses = "border-accent-indigo/40 bg-accent-indigo/15 text-accent-indigo-soft";
+            stateClasses = "border-accent-indigo/60 bg-accent-indigo/15 text-slate-100";
           }
 
           return (
@@ -695,7 +709,13 @@ function QuestionBlock({ index, question, selectedIndex, revealAnswer, onSelect 
               onClick={() => onSelect(optionIndex)}
               className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-sm transition-colors disabled:cursor-default md:gap-3 md:rounded-xl md:px-4 md:py-3 md:text-base ${stateClasses}`}
             >
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-current/40 text-[10px] font-semibold md:h-6 md:w-6 md:text-xs">
+              <span
+                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border text-[10px] font-semibold md:h-6 md:w-6 md:text-xs ${
+                  !revealAnswer && isSelected
+                    ? "border-accent-indigo-soft/60 bg-accent-indigo/20 text-accent-indigo-soft"
+                    : "border-current/40"
+                }`}
+              >
                 {letter}
               </span>
               {option}
@@ -705,7 +725,7 @@ function QuestionBlock({ index, question, selectedIndex, revealAnswer, onSelect 
       </div>
 
       {revealAnswer && question.explanation && (
-        <p className="mt-3 rounded-lg bg-info/10 px-3 py-2 text-xs leading-relaxed text-info-soft md:mt-4 md:rounded-xl md:px-4 md:py-3 md:text-sm">
+        <p className="mt-3 rounded-lg border border-info/25 bg-info/10 px-3 py-2 text-xs leading-relaxed text-info-soft md:mt-4 md:rounded-xl md:px-4 md:py-3 md:text-sm">
           {question.explanation}
         </p>
       )}

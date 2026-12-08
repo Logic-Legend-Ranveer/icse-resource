@@ -35,24 +35,28 @@ export default function ModalShell({
 
   return createPortal(
     <div className={`fixed inset-0 z-[60] flex items-center justify-center ${paddingClassName}`}>
-      <div className="absolute inset-0 animate-fade-in bg-black/70 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+      <div
+        className="absolute inset-0 animate-fade-in bg-[#020308]/90 backdrop-blur-xs"
+        onClick={onClose}
+        aria-hidden="true"
+      />
 
       <div
-        className={`relative grid ${heightClassName} ${widthClassName} animate-scale-in grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-2xl border border-border bg-surface shadow-panel`}
+        className={`relative grid ${heightClassName} ${widthClassName} animate-scale-in grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-2xl border border-[#161d30] bg-[#05070d] shadow-[0_28px_70px_-12px_rgba(0,0,0,0.95)]`}
       >
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h2 className="text-sm font-semibold text-slate-100">{title}</h2>
+        <div className="flex items-center justify-between gap-3 border-b border-[#131826] bg-[#070a12] px-5 py-4">
+          <h2 className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-100">{title}</h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-surface-hover hover:text-slate-200"
+            className="shrink-0 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-[#0e1424] hover:text-slate-100"
             aria-label="Close"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="min-h-0">{children}</div>
+        <div className="min-h-0 bg-[#05070d]">{children}</div>
       </div>
     </div>,
     document.body
