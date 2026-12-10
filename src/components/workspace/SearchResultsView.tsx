@@ -1,4 +1,4 @@
-import { FileText, Folder, Image as ImageIcon } from "lucide-react";
+import { BookOpen, FileText, Folder, Image as ImageIcon } from "lucide-react";
 import { getFileBadge, isImageFile, stripFileExtension } from "../../lib/fileTree";
 import type { SearchEntry } from "../../lib/search";
 import QuizIcon from "../icons/QuizIcon";
@@ -32,16 +32,19 @@ export default function SearchResultsView({ query, results, onSelect, isQuizSear
         ) : (
           results.map((entry, index) => {
             const isFolder = entry.item.type === "folder";
+            const isBook = entry.item.type === "book";
             const badge = getFileBadge(entry.item, entry.tabId);
-            const displayName = isFolder ? entry.item.name : stripFileExtension(entry.item.name);
+            const displayName = isFolder || isBook ? entry.item.name : stripFileExtension(entry.item.name);
 
             const Icon = isFolder
               ? Folder
-              : badge?.kind === "quiz"
-                ? QuizIcon
-                : isImageFile(entry.item.name)
-                  ? ImageIcon
-                  : FileText;
+              : isBook
+                ? BookOpen
+                : badge?.kind === "quiz"
+                  ? QuizIcon
+                  : isImageFile(entry.item.name)
+                    ? ImageIcon
+                    : FileText;
 
             return (
               <button
@@ -56,9 +59,11 @@ export default function SearchResultsView({ query, results, onSelect, isQuizSear
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                     isFolder
                       ? "bg-accent-indigo/10 text-accent-indigo-soft"
-                      : badge?.kind === "quiz"
-                        ? "bg-accent-violet/15 text-accent-violet-soft ring-1 ring-inset ring-accent-violet/25"
-                        : "bg-white/5 text-slate-400"
+                      : isBook
+                        ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-inset ring-emerald-400/25"
+                        : badge?.kind === "quiz"
+                          ? "bg-accent-violet/15 text-accent-violet-soft ring-1 ring-inset ring-accent-violet/25"
+                          : "bg-white/5 text-slate-400"
                   }`}
                 >
                   <Icon className="h-4 w-4" />

@@ -36,9 +36,17 @@ export default function ContinueSection({
 
       <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {entries.map((entry) => {
+          const isBook = entry.item.type === "book";
           const badge = getFileBadge(entry.item, entry.tabId);
-          const displayName = stripFileExtension(entry.item.name);
-          const subLine = [entry.contextLabel || "Recently opened", formatRelativeTime(entry.openedAt)].join(" · ");
+          const displayName = isBook ? entry.item.name : stripFileExtension(entry.item.name);
+          const chapterCount = isBook ? entry.item.children?.length ?? 0 : 0;
+          const subLine = [
+            isBook && chapterCount > 0 ? `${chapterCount} chapters` : null,
+            entry.contextLabel || "Recently opened",
+            formatRelativeTime(entry.openedAt),
+          ]
+            .filter(Boolean)
+            .join(" · ");
 
           return (
             <div

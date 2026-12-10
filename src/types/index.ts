@@ -1,21 +1,21 @@
-/** Raw shape as it actually appears in files.json — a folder/file tree. */
+export type FileItemType = "file" | "folder" | "book";
+
+/** Raw shape as it actually appears in files.json — a folder/file/book tree. */
 export interface RawFileItem {
   name: string;
-  type: "file" | "folder";
-  fileId: string; // empty string for folders
+  type: FileItemType;
+  fileId: string; // empty string for folders and books
   size: number; // bytes
   addedAt?: string; // e.g. "2026-09-17" (files only)
-  children?: RawFileItem[]; // folders only
+  children?: RawFileItem[]; // folders and books only
 }
-
-export type FileItemType = "file" | "folder";
 
 /** Normalized shape the UI actually works with (see lib/fileTree.ts for the raw -> this conversion). */
 export interface FileItem {
   id: string;
   name: string;
   type: FileItemType;
-  driveId: string; // == RawFileItem.fileId; empty for folders
+  driveId: string; // == RawFileItem.fileId; empty for folders and books
   sizeLabel?: string;
   updatedAt?: string;
   children?: FileItem[];

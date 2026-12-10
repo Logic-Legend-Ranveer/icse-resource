@@ -1,6 +1,7 @@
 import type { FileItem } from "../types";
 
 const STORAGE_KEY = "icse_continue_history_v1";
+const BOOK_PROGRESS_KEY = "icse_book_progress_v1";
 const MAX_ITEMS = 4;
 
 export type HighlightColor = "yellow" | "green" | "pink";
@@ -32,15 +33,28 @@ export interface RecentHistoryEntry {
 }
 
 function toSlimFileItem(item: FileItem): FileItem {
-  return {
+  const slim: FileItem = {
     id: item.id,
     name: item.name,
-    type: "file",
+    type: item.type === "book" ? "book" : "file",
     driveId: item.driveId,
     sizeLabel: item.sizeLabel,
     updatedAt: item.updatedAt,
     subject: item.subject,
   };
+
+  if (item.type === "book" && Array.isArray(item.children)) {
+    slim.children = item.children.map((ch) => ({
+      id: ch.id,
+      name: ch.name,
+      type: "file",
+      driveId: ch.driveId,
+      sizeLabel: ch.sizeLabel,
+      updatedAt: ch.updatedAt,
+    }));
+  }
+
+  return slim;
 }
 
 export function loadRecentHistory(): RecentHistoryEntry[] {
@@ -82,11 +96,10 @@ export function pushRecentHistory(
   tabId?: string,
   contextLabel?: string,
 ): RecentHistoryEntry[] {
-  if (item.type !== "file") return current;
+  if (item.type !== "file" && item.type !== "book") return current;
 
   const slimItem = toSlimFileItem(item);
 
-  // Preserve existing highlights if this file is already in the last 4 entries
   const existingEntry = current.find(
     (entry) =>
       entry.item.id === slimItem.id ||
@@ -194,7 +207,6 @@ export function saveFileHighlights(
     return;
   }
 
-  // Fallback if opened directly before pushRecentHistory ran: store & enforce 4-file cap
   const fallbackEntry: RecentHistoryEntry = {
     item: {
       id: fileKey,
@@ -207,6 +219,31 @@ export function saveFileHighlights(
   };
 
   saveRecentHistory([fallbackEntry, ...entries].slice(0, MAX_ITEMS));
+}
+
+export function getSavedBookChapterId(bookId: string): string | null {
+  if (!bookId) return null;
+  try {
+    const raw = localStorage.getItem(BOOK_PROGRESS_KEY);
+    if (!raw) return null;
+    const map = JSON.parse(raw) as Record<string, string>;
+    return typeof map?.[bookId] === "string" ? map[bookId] : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveBookChapterId(bookId: string, chapterId: string): void {
+  if (!bookId || !chapterId) return;
+  try {
+    const raw = localStorage.getItem(BOOK_PROGRESS_KEY);
+    const parsed = raw ? (JSON.parse(raw) as Record<string, string>) : {};
+    const map = parsed && typeof parsed === "object" ? parsed : {};
+    map[bookId] = chapterId;
+    localStorage.setItem(BOOK_PROGRESS_KEY, JSON.stringify(map));
+  } catch {
+    // Ignore storage quota or private-browsing errors
+  }
 }
 
 export function formatRelativeTime(timestamp: number): string {

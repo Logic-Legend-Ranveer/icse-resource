@@ -215,7 +215,7 @@ function AppShell() {
   }
 
   function handleSelectSearchResult(entry: SearchEntry) {
-    if (entry.item.type === "file") {
+    if (entry.item.type === "file" || entry.item.type === "book") {
       const contextLabel = entry.breadcrumb.slice(0, 3).join(" · ");
       openAndTrackItem(entry.item, entry.tabId, contextLabel);
       return;

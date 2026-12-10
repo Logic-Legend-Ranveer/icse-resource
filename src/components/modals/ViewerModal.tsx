@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
+  ArrowRight,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -12,137 +14,176 @@ import {
   ZoomOut,
 } from "lucide-react";
 import { fetchFileEmbed } from "../../lib/api";
-import { isImageFile } from "../../lib/fileTree";
+import { isImageFile, stripFileExtension } from "../../lib/fileTree";
+import { getSavedBookChapterId, saveBookChapterId } from "../../lib/recentHistory";
 import { useUI } from "../../context/UIContext";
 import PdfCanvasViewer, { type PdfControlState } from "./PdfCanvasViewer";
+import HtmlNotesViewer, { type HtmlViewerStatus } from "./HtmlNotesViewer";
 
 const PDF_STREAM_BASE = "https://icse-file-proxy1.bybro.workers.dev/pdf";
 
 type Status = "loading" | "ready" | "error";
+
+function scrollChapterIntoList(
+  container: HTMLDivElement | null,
+  item: HTMLButtonElement | null,
+  smooth: boolean
+) {
+  if (!container || !item) return;
+  const itemTop = item.offsetTop;
+  const itemBottom = itemTop + item.offsetHeight;
+  const viewTop = container.scrollTop;
+  const viewBottom = viewTop + container.clientHeight;
+
+  if (itemTop < viewTop) {
+    container.scrollTo({
+      top: Math.max(0, itemTop - 8),
+      behavior: smooth ? "smooth" : "auto",
+    });
+  } else if (itemBottom > viewBottom) {
+    container.scrollTo({
+      top: itemBottom - container.clientHeight + 8,
+      behavior: smooth ? "smooth" : "auto",
+    });
+  }
+}
 
 export default function ViewerModal() {
   const { viewerFile, closeModal } = useUI();
 
   const [status, setStatus] = useState<Status>("loading");
   const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [htmlContent, setHtmlContent] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [pdfControls, setPdfControls] = useState<PdfControlState | null>(null);
+  const [htmlStatus, setHtmlStatus] = useState<HtmlViewerStatus>("loading");
 
-  // Close on Escape key
+  const [activeChapterIndex, setActiveChapterIndex] = useState(0);
+  const [isMobileChaptersOpen, setIsMobileChaptersOpen] = useState(false);
+
+  const desktopListRef = useRef<HTMLDivElement | null>(null);
+  const mobileListRef = useRef<HTMLDivElement | null>(null);
+  const desktopChapterRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const mobileChapterRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const isBook = viewerFile?.type === "book";
+  const chapters = useMemo(
+    () => (isBook ? viewerFile?.children ?? [] : []),
+    [isBook, viewerFile]
+  );
+
+  // Restore last-opened chapter when opening a book
+  useEffect(() => {
+    if (!viewerFile || viewerFile.type !== "book") {
+      setActiveChapterIndex(0);
+      setIsMobileChaptersOpen(false);
+      return;
+    }
+
+    const list = viewerFile.children ?? [];
+    const savedId = getSavedBookChapterId(viewerFile.id);
+    const savedIndex = savedId ? list.findIndex((ch) => ch.id === savedId) : -1;
+    setActiveChapterIndex(savedIndex >= 0 ? savedIndex : 0);
+    setIsMobileChaptersOpen(false);
+  }, [viewerFile]);
+
+  const activeFile = useMemo(() => {
+    if (!viewerFile) return null;
+    if (!isBook) return viewerFile;
+    return chapters[activeChapterIndex] ?? chapters[0] ?? null;
+  }, [viewerFile, isBook, chapters, activeChapterIndex]);
+
+  // Persist chapter selection & vertically align active card inside both chapter lists
+  useEffect(() => {
+    if (!isBook || !viewerFile || !activeFile) return;
+    saveBookChapterId(viewerFile.id, activeFile.id);
+
+    scrollChapterIntoList(
+      desktopListRef.current,
+      desktopChapterRefs.current[activeChapterIndex] ?? null,
+      true
+    );
+    scrollChapterIntoList(
+      mobileListRef.current,
+      mobileChapterRefs.current[activeChapterIndex] ?? null,
+      false
+    );
+  }, [isBook, viewerFile, activeFile, activeChapterIndex]);
+
+  // Escape key closes mobile chapter drawer first, then modal
   useEffect(() => {
     if (!viewerFile) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") {
+        if (isMobileChaptersOpen) {
+          setIsMobileChaptersOpen(false);
+        } else {
+          closeModal();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [viewerFile, closeModal]);
+  }, [viewerFile, isMobileChaptersOpen, closeModal]);
 
+  // Load non-HTML/non-PDF assets (images / Drive embeds) for the active file
   useEffect(() => {
     if (!viewerFile) return;
 
-    let cancelled = false;
-    const controller = new AbortController();
+    if (isBook && chapters.length === 0) {
+      setErrorMessage("This book has no chapters linked yet.");
+      setStatus("error");
+      return;
+    }
 
-    const fileName = viewerFile.name.toLowerCase();
-    const isHtml =
-      fileName.endsWith(".html") || fileName.endsWith(".htm");
+    if (!activeFile) return;
+
+    let cancelled = false;
+    const fileName = activeFile.name.toLowerCase();
+    const isHtml = fileName.endsWith(".html") || fileName.endsWith(".htm");
     const isPdf = fileName.endsWith(".pdf");
 
     setStatus("loading");
     setImageUrl(null);
-    setHtmlContent(null);
     setErrorMessage("");
     setPdfControls(null);
 
-    if (!viewerFile.driveId) {
+    if (!activeFile.driveId) {
       setErrorMessage("This file has no linked Drive document yet.");
       setStatus("error");
-
-      return () => {
-        cancelled = true;
-        controller.abort();
-      };
+      return;
     }
 
-    if (isHtml) {
-      fetch(
-        `https://icse-file-proxy2.bybro.workers.dev/file?id=${encodeURIComponent(
-          viewerFile.driveId
-        )}`,
-        { signal: controller.signal }
-      )
-        .then(async (response) => {
-          if (!response.ok) {
-            throw new Error(
-              `Failed to load HTML (${response.status}).`
-            );
-          }
-
-          return response.text();
-        })
-        .then((html) => {
-          if (cancelled) return;
-
-          setHtmlContent(html);
-          setStatus("ready");
-        })
-        .catch((error: Error) => {
-          if (cancelled || error.name === "AbortError") return;
-
-          setErrorMessage(
-            error.message || "Could not load HTML study material."
-          );
-          setStatus("error");
-        });
-
-      return () => {
-        cancelled = true;
-        controller.abort();
-      };
-    }
-
-    if (isPdf) {
+    if (isHtml || isPdf) {
       setStatus("ready");
-
-      return () => {
-        cancelled = true;
-        controller.abort();
-      };
+      return;
     }
 
-    fetchFileEmbed(viewerFile.driveId)
+    fetchFileEmbed(activeFile.driveId)
       .then((result) => {
         if (cancelled) return;
-
         setImageUrl(result.url);
         setStatus("ready");
       })
       .catch((error: Error) => {
         if (cancelled) return;
-
-        setErrorMessage(
-          error.message || "Failed to load this file."
-        );
+        setErrorMessage(error.message || "Failed to load this file.");
         setStatus("error");
       });
 
     return () => {
       cancelled = true;
-      controller.abort();
     };
-  }, [viewerFile]);
+  }, [viewerFile, isBook, chapters.length, activeFile]);
 
   if (!viewerFile) return null;
 
-  const driveId = viewerFile.driveId;
-  const fileName = viewerFile.name.toLowerCase();
+  const driveId = activeFile?.driveId ?? "";
+  const activeName = activeFile?.name ?? viewerFile.name;
+  const lowerName = activeName.toLowerCase();
 
-  const isHtml =
-    fileName.endsWith(".html") || fileName.endsWith(".htm");
-  const isPdf = fileName.endsWith(".pdf");
-  const isImage = isImageFile(viewerFile.name);
+  const isHtml = lowerName.endsWith(".html") || lowerName.endsWith(".htm");
+  const isPdf = lowerName.endsWith(".pdf");
+  const isImage = isImageFile(activeName);
 
   const pdfStreamUrl = driveId
     ? `${PDF_STREAM_BASE}?id=${encodeURIComponent(driveId)}`
@@ -161,176 +202,29 @@ export default function ViewerModal() {
       ? `https://icse-file-proxy2.bybro.workers.dev/file?id=${encodeURIComponent(driveId)}&download=true`
       : driveDownloadUrl;
 
-  const htmlSrcDoc = htmlContent
-    ? `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Study Notes</title>
+  const actionsDisabled =
+    !driveId || status !== "ready" || (isHtml && htmlStatus !== "ready");
 
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown-light.min.css">
+  const nextChapter =
+    isBook && activeChapterIndex < chapters.length - 1
+      ? chapters[activeChapterIndex + 1]
+      : null;
 
-  <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  const isOnFinalPage =
+    !isPdf ||
+    Boolean(
+      pdfControls &&
+        pdfControls.numPages > 0 &&
+        pdfControls.currentPage >= pdfControls.numPages
+    );
 
-  <style>
-  :root {
-    color-scheme: dark;
+  const showNextChapterPill =
+    Boolean(nextChapter) && status === "ready" && isOnFinalPage;
+
+  function selectChapter(index: number) {
+    setActiveChapterIndex(index);
+    setIsMobileChaptersOpen(false);
   }
-
-  html {
-    background: #05070d !important;
-    color: #f1f5f9;
-  }
-
-  body {
-    box-sizing: border-box;
-    max-width: 980px;
-    min-width: 200px;
-    margin: 0 auto;
-    padding: 24px;
-    background: #05070d !important;
-    color: #f1f5f9 !important;
-    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  }
-
-  .markdown-body {
-    background: #05070d !important;
-    color: #f1f5f9 !important;
-  }
-
-  h1, h2, h3, h4, h5, h6,
-  p, li, span, div, strong, em, label {
-    color: inherit;
-  }
-
-  a {
-    color: #818cf8 !important;
-  }
-
-  table, th, td, hr {
-    border-color: #131826 !important;
-  }
-
-  th {
-    background: #080c16 !important;
-    color: #f1f5f9 !important;
-  }
-
-  td {
-    background: #05070d !important;
-    color: #f1f5f9 !important;
-  }
-
-  blockquote {
-    background: #080c16 !important;
-    color: #cbd5e1 !important;
-    border-left-color: #6366f1 !important;
-    padding: 8px 16px;
-    border-radius: 0 8px 8px 0;
-  }
-
-  pre, code {
-    background: #080c16 !important;
-    color: #f1f5f9 !important;
-    border-color: #161d30 !important;
-  }
-
-  .markdown-body img,
-  img {
-    box-sizing: border-box !important;
-    max-width: 100% !important;
-    height: auto !important;
-    background: #f1f5f9 !important;
-    background-color: #f1f5f9 !important;
-    padding: 10px !important;
-    border-radius: 10px !important;
-    border: 1px solid #1e293b !important;
-    vertical-align: middle;
-  }
-
-  .markdown-body svg,
-  svg,
-  canvas,
-  object,
-  embed {
-    box-sizing: border-box !important;
-    max-width: 100% !important;
-    background: #f1f5f9 !important;
-    background-color: #f1f5f9 !important;
-    padding: 10px !important;
-    border-radius: 10px !important;
-    border: 1px solid #1e293b !important;
-  }
-
-  /* Keep KaTeX math symbols (square roots, brackets, etc.) transparent */
-  .katex svg,
-  .katex-display svg,
-  .katex * svg {
-    background: transparent !important;
-    background-color: transparent !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-  }
-
-  /* Fix any text spans/fonts hardcoded to pure black in the source HTML */
-  [style*="color: #000"],
-  [style*="color:#000"],
-  [style*="color: black"],
-  [style*="color:black"],
-  [style*="color: rgb(0, 0, 0)"],
-  [style*="color:rgb(0,0,0)"],
-  font[color="black"],
-  font[color="#000000"],
-  font[color="#000"] {
-    color: #f1f5f9 !important;
-  }
-
-  pre {
-    overflow-x: auto;
-  }
-
-  .katex,
-  .katex-display {
-    color: #f1f5f9 !important;
-  }
-
-  .katex-display {
-    overflow-x: auto;
-    overflow-y: hidden;
-  }
-
-  @media (max-width: 600px) {
-    body {
-      padding: 12px;
-    }
-  }
-</style>
-</head>
-<body>
-  <main class="markdown-body">${htmlContent}</main>
-
-  <script defer
-    src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
-
-  <script defer
-    src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.querySelector('main'), {
-      delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '\\\\[', right: '\\\\]', display: true},
-        {left: '\\\\(', right: '\\\\)', display: false}
-      ],
-      throwOnError: false
-    });"></script>
-</body>
-</html>`
-    : undefined;
-
-  const actionsDisabled = status !== "ready" || !driveId;
 
   return (
     <div
@@ -340,16 +234,29 @@ export default function ViewerModal() {
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#020308]/90 p-1.5 backdrop-blur-xs sm:p-2"
       onClick={closeModal}
     >
-      {/* Viewport-locked modal frame: top bar, right sidebar, and bottom bar can NEVER overflow */}
+      {/* Viewport-locked modal frame */}
       <div
         onClick={(e) => e.stopPropagation()}
         className="relative flex h-full w-full max-w-full flex-col overflow-hidden rounded-xl border border-[#161d30] bg-[#05070d] shadow-[0_28px_70px_-12px_rgba(0,0,0,0.95)]"
       >
-        {/* ── TOP HEADER BAR (pinned in front, never stretches rightwards) ──── */}
+        {/* ── TOP HEADER BAR ──────────────────────────────────────────────────── */}
         <header className="relative z-40 flex h-11 w-full max-w-full shrink-0 items-center justify-between gap-2 border-b border-[#131826] bg-[#070a12] px-3">
-          <h2 className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-100 sm:text-sm">
-            {viewerFile.name}
-          </h2>
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            {isBook && (
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-300 ring-1 ring-inset ring-emerald-400/30">
+                <BookOpen className="h-3 w-3" />
+                <span>
+                  CH {activeChapterIndex + 1}/{chapters.length}
+                </span>
+              </span>
+            )}
+            <h2 className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-100 sm:text-sm">
+              {isBook
+                ? `${stripFileExtension(viewerFile.name)} — ${stripFileExtension(activeName)}`
+                : viewerFile.name}
+            </h2>
+          </div>
+
           <button
             type="button"
             onClick={closeModal}
@@ -363,8 +270,91 @@ export default function ViewerModal() {
 
         {/* ── MAIN BODY ──────────────────────────────────────────────────────── */}
         <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
-          {/* Preview area padded for mobile bottom bar & desktop right sidebar */}
-          <div className="h-full w-full min-h-0 min-w-0 overflow-hidden bg-[#05070d] pb-[52px] md:pb-0 md:pr-28">
+          {/* ── DESKTOP LEFT BOOK CHAPTER SIDEBAR (>= md) ────────────────────── */}
+          {isBook && chapters.length > 0 && (
+            <aside className="absolute inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[#131826] bg-[#070a12] md:flex">
+              <div className="flex shrink-0 items-center justify-between border-b border-[#131826] px-3 py-2.5">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
+                  <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>Chapters ({chapters.length})</span>
+                </div>
+
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => selectChapter(Math.max(0, activeChapterIndex - 1))}
+                    disabled={activeChapterIndex <= 0}
+                    title="Previous chapter"
+                    className="rounded p-1 text-slate-400 transition-colors hover:bg-[#0e1424] hover:text-slate-100 disabled:opacity-35"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      selectChapter(Math.min(chapters.length - 1, activeChapterIndex + 1))
+                    }
+                    disabled={activeChapterIndex >= chapters.length - 1}
+                    title="Next chapter"
+                    className="rounded p-1 text-slate-400 transition-colors hover:bg-[#0e1424] hover:text-slate-100 disabled:opacity-35"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div
+                ref={desktopListRef}
+                className="relative flex-1 space-y-1.5 overflow-y-auto p-2.5"
+              >
+                {chapters.map((chapter, idx) => {
+                  const isActive = idx === activeChapterIndex;
+                  return (
+                    <button
+                      key={chapter.id}
+                      ref={(el) => {
+                        desktopChapterRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      onClick={() => selectChapter(idx)}
+                      className={`group flex w-full items-start gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-colors ${
+                        isActive
+                          ? "border-accent-indigo/60 bg-accent-indigo/15 text-white shadow-xs"
+                          : "border-[#141a2b] bg-[#090d18] text-slate-300 hover:border-[#222d4a] hover:bg-[#0e1424] hover:text-white"
+                      }`}
+                    >
+                      <span
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10px] font-bold tabular-nums ${
+                          isActive
+                            ? "bg-accent-indigo text-white"
+                            : "bg-white/5 text-slate-400 group-hover:text-slate-200"
+                        }`}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="line-clamp-2 block text-xs font-medium leading-snug">
+                          {stripFileExtension(chapter.name)}
+                        </span>
+                        {chapter.sizeLabel && (
+                          <span className="mt-0.5 block text-[10px] text-slate-500">
+                            {chapter.sizeLabel}
+                          </span>
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </aside>
+          )}
+
+          {/* ── PREVIEW AREA ──────────────────────────────────────────────────── */}
+          <div
+            className={`relative h-full w-full min-h-0 min-w-0 overflow-hidden bg-[#05070d] pb-[52px] md:pb-0 md:pr-28 ${
+              isBook && chapters.length > 0 ? "md:pl-64" : ""
+            }`}
+          >
             {status === "loading" && (
               <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400">
                 <Loader2 className="h-6 w-6 animate-spin text-accent-indigo-soft" />
@@ -379,41 +369,59 @@ export default function ViewerModal() {
               </div>
             )}
 
-            {status === "ready" && (
+            {status === "ready" && activeFile && (
               <>
-                {isHtml && htmlSrcDoc ? (
-                  <iframe
-                    srcDoc={htmlSrcDoc}
-                    title={viewerFile.name}
-                    className="h-full w-full border-0 bg-[#05070d]"
-                    sandbox="allow-scripts allow-same-origin"
+                {isHtml && driveId ? (
+                  <HtmlNotesViewer
+                    key={activeFile.id}
+                    driveId={driveId}
+                    fileName={activeFile.name}
+                    onStatusChange={setHtmlStatus}
                   />
                 ) : isImage && imageUrl ? (
                   <div className="flex h-full items-center justify-center overflow-auto p-4">
                     <img
                       src={imageUrl}
-                      alt={viewerFile.name}
+                      alt={activeFile.name}
                       className="max-h-full max-w-full rounded-lg border border-[#141a2b] object-contain"
                     />
                   </div>
                 ) : isPdf && driveId ? (
                   <PdfCanvasViewer
+                    key={activeFile.id}
                     url={pdfStreamUrl}
-                    fileName={viewerFile.name}
+                    fileName={activeFile.name}
                     onControlsChange={setPdfControls}
                   />
                 ) : (
                   <iframe
-                    src={`https://drive.google.com/file/d/${encodeURIComponent(driveId!)}/preview`}
-                    title={viewerFile.name}
+                    key={activeFile.id}
+                    src={`https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`}
+                    title={activeFile.name}
                     className="h-full w-full border-0 bg-[#05070d]"
                   />
                 )}
               </>
             )}
+
+            {/* Quick "Next Chapter" pill on final page */}
+            {showNextChapterPill && nextChapter && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-[62px] z-20 flex justify-center px-3 md:bottom-4 md:pr-32">
+                <button
+                  type="button"
+                  onClick={() => selectChapter(activeChapterIndex + 1)}
+                  className="pointer-events-auto flex max-w-full items-center gap-2 rounded-full border border-accent-indigo/50 bg-[#0b1020]/95 px-3.5 py-2 text-xs font-medium text-slate-100 shadow-[0_10px_28px_rgba(0,0,0,0.75)] backdrop-blur-md transition-colors hover:border-accent-indigo hover:bg-[#121a33]"
+                >
+                  <span className="truncate">
+                    Next: {stripFileExtension(nextChapter.name)}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft" />
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* ── DESKTOP / LAPTOP / TABLET SIDEBAR (pinned right, in front) ──── */}
+          {/* ── DESKTOP RIGHT CONTROLS SIDEBAR (>= md) ────────────────────────── */}
           <aside className="absolute inset-y-0 right-0 z-30 hidden w-28 flex-col items-stretch gap-2.5 border-l border-[#131826] bg-[#070a12] p-2.5 md:flex">
             <a
               href={downloadHref}
@@ -512,50 +520,67 @@ export default function ViewerModal() {
             )}
           </aside>
 
-          {/* ── MOBILE BOTTOM BAR (pinned bottom, in front) ────────────────── */}
-          <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between gap-2 border-t border-[#131826] bg-[#070a12] px-3 py-2 md:hidden">
-            {isPdf && pdfControls ? (
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1 rounded-lg border border-[#161d30] bg-[#090d18] px-1.5 py-1 text-xs text-slate-200">
-                  <button
-                    type="button"
-                    onClick={pdfControls.prevPage}
-                    disabled={pdfControls.currentPage <= 1}
-                    className="p-1 disabled:opacity-40"
-                    aria-label="Previous page"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <span className="px-1 font-medium tabular-nums">
-                    {pdfControls.currentPage}/{pdfControls.numPages}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={pdfControls.nextPage}
-                    disabled={pdfControls.currentPage >= pdfControls.numPages}
-                    className="p-1 disabled:opacity-40"
-                    aria-label="Next page"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-
+          {/* ── MOBILE BOTTOM BAR (< md) ──────────────────────────────────────── */}
+          <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between gap-1.5 border-t border-[#131826] bg-[#070a12] px-2.5 py-2 md:hidden">
+            <div className="flex min-w-0 items-center gap-1.5">
+              {isBook && chapters.length > 0 && (
                 <button
                   type="button"
-                  onClick={pdfControls.rotate}
-                  title="Rotate 90°"
-                  aria-label="Rotate"
-                  className="flex items-center gap-1.5 rounded-lg border border-[#161d30] bg-[#090d18] px-3 py-1.5 text-xs font-medium text-slate-200 active:bg-[#0e1424]"
+                  onClick={() => setIsMobileChaptersOpen((prev) => !prev)}
+                  aria-expanded={isMobileChaptersOpen}
+                  aria-label="Open chapters"
+                  className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                    isMobileChaptersOpen
+                      ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200"
+                      : "border-[#161d30] bg-[#090d18] text-slate-200 active:bg-[#0e1424]"
+                  }`}
                 >
-                  <RotateCw className="h-3.5 w-3.5 text-accent-indigo-soft" />
-                  <span>Rotate</span>
+                  <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>Chapters</span>
                 </button>
-              </div>
-            ) : (
-              <div />
-            )}
+              )}
 
-            <div className="ml-auto flex shrink-0 items-center gap-2">
+              {isPdf && pdfControls && (
+                <>
+                  <div className="flex items-center gap-0.5 rounded-lg border border-[#161d30] bg-[#090d18] px-1 py-1 text-xs text-slate-200">
+                    <button
+                      type="button"
+                      onClick={pdfControls.prevPage}
+                      disabled={pdfControls.currentPage <= 1}
+                      className="p-1 disabled:opacity-40"
+                      aria-label="Previous page"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <span className="px-0.5 font-medium tabular-nums">
+                      {pdfControls.currentPage}/{pdfControls.numPages}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={pdfControls.nextPage}
+                      disabled={pdfControls.currentPage >= pdfControls.numPages}
+                      className="p-1 disabled:opacity-40"
+                      aria-label="Next page"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={pdfControls.rotate}
+                    title="Rotate 90°"
+                    aria-label="Rotate"
+                    className="flex items-center gap-1 rounded-lg border border-[#161d30] bg-[#090d18] px-2 py-1.5 text-xs font-medium text-slate-200 active:bg-[#0e1424]"
+                  >
+                    <RotateCw className="h-3.5 w-3.5 text-accent-indigo-soft" />
+                    {!isBook && <span>Rotate</span>}
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="ml-auto flex shrink-0 items-center gap-1.5">
               <a
                 href={driveViewUrl}
                 target="_blank"
@@ -589,6 +614,95 @@ export default function ViewerModal() {
               </a>
             </div>
           </div>
+
+          {/* ── MOBILE RIGHT-SIDE CHAPTER DRAWER (< md) ───────────────────────── */}
+          {isBook && chapters.length > 0 && (
+            <div
+              aria-hidden={!isMobileChaptersOpen}
+              className={`absolute inset-0 z-40 overflow-hidden md:hidden ${
+                isMobileChaptersOpen ? "pointer-events-auto" : "pointer-events-none"
+              }`}
+            >
+              {/* Fading backdrop */}
+              <div
+                onClick={() => setIsMobileChaptersOpen(false)}
+                aria-hidden="true"
+                className={`absolute inset-0 bg-black/65 backdrop-blur-xs transition-opacity duration-300 ease-out ${
+                  isMobileChaptersOpen ? "opacity-100" : "opacity-0"
+                }`}
+              />
+
+              {/* Sliding right drawer */}
+              <aside
+                className={`absolute inset-y-0 right-0 z-10 flex w-72 max-w-[82vw] flex-col border-l border-[#161d30] bg-[#070a12] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+                  isMobileChaptersOpen ? "translate-x-0" : "translate-x-full"
+                }`}
+              >
+                <div className="flex shrink-0 items-center justify-between border-b border-[#131826] px-3.5 py-2.5">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-100">
+                    <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
+                    <span>
+                      Chapters ({activeChapterIndex + 1}/{chapters.length})
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    tabIndex={isMobileChaptersOpen ? 0 : -1}
+                    onClick={() => setIsMobileChaptersOpen(false)}
+                    aria-label="Close chapters drawer"
+                    className="rounded-lg p-1 text-slate-400 hover:bg-[#0e1424] hover:text-slate-100"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <div
+                  ref={mobileListRef}
+                  className="relative flex-1 space-y-1.5 overflow-y-auto p-2.5"
+                >
+                  {chapters.map((chapter, idx) => {
+                    const isActive = idx === activeChapterIndex;
+                    return (
+                      <button
+                        key={chapter.id}
+                        ref={(el) => {
+                          mobileChapterRefs.current[idx] = el;
+                        }}
+                        type="button"
+                        tabIndex={isMobileChaptersOpen ? 0 : -1}
+                        onClick={() => selectChapter(idx)}
+                        className={`flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                          isActive
+                            ? "border-accent-indigo/60 bg-accent-indigo/15 text-white"
+                            : "border-[#141a2b] bg-[#090d18] text-slate-300 active:bg-[#0e1424]"
+                        }`}
+                      >
+                        <span
+                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10px] font-bold tabular-nums ${
+                            isActive
+                              ? "bg-accent-indigo text-white"
+                              : "bg-white/5 text-slate-400"
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="line-clamp-2 block text-xs font-medium leading-snug">
+                            {stripFileExtension(chapter.name)}
+                          </span>
+                          {chapter.sizeLabel && (
+                            <span className="mt-0.5 block text-[10px] text-slate-500">
+                              {chapter.sizeLabel}
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </aside>
+            </div>
+          )}
         </div>
       </div>
     </div>

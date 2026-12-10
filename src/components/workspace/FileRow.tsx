@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Check, ChevronRight, Eye, FileText, Folder, Image as ImageIcon } from "lucide-react";
+import { BookOpen, Check, ChevronRight, Eye, FileText, Folder, Image as ImageIcon } from "lucide-react";
 import type { FileItem } from "../../types";
 import { countFiles, getFileBadge, isImageFile, stripFileExtension } from "../../lib/fileTree";
 import QuizIcon from "../icons/QuizIcon";
@@ -73,22 +73,29 @@ export default function FileRow({
   onToggleSelect,
 }: FileRowProps) {
   const isFolder = item.type === "folder";
+  const isBook = item.type === "book";
+
   const badge = useMemo(
     () => (isFolder ? null : getFileBadge(item, selectionMode ? "quizzes" : undefined)),
     [isFolder, item, selectionMode],
   );
 
-  const folderCount = useMemo(() => (isFolder ? countFiles(item.children ?? []) : 0), [isFolder, item.children]);
+  const folderCount = useMemo(
+    () => (isFolder || isBook ? countFiles(item.children ?? []) : 0),
+    [isFolder, isBook, item.children],
+  );
 
-  const displayName = isFolder ? item.name : stripFileExtension(item.name);
+  const displayName = isFolder || isBook ? item.name : stripFileExtension(item.name);
 
   const Icon = isFolder
     ? Folder
-    : badge?.kind === "quiz"
-      ? QuizIcon
-      : isImageFile(item.name)
-        ? ImageIcon
-        : FileText;
+    : isBook
+      ? BookOpen
+      : badge?.kind === "quiz"
+        ? QuizIcon
+        : isImageFile(item.name)
+          ? ImageIcon
+          : FileText;
 
   const metaLine = useMemo(() => {
     if (isFolder) {
@@ -98,11 +105,22 @@ export default function FileRow({
           : "";
       return [countLabel, item.sizeLabel].filter(Boolean).join(" · ");
     }
+    if (isBook) {
+      const chapterLabel =
+        folderCount > 0 ? `${folderCount} ${folderCount === 1 ? "chapter" : "chapters"}` : "";
+      return [chapterLabel, item.sizeLabel].filter(Boolean).join(" · ");
+    }
     return [item.sizeLabel, item.updatedAt].filter(Boolean).join(" · ");
-  }, [isFolder, folderCount, selectionMode, item.sizeLabel, item.updatedAt]);
+  }, [isFolder, isBook, folderCount, selectionMode, item.sizeLabel, item.updatedAt]);
 
   const accent = useMemo<RowAccent>(() => {
     if (isFolder) return getFolderAccent(item.name);
+    if (isBook) {
+      return {
+        border: "border-emerald-400/25 hover:border-emerald-400/55",
+        icon: "bg-emerald-500/15 text-emerald-300",
+      };
+    }
     if (badge?.kind === "quiz") {
       return {
         border: "border-violet-400/25 hover:border-violet-400/55",
@@ -125,7 +143,7 @@ export default function FileRow({
       border: "border-indigo-400/22 hover:border-indigo-400/50",
       icon: "bg-white/[0.05] text-slate-300",
     };
-  }, [isFolder, item.name, badge]);
+  }, [isFolder, isBook, item.name, badge]);
 
   function handleClick() {
     if (isFolder) {

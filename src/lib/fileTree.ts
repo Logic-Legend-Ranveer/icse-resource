@@ -1,4 +1,5 @@
 import type { FileItem, RawFileItem, RawQuizManifestEntry } from "../types";
+import { TAB_SOURCE_FOLDER_NAME } from "../data/tabs";
 
 const IMAGE_EXTENSIONS = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"];
 const STRIPPABLE_EXTENSIONS = [
@@ -23,12 +24,17 @@ const STRIPPABLE_EXTENSIONS = [
 export interface FileBadge {
   label: string;
   className: string;
-  kind: "quiz" | "image" | "document";
+  kind: "quiz" | "image" | "document" | "book";
 }
 
 export function isImageFile(name: string): boolean {
   const lower = name.toLowerCase();
   return IMAGE_EXTENSIONS.some((ext) => lower.endsWith(ext));
+}
+
+export function isHtmlFile(name: string): boolean {
+  const lower = name.trim().toLowerCase();
+  return lower.endsWith(".html") || lower.endsWith(".htm");
 }
 
 export function stripFileExtension(name: string): string {
@@ -41,6 +47,14 @@ export function stripFileExtension(name: string): string {
 
 export function getFileBadge(item: FileItem, tabId?: string): FileBadge | null {
   if (item.type === "folder") return null;
+
+  if (item.type === "book") {
+    return {
+      label: "BOOK",
+      className: "bg-emerald-500/15 text-emerald-300 ring-emerald-400/30",
+      kind: "book",
+    };
+  }
 
   if (tabId === "quizzes" || Boolean(item.subject)) {
     return {
@@ -60,7 +74,7 @@ export function getFileBadge(item: FileItem, tabId?: string): FileBadge | null {
     };
   }
 
-  if (lower.endsWith(".html") || lower.endsWith(".htm")) {
+  if (isHtmlFile(lower)) {
     return {
       label: "HTML",
       className: "bg-amber-500/12 text-amber-400 ring-amber-400/25",
@@ -129,28 +143,61 @@ export function formatDate(dateStr: string | undefined): string | undefined {
   return parsed.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 }
 
+function sortChaptersNaturally(items: FileItem[]): FileItem[] {
+  return [...items].sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" })
+  );
+}
+
+const BOOK_SOLUTIONS_ROOT = TAB_SOURCE_FOLDER_NAME["book-solutions"].trim().toLowerCase();
+
 /**
  * Converts the raw files.json tree into the internal FileItem shape.
- * Folders have an empty fileId in the source data, so their id is
- * synthesized from the path (parent ids + name) to stay stable and unique.
+ * Any folder inside "ICSE Book Solutions" whose children are all `.html`/`.htm`
+ * files is normalized as a virtual `book` with naturally sorted chapters.
  */
-export function normalizeFileTree(raw: RawFileItem[], parentPath = ""): FileItem[] {
+export function normalizeFileTree(
+  raw: RawFileItem[],
+  parentPath = "",
+  inBookSolutions = false
+): FileItem[] {
   return raw.map((entry) => {
-    const isFolder = entry.type === "folder";
-    const id = isFolder ? `${parentPath}/${entry.name}` : entry.fileId || `${parentPath}/${entry.name}`;
+    const isBookRoot =
+      entry.type === "folder" && entry.name.trim().toLowerCase() === BOOK_SOLUTIONS_ROOT;
+    const nextInBookSolutions = inBookSolutions || isBookRoot;
+    const hasContainerType = entry.type === "folder" || entry.type === "book";
+    const id = hasContainerType
+      ? `${parentPath}/${entry.name}`
+      : entry.fileId || `${parentPath}/${entry.name}`;
+
+    const normalizedChildren = hasContainerType
+      ? normalizeFileTree(entry.children ?? [], id, nextInBookSolutions)
+      : undefined;
+
+    const hasOnlyHtmlFiles =
+      Boolean(normalizedChildren && normalizedChildren.length > 0) &&
+      normalizedChildren!.every((child) => child.type === "file" && isHtmlFile(child.name));
+
+    const isHtmlBookFolder =
+      entry.type === "folder" && nextInBookSolutions && !isBookRoot && hasOnlyHtmlFiles;
+
+    const isBook = entry.type === "book" || isHtmlBookFolder;
+
     return {
       id,
       name: entry.name,
-      type: entry.type,
+      type: isBook ? "book" : entry.type,
       driveId: entry.fileId,
       sizeLabel: formatBytes(entry.size),
       updatedAt: formatDate(entry.addedAt),
-      children: isFolder ? normalizeFileTree(entry.children ?? [], id) : undefined,
+      children: isBook
+        ? sortChaptersNaturally(normalizedChildren ?? [])
+        : normalizedChildren,
     };
   });
 }
 
-/** Recursively counts `type: "file"` entries (folders themselves don't count). */
+/** Recursively counts `type: "file"` entries (folders and books themselves don't count). */
 export function countFiles(items: FileItem[]): number {
   return items.reduce((total, item) => {
     if (item.type === "file") return total + 1;
@@ -206,7 +253,7 @@ export function getRecentRawFiles(items: RawFileItem[], limit = 5): RawFileItem[
   function walk(list: RawFileItem[]) {
     for (const item of list) {
       if (item.type === "file" && item.addedAt) files.push(item);
-      else if (item.type === "folder") walk(item.children ?? []);
+      else if (item.type === "folder" || item.type === "book") walk(item.children ?? []);
     }
   }
   walk(items);
