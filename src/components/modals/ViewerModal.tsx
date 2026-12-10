@@ -238,9 +238,55 @@ export default function ViewerModal() {
     border-color: #161d30 !important;
   }
 
+  .markdown-body img,
   img {
-    max-width: 100%;
-    height: auto;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    height: auto !important;
+    background: #f1f5f9 !important;
+    background-color: #f1f5f9 !important;
+    padding: 10px !important;
+    border-radius: 10px !important;
+    border: 1px solid #1e293b !important;
+    vertical-align: middle;
+  }
+
+  .markdown-body svg,
+  svg,
+  canvas,
+  object,
+  embed {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    background: #f1f5f9 !important;
+    background-color: #f1f5f9 !important;
+    padding: 10px !important;
+    border-radius: 10px !important;
+    border: 1px solid #1e293b !important;
+  }
+
+  /* Keep KaTeX math symbols (square roots, brackets, etc.) transparent */
+  .katex svg,
+  .katex-display svg,
+  .katex * svg {
+    background: transparent !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* Fix any text spans/fonts hardcoded to pure black in the source HTML */
+  [style*="color: #000"],
+  [style*="color:#000"],
+  [style*="color: black"],
+  [style*="color:black"],
+  [style*="color: rgb(0, 0, 0)"],
+  [style*="color:rgb(0,0,0)"],
+  font[color="black"],
+  font[color="#000000"],
+  font[color="#000"] {
+    color: #f1f5f9 !important;
   }
 
   pre {
