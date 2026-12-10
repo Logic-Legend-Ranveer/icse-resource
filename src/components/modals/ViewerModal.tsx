@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -66,6 +66,7 @@ export default function ViewerModal() {
   const mobileChapterRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const isBook = viewerFile?.type === "book";
+  const viewerId = viewerFile?.id ?? "";
   const chapters = useMemo(
     () => (isBook ? viewerFile?.children ?? [] : []),
     [isBook, viewerFile]
@@ -84,7 +85,7 @@ export default function ViewerModal() {
     const savedIndex = savedId ? list.findIndex((ch) => ch.id === savedId) : -1;
     setActiveChapterIndex(savedIndex >= 0 ? savedIndex : 0);
     setIsMobileChaptersOpen(false);
-  }, [viewerFile]);
+  }, [viewerId, viewerFile]);
 
   const activeFile = useMemo(() => {
     if (!viewerFile) return null;
@@ -92,10 +93,14 @@ export default function ViewerModal() {
     return chapters[activeChapterIndex] ?? chapters[0] ?? null;
   }, [viewerFile, isBook, chapters, activeChapterIndex]);
 
+  const activeFileId = activeFile?.id ?? "";
+  const activeDriveId = activeFile?.driveId ?? "";
+  const activeFileName = activeFile?.name ?? "";
+
   // Persist chapter selection & vertically align active card inside both chapter lists
   useEffect(() => {
-    if (!isBook || !viewerFile || !activeFile) return;
-    saveBookChapterId(viewerFile.id, activeFile.id);
+    if (!isBook || !viewerId || !activeFileId) return;
+    saveBookChapterId(viewerId, activeFileId);
 
     scrollChapterIntoList(
       desktopListRef.current,
@@ -107,11 +112,11 @@ export default function ViewerModal() {
       mobileChapterRefs.current[activeChapterIndex] ?? null,
       false
     );
-  }, [isBook, viewerFile, activeFile, activeChapterIndex]);
+  }, [isBook, viewerId, activeFileId, activeChapterIndex]);
 
   // Escape key closes mobile chapter drawer first, then modal
   useEffect(() => {
-    if (!viewerFile) return;
+    if (!viewerId) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (isMobileChaptersOpen) {
@@ -123,11 +128,11 @@ export default function ViewerModal() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [viewerFile, isMobileChaptersOpen, closeModal]);
+  }, [viewerId, isMobileChaptersOpen, closeModal]);
 
-  // Load non-HTML/non-PDF assets (images / Drive embeds) for the active file
+  // Load non-HTML/non-PDF assets (images / Drive embeds) only when the active file identity changes
   useEffect(() => {
-    if (!viewerFile) return;
+    if (!viewerId) return;
 
     if (isBook && chapters.length === 0) {
       setErrorMessage("This book has no chapters linked yet.");
@@ -135,30 +140,31 @@ export default function ViewerModal() {
       return;
     }
 
-    if (!activeFile) return;
+    if (!activeFileId) return;
 
     let cancelled = false;
-    const fileName = activeFile.name.toLowerCase();
-    const isHtml = fileName.endsWith(".html") || fileName.endsWith(".htm");
-    const isPdf = fileName.endsWith(".pdf");
+    const lower = activeFileName.toLowerCase();
+    const isHtmlFile = lower.endsWith(".html") || lower.endsWith(".htm");
+    const isPdfFile = lower.endsWith(".pdf");
 
-    setStatus("loading");
     setImageUrl(null);
     setErrorMessage("");
     setPdfControls(null);
 
-    if (!activeFile.driveId) {
+    if (!activeDriveId) {
       setErrorMessage("This file has no linked Drive document yet.");
       setStatus("error");
       return;
     }
 
-    if (isHtml || isPdf) {
+    if (isHtmlFile || isPdfFile) {
       setStatus("ready");
       return;
     }
 
-    fetchFileEmbed(activeFile.driveId)
+    setStatus("loading");
+
+    fetchFileEmbed(activeDriveId)
       .then((result) => {
         if (cancelled) return;
         setImageUrl(result.url);
@@ -173,12 +179,19 @@ export default function ViewerModal() {
     return () => {
       cancelled = true;
     };
-  }, [viewerFile, isBook, chapters.length, activeFile]);
+  }, [viewerId, isBook, chapters.length, activeFileId, activeDriveId, activeFileName]);
+
+  const handlePdfControlsChange = useCallback(
+    (controls: PdfControlState | null) => {
+      setPdfControls(controls);
+    },
+    []
+  );
 
   if (!viewerFile) return null;
 
-  const driveId = activeFile?.driveId ?? "";
-  const activeName = activeFile?.name ?? viewerFile.name;
+  const driveId = activeDriveId;
+  const activeName = activeFileName || viewerFile.name;
   const lowerName = activeName.toLowerCase();
 
   const isHtml = lowerName.endsWith(".html") || lowerName.endsWith(".htm");
@@ -373,7 +386,7 @@ export default function ViewerModal() {
               <>
                 {isHtml && driveId ? (
                   <HtmlNotesViewer
-                    key={activeFile.id}
+                    key={`${activeFile.id}-${driveId}`}
                     driveId={driveId}
                     fileName={activeFile.name}
                     onStatusChange={setHtmlStatus}
@@ -388,14 +401,14 @@ export default function ViewerModal() {
                   </div>
                 ) : isPdf && driveId ? (
                   <PdfCanvasViewer
-                    key={activeFile.id}
+                    key={`${activeFile.id}-${driveId}`}
                     url={pdfStreamUrl}
                     fileName={activeFile.name}
-                    onControlsChange={setPdfControls}
+                    onControlsChange={handlePdfControlsChange}
                   />
                 ) : (
                   <iframe
-                    key={activeFile.id}
+                    key={`${activeFile.id}-${driveId}`}
                     src={`https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`}
                     title={activeFile.name}
                     className="h-full w-full border-0 bg-[#05070d]"
