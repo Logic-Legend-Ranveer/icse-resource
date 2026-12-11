@@ -3,7 +3,7 @@
     "name": "Study Assets",
     "type": "folder",
     "fileId": "",
-    "size": 6253026636,
+    "size": 6253048512,
     "children": [
       {
         "name": "Biology",
@@ -5392,8 +5392,44 @@
         "name": "Physics",
         "type": "folder",
         "fileId": "",
-        "size": 733804424,
+        "size": 733826300,
         "children": [
+          {
+            "name": "CFQ(with answers)",
+            "type": "folder",
+            "fileId": "",
+            "size": 736710,
+            "children": [
+              {
+                "name": "Question Type 1 - Multiple Choice Questions.html",
+                "type": "file",
+                "fileId": "1aKyBq4bdZtVN5ZeAE6Tb-LS9ILryn6vt",
+                "size": 269761,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "Question Type 2 - Very Short Answer Questions.html",
+                "type": "file",
+                "fileId": "1hBsKuQPFQ0n355_f_eKMkWCvh0Y2hso3",
+                "size": 156504,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "Question Type 3 - Short Answer Questions.html",
+                "type": "file",
+                "fileId": "1fkcH0Z8gK6zFtUfPSVZUJ4dZaxwNbel1",
+                "size": 169472,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "Question Type 4 - Long Answer Type.html",
+                "type": "file",
+                "fileId": "1rC6Eeo53WhVwsqRa80SlNr0W59dOPVfz",
+                "size": 140973,
+                "addedAt": "2026-10-19"
+              }
+            ]
+          },
           {
             "name": "Chapterwise PYQs",
             "type": "folder",
@@ -5505,162 +5541,6 @@
                 "fileId": "1K3o9XnIWFwcyezSsiaCHLxm64t-3PvVn",
                 "size": 27650942,
                 "addedAt": "2026-09-23"
-              }
-            ]
-          },
-          {
-            "name": "physics-CFQ",
-            "type": "folder",
-            "fileId": "",
-            "size": 736710,
-            "children": [
-              {
-                "name": "Question Type 1 - Multiple Choice Questions.html",
-                "type": "file",
-                "fileId": "1aKyBq4bdZtVN5ZeAE6Tb-LS9ILryn6vt",
-                "size": 269761,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "Question Type 2 - Very Short Answer Questions.html",
-                "type": "file",
-                "fileId": "1hBsKuQPFQ0n355_f_eKMkWCvh0Y2hso3",
-                "size": 156504,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "Question Type 3 - Short Answer Questions.html",
-                "type": "file",
-                "fileId": "1fkcH0Z8gK6zFtUfPSVZUJ4dZaxwNbel1",
-                "size": 169472,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "Question Type 4 - Long Answer Type.html",
-                "type": "file",
-                "fileId": "1rC6Eeo53WhVwsqRa80SlNr0W59dOPVfz",
-                "size": 140973,
-                "addedAt": "2026-10-19"
-              }
-            ]
-          },
-          {
-            "name": "physics-PYQ",
-            "type": "folder",
-            "fileId": "",
-            "size": 2982839,
-            "children": [
-              {
-                "name": "2016 - Solved 2016 Question Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1szPexS23U8r91aVX5qm7Eca_p-je2kpN",
-                "size": 112367,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "2017 - Solved 2017 Question Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1bRG_JTAn2dxK_D4jCSFISpvjXhN73Q_y",
-                "size": 106781,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "2018 - Solved 2018 Question Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1uNR3wc5f7cQuNn8aXGD6SEy1VGK4LnXd",
-                "size": 156199,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "2019 - Solved 2019 Question Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1R_bRXOVyLFWuW1P1gTf_jf6EBr5sx7J6",
-                "size": 190006,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "2020 - Solved 2020 Question Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1gPTv3CpAFW0lf5b2X4fYhItE1RO81AJu",
-                "size": 207693,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "2022 - Solved 2022 Semester 2 Question Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "13vqqLEo1CBZCYIoYkueNtyMjvt9poxhJ",
-                "size": 74755,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "2023 - Solved 2023 Question Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1XBw6X1FIumO9HsSB8XRb1uryntfR8czf",
-                "size": 120735,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "2024 - Solved 2024 Question Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1daWgjna_c1lggjxsrUK1Sqo4BqxqNWhz",
-                "size": 242674,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "2025 - Solved 2025 Question Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1o9OCVkxM9sdclt5FTkC4u_DxlZkD4DSH",
-                "size": 175282,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "2026 - Solved 2026 Question Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "17MbcZcqrKoPCayXgbjecC7E_gM4Eflvz",
-                "size": 347731,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "Improvement 2025 - Solved 2025 Improvement Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1UP8BZMN5K49QipjTz8Vm4tIPKuznnWYf",
-                "size": 248415,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "Improvement 2026 - Solved 2026 Improvement Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1b4ekl-QRqHsMeD7sAaXt-DiMQwv1GPqw",
-                "size": 211970,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "Specimen 2024 - Solved 2024 Specimen Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "19nNRkfe6y0_z81B-pd_rgWXUbkNU275b",
-                "size": 180120,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "Specimen 2025 - Solved 2025 Specimen Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1EbnLDjhy4tyI85UrdxVD6sADj_pDLVSi",
-                "size": 196160,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "Specimen 2026 - Solved 2026 Specimen Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "1d7Pkg5EqQr8UGAkjOG0wyBN_MYTgVrMy",
-                "size": 224728,
-                "addedAt": "2026-10-19"
-              },
-              {
-                "name": "Specimen 2027 - Solved 2027 Specimen Paper ICSE Class 10 Physics.html",
-                "type": "file",
-                "fileId": "13xHBWRt5CbFqJRaxHQy9FmtLYJ89Eti2",
-                "size": 187223,
-                "addedAt": "2026-10-19"
               }
             ]
           },
@@ -5884,10 +5764,130 @@
             ]
           },
           {
+            "name": "PYQ(solved)",
+            "type": "folder",
+            "fileId": "",
+            "size": 2982839,
+            "children": [
+              {
+                "name": "2016 - Solved 2016 Question Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1szPexS23U8r91aVX5qm7Eca_p-je2kpN",
+                "size": 112367,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "2017 - Solved 2017 Question Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1bRG_JTAn2dxK_D4jCSFISpvjXhN73Q_y",
+                "size": 106781,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "2018 - Solved 2018 Question Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1uNR3wc5f7cQuNn8aXGD6SEy1VGK4LnXd",
+                "size": 156199,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "2019 - Solved 2019 Question Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1R_bRXOVyLFWuW1P1gTf_jf6EBr5sx7J6",
+                "size": 190006,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "2020 - Solved 2020 Question Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1gPTv3CpAFW0lf5b2X4fYhItE1RO81AJu",
+                "size": 207693,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "2022 - Solved 2022 Semester 2 Question Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "13vqqLEo1CBZCYIoYkueNtyMjvt9poxhJ",
+                "size": 74755,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "2023 - Solved 2023 Question Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1XBw6X1FIumO9HsSB8XRb1uryntfR8czf",
+                "size": 120735,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "2024 - Solved 2024 Question Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1daWgjna_c1lggjxsrUK1Sqo4BqxqNWhz",
+                "size": 242674,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "2025 - Solved 2025 Question Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1o9OCVkxM9sdclt5FTkC4u_DxlZkD4DSH",
+                "size": 175282,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "2026 - Solved 2026 Question Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "17MbcZcqrKoPCayXgbjecC7E_gM4Eflvz",
+                "size": 347731,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "Improvement 2025 - Solved 2025 Improvement Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1UP8BZMN5K49QipjTz8Vm4tIPKuznnWYf",
+                "size": 248415,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "Improvement 2026 - Solved 2026 Improvement Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1b4ekl-QRqHsMeD7sAaXt-DiMQwv1GPqw",
+                "size": 211970,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "Specimen 2024 - Solved 2024 Specimen Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "19nNRkfe6y0_z81B-pd_rgWXUbkNU275b",
+                "size": 180120,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "Specimen 2025 - Solved 2025 Specimen Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1EbnLDjhy4tyI85UrdxVD6sADj_pDLVSi",
+                "size": 196160,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "Specimen 2026 - Solved 2026 Specimen Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "1d7Pkg5EqQr8UGAkjOG0wyBN_MYTgVrMy",
+                "size": 224728,
+                "addedAt": "2026-10-19"
+              },
+              {
+                "name": "Specimen 2027 - Solved 2027 Specimen Paper ICSE Class 10 Physics.html",
+                "type": "file",
+                "fileId": "13xHBWRt5CbFqJRaxHQy9FmtLYJ89Eti2",
+                "size": 187223,
+                "addedAt": "2026-10-19"
+              }
+            ]
+          },
+          {
             "name": "Question Banks",
             "type": "folder",
             "fileId": "",
-            "size": 604698758,
+            "size": 604720634,
             "children": [
               {
                 "name": "CFQ-ICSE-Physics-X-1.pdf",
@@ -5907,7 +5907,7 @@
                 "name": "Physics - Chapterwise PYQs.pdf",
                 "type": "file",
                 "fileId": "1FvjdC624IhM6UnyZG3zPkubjcrHZwJlE",
-                "size": 1164460,
+                "size": 1186336,
                 "addedAt": "2026-10-28"
               },
               {
@@ -6004,13 +6004,13 @@
     "name": "ICSE 2027 Syllabus",
     "type": "folder",
     "fileId": "",
-    "size": 57388596,
+    "size": 57391396,
     "children": [
       {
         "name": "1.-ICSE-Year-2027-Examination-Timetable-and-Instructions-to-Candidates.pdf",
         "type": "file",
         "fileId": "13QjEq8xaeiQdWyyKu5sCWozRf-cyftek",
-        "size": 1897051,
+        "size": 1899851,
         "addedAt": "2026-11-10"
       },
       {
@@ -6124,19 +6124,19 @@
     "name": "Official CISCE Resources",
     "type": "folder",
     "fileId": "",
-    "size": 224655813,
+    "size": 225635998,
     "children": [
       {
         "name": "ICSE PYQ(Official)",
         "type": "folder",
         "fileId": "",
-        "size": 177766161,
+        "size": 178736829,
         "children": [
           {
             "name": "2017",
             "type": "folder",
             "fileId": "",
-            "size": 7334650,
+            "size": 7338312,
             "children": [
               {
                 "name": "011 ENG1 - 2017.pdf",
@@ -6156,7 +6156,7 @@
                 "name": "051 HIN - 2017.pdf",
                 "type": "file",
                 "fileId": "18r8dhAz0Heji_q0lD9-ks6GHEN5PRC_p",
-                "size": 931002,
+                "size": 934664,
                 "addedAt": "2026-09-17"
               },
               {
@@ -6312,7 +6312,7 @@
             "name": "2018",
             "type": "folder",
             "fileId": "",
-            "size": 8014511,
+            "size": 8021149,
             "children": [
               {
                 "name": "011 ENG1 - 2018.pdf",
@@ -6332,14 +6332,14 @@
                 "name": "051 HIN - 2018.pdf",
                 "type": "file",
                 "fileId": "1L2_EaZ8PA7X9RYUuvHPz8lz3OI-KWSKR",
-                "size": 904203,
+                "size": 907853,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "191 SAN - 2018.pdf",
                 "type": "file",
                 "fileId": "1xC5rYNGQZE-dU-SHLo_2d4LfiuINUTGX",
-                "size": 542011,
+                "size": 544999,
                 "addedAt": "2026-09-17"
               },
               {
@@ -6495,7 +6495,7 @@
             "name": "2019",
             "type": "folder",
             "fileId": "",
-            "size": 4299863,
+            "size": 4301913,
             "children": [
               {
                 "name": "011 ENG1 - 2019.pdf",
@@ -6515,14 +6515,14 @@
                 "name": "051 HIN1 - 2019.pdf",
                 "type": "file",
                 "fileId": "1lbsxmIHIodkgsyfrH2Ztq0W7zNDfoywC",
-                "size": 101744,
+                "size": 102845,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "191 SAN1 - 2019.pdf",
                 "type": "file",
                 "fileId": "1lbnnTLOT-7H8j4fmz95lCut2i5TG74M-",
-                "size": 65589,
+                "size": 66538,
                 "addedAt": "2026-09-17"
               },
               {
@@ -6692,7 +6692,7 @@
             "name": "2020",
             "type": "folder",
             "fileId": "",
-            "size": 4432588,
+            "size": 4440164,
             "children": [
               {
                 "name": "011 ENG1 - 2020.pdf",
@@ -6712,14 +6712,14 @@
                 "name": "051 HIN1 - 2020.pdf",
                 "type": "file",
                 "fileId": "1irwBSNdFovp4pxQ6nEfNXU1uCdaE0Pf1",
-                "size": 223884,
+                "size": 224986,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "191 SAN1 - 2020.pdf",
                 "type": "file",
                 "fileId": "1tGCj4dMvXU8x0Gn4EWLIxFJe4gYoL7UV",
-                "size": 247440,
+                "size": 248291,
                 "addedAt": "2026-09-17"
               },
               {
@@ -6747,7 +6747,7 @@
                 "name": "521 SCI1 - 2020.pdf",
                 "type": "file",
                 "fileId": "1RKrUc8EP_bRwi0w0mbfgasF5CSQWHyg0",
-                "size": 224393,
+                "size": 230016,
                 "addedAt": "2026-09-17"
               },
               {
@@ -6882,20 +6882,20 @@
             "name": "2023",
             "type": "folder",
             "fileId": "",
-            "size": 11247897,
+            "size": 11381212,
             "children": [
               {
                 "name": "ICSE 2023 - 011 ENG1.pdf",
                 "type": "file",
                 "fileId": "1s-1hu6jKAMuc58VOj-77BZ8NdODvA90c",
-                "size": 112184,
+                "size": 115633,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 012 ENG2.pdf",
                 "type": "file",
                 "fileId": "1WHB3riEDDs2VxMleNIdXeGmo14krPoLL",
-                "size": 43300,
+                "size": 47162,
                 "addedAt": "2026-09-17"
               },
               {
@@ -6951,28 +6951,28 @@
                 "name": "ICSE 2023 - 091 MAR.pdf",
                 "type": "file",
                 "fileId": "1yS-pwpUFfpyDS4bWJgOBvZrUnbE1Pk32",
-                "size": 252639,
+                "size": 251413,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 101 NEP.pdf",
                 "type": "file",
                 "fileId": "1qKqwQfg31gjd_3_o5wPWmdbL0BE0cq2k",
-                "size": 238085,
+                "size": 236947,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 111 ODI.pdf",
                 "type": "file",
                 "fileId": "1RvCSW-CqUEtpUc0EfnwfPDlI0clW8hP7",
-                "size": 254685,
+                "size": 253818,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 121 PUN.pdf",
                 "type": "file",
                 "fileId": "1EJCBdkWi8s2ACNba-qOZvfiboqMpiLkb",
-                "size": 234548,
+                "size": 233822,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7000,7 +7000,7 @@
                 "name": "ICSE 2023 - 171 MIZ.pdf",
                 "type": "file",
                 "fileId": "182O_1O0KSE9oC5wh1mOMTiZACw-MZLlK",
-                "size": 233276,
+                "size": 232923,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7021,14 +7021,14 @@
                 "name": "ICSE 2023 - 271 FRE.pdf",
                 "type": "file",
                 "fileId": "1KNDa1wH9jqvOGPCcMMJ0r1Dq4fpRXlX9",
-                "size": 125559,
+                "size": 128393,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 281 GER.pdf",
                 "type": "file",
                 "fileId": "1tUv3M97VXW3-eAyOjX6dgCAQMKF1JQHa",
-                "size": 134762,
+                "size": 137497,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7077,49 +7077,49 @@
                 "name": "ICSE 2023 - 501 HCG1.pdf",
                 "type": "file",
                 "fileId": "1TvjnGYX6zfLL_PO1Wnpm1CajY9w-W5es",
-                "size": 366524,
+                "size": 370918,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 502 HCG2.pdf",
                 "type": "file",
                 "fileId": "1mYjcjEhcljXLscB_VC9nmqk1YUE3rY2J",
-                "size": 222584,
+                "size": 228959,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 511 MAT.pdf",
                 "type": "file",
                 "fileId": "1V5c6GK3C9oQogE3L6Jy_F8TStd1yBpm7",
-                "size": 426172,
+                "size": 432053,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 521 SCI1.pdf",
                 "type": "file",
                 "fileId": "1tY0_A9kCNdugO0QlePePmH6htonKiKVY",
-                "size": 304032,
+                "size": 309525,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 522 SCI2.pdf",
                 "type": "file",
                 "fileId": "1nkQ8m7RwM5n_URHkUrR-eUrq6xdPVCKL",
-                "size": 128776,
+                "size": 133526,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 523 SCI3.pdf",
                 "type": "file",
                 "fileId": "1i4-RwLT3QaJjFs_SMu8gbaK5EGIVYkss",
-                "size": 509356,
+                "size": 514094,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 531 FRE (GR-III).pdf",
                 "type": "file",
                 "fileId": "1jJtlpr9bpm2rYQR58kfAlJlKsba6J3zl",
-                "size": 61949,
+                "size": 64649,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7133,105 +7133,105 @@
                 "name": "ICSE 2023 - 551 GER (GR-III).pdf",
                 "type": "file",
                 "fileId": "1dhnvDbT81gD3wYD-B1OMYfMbdLBiw0GW",
-                "size": 62342,
+                "size": 65283,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 581 HGT1.pdf",
                 "type": "file",
                 "fileId": "1Lezm4fYmetjLe3N_z4XcJE8zzgq3s8Wp",
-                "size": 79006,
+                "size": 83325,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 582 HGT2.pdf",
                 "type": "file",
                 "fileId": "1jzg8s4PPUSmaKMTU8_WAnFYB7VylgolA",
-                "size": 129376,
+                "size": 135302,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 601 ART1.pdf",
                 "type": "file",
                 "fileId": "1NccBr7JN7k8OGIxPtrrd3nkHoL1TGi-O",
-                "size": 12870,
+                "size": 13372,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 602 ART2.pdf",
                 "type": "file",
                 "fileId": "11tLlTMIlY2rCa6sV0L3Tzq7fzzg3C4rt",
-                "size": 10784,
+                "size": 11213,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 603 ART3.pdf",
                 "type": "file",
                 "fileId": "1hRKHZ8j8QhQpBtvvvIOYw-ldlZa5wv2x",
-                "size": 13975,
+                "size": 14629,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 604 ART4.pdf",
                 "type": "file",
                 "fileId": "1EUu76isTfkRQOX9UE3HDZZIwXUp7viZc",
-                "size": 17167,
+                "size": 17747,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 631 CST.pdf",
                 "type": "file",
                 "fileId": "1PleUFwxhOsr0i7QTBJn8DZrHEy1XzrY7",
-                "size": 64123,
+                "size": 68151,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 641 ECO.pdf",
                 "type": "file",
                 "fileId": "1fhYvzKOthETDLdlUKt1QHCT0nORA0CGs",
-                "size": 83450,
+                "size": 87081,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 651 TDA.pdf",
                 "type": "file",
                 "fileId": "16Z-pIREyIUX5awbeD_5JzG1tJ038H100",
-                "size": 154823,
+                "size": 156758,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 681 HSC.pdf",
                 "type": "file",
                 "fileId": "1PHdMG9JRPzo4EjY0gTacsEkt-CNBbQwL",
-                "size": 58689,
+                "size": 62052,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 691 CKY.pdf",
                 "type": "file",
                 "fileId": "1aaAgwUrSJ4Yu7F9FT_HGjzyfucWJDCAF",
-                "size": 61281,
+                "size": 64689,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 701 FAD.pdf",
                 "type": "file",
                 "fileId": "19h8JHVEmmi2IERzcqKYQMQx9qPT3O2NM",
-                "size": 57509,
+                "size": 60361,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 721 PED.pdf",
                 "type": "file",
                 "fileId": "17wIJDoAgCvzOHIBlxIijYa1-IZzVkcZv",
-                "size": 58398,
+                "size": 64187,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 731 HPM.pdf",
                 "type": "file",
                 "fileId": "1DEJvYEn0-zTAN-pdZKbnjEtG5FB4FK_e",
-                "size": 33098,
+                "size": 36192,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7245,91 +7245,91 @@
                 "name": "ICSE 2023 - 771 FRE (GR-II).pdf",
                 "type": "file",
                 "fileId": "1EuiFcnk7GWAdLCjQne36diO09EtUqcXB",
-                "size": 97496,
+                "size": 100377,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 821 EVS.pdf",
                 "type": "file",
                 "fileId": "1M_KtHDFrC3CA6sfKRl_EhLGyeI40GKsn",
-                "size": 33672,
+                "size": 36816,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 841 YOG.pdf",
                 "type": "file",
                 "fileId": "1CiCF7B43uaFM-rHWZz6PLfmpY1pJT89-",
-                "size": 42031,
+                "size": 46142,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 861 CTA.pdf",
                 "type": "file",
                 "fileId": "1krsLMXRNtHJZSmpcvTWVsA3TkSaGvCWz",
-                "size": 93550,
+                "size": 97270,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 871 EAS.pdf",
                 "type": "file",
                 "fileId": "1c38AKl8XQQRGIBq2FmStOW81BlzUODc3",
-                "size": 40192,
+                "size": 43628,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 881 CAS.pdf",
                 "type": "file",
                 "fileId": "1ta7PPUcJqMjRED1VqZuYlRAXLYZya3So",
-                "size": 84997,
+                "size": 88953,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 891 ENA.pdf",
                 "type": "file",
                 "fileId": "1jQ-kSHoWnVW9WRIIGirvIHGGZDdeCOAU",
-                "size": 89834,
+                "size": 93765,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 901 MMC.pdf",
                 "type": "file",
                 "fileId": "1rFhX6a-6tVjf2g5SIzAJpBAk3pOTyvrS",
-                "size": 36018,
+                "size": 39350,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 911 IMH.pdf",
                 "type": "file",
                 "fileId": "1DcSAVWu-PQ-DWZ0GviB082YBe-JpdUMn",
-                "size": 87219,
+                "size": 91617,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 921 IMC.pdf",
                 "type": "file",
                 "fileId": "18HIBRg9pqu5s1u7XxjdAEVDqRc1eK7sJ",
-                "size": 54920,
+                "size": 57623,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 931 WMS.pdf",
                 "type": "file",
                 "fileId": "10SfugbCaGvnOVTii6pIlRsJAaUeWrmB7",
-                "size": 60429,
+                "size": 64058,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 941 IND.pdf",
                 "type": "file",
                 "fileId": "1H1FTyCPMuKQaC1JeXs_qeRHe3Z0rMCV1",
-                "size": 40490,
+                "size": 44216,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2023 - 951 DMA.pdf",
                 "type": "file",
                 "fileId": "1RNn49KZEVfrzQ7nUok5ubD1S_8Erbfzz",
-                "size": 326211,
+                "size": 330207,
                 "addedAt": "2026-09-17"
               }
             ]
@@ -7338,34 +7338,34 @@
             "name": "2024",
             "type": "folder",
             "fileId": "",
-            "size": 35345799,
+            "size": 35493559,
             "children": [
               {
                 "name": "ICSE 2024 - 011 ENG1.pdf",
                 "type": "file",
                 "fileId": "1q5pmtF6KveLg87qvZ5ZPQzsMKDVOIRck",
-                "size": 318975,
+                "size": 322317,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 012 ENG2.pdf",
                 "type": "file",
                 "fileId": "1LlRZHt_uhPxcqnd6cBt7TtpBxL4Hm1GR",
-                "size": 201411,
+                "size": 205838,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 021 ASM.pdf",
                 "type": "file",
                 "fileId": "1tzKezC28XhheEZVgs3F0INrfC2OuzIhl",
-                "size": 138339,
+                "size": 137717,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 031 BEN.pdf",
                 "type": "file",
                 "fileId": "1WKPSt_cq6VgLOw63k56S9LM-F78K7l_G",
-                "size": 142960,
+                "size": 142496,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7379,14 +7379,14 @@
                 "name": "ICSE 2024 - 051 HIN.pdf",
                 "type": "file",
                 "fileId": "1ZHHBirCajXKK7nbSGcPJJe_7e7yEmkHx",
-                "size": 112718,
+                "size": 112068,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 061 KAN.pdf",
                 "type": "file",
                 "fileId": "11ava3InekaQvhKs6jNeqXEBMqR3OQN6o",
-                "size": 133102,
+                "size": 132362,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7407,42 +7407,42 @@
                 "name": "ICSE 2024 - 091 MAR.pdf",
                 "type": "file",
                 "fileId": "1Y0YYAkjPw6AbmnhNiraio92VnxTaWqoK",
-                "size": 112677,
+                "size": 111990,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 101 NEP.pdf",
                 "type": "file",
                 "fileId": "12KTtFvKziwg3ixIhpoQxZqFEQQNYvJxa",
-                "size": 106924,
+                "size": 106281,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 111 ODI.pdf",
                 "type": "file",
                 "fileId": "1hKNXNoyVX28MuHDtJ6yENprbBU2R3L3E",
-                "size": 137822,
+                "size": 137028,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 121 PUN.pdf",
                 "type": "file",
                 "fileId": "11b9OwFjao9nqS2QbDCFuIrtL7hJlkUpw",
-                "size": 113100,
+                "size": 112670,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 131 TAM.pdf",
                 "type": "file",
                 "fileId": "1G65lCSrG6GRlcLDoIyszF_aUK5--Z3KJ",
-                "size": 131421,
+                "size": 130979,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 141 TEL.pdf",
                 "type": "file",
                 "fileId": "1mOKy3_1ZRRgcZOYP7v98LDB8Kd77Wn0m",
-                "size": 128470,
+                "size": 128060,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7463,7 +7463,7 @@
                 "name": "ICSE 2024 - 191 SAN.pdf",
                 "type": "file",
                 "fileId": "1wBenLvwwP9ttCyfMozj8nFRYpAM27LzK",
-                "size": 103835,
+                "size": 103216,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7477,14 +7477,14 @@
                 "name": "ICSE 2024 - 271 FRE.pdf",
                 "type": "file",
                 "fileId": "12YYez4Ze56f6Px_-f16npY6v53ENHdgo",
-                "size": 374796,
+                "size": 377691,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 281 GER.pdf",
                 "type": "file",
                 "fileId": "1-NWuKjsEFOthTkGXwByQn5uowpo7P0ob",
-                "size": 373488,
+                "size": 376129,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7526,49 +7526,49 @@
                 "name": "ICSE 2024 - 501 HCG1.pdf",
                 "type": "file",
                 "fileId": "1bic7pHIl7jEJS11lb5q2HNrj7KoyfMsD",
-                "size": 426645,
+                "size": 431547,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 502 HCG2.pdf",
                 "type": "file",
                 "fileId": "1_ar75dUnGO1FTx5JxlsT_EWC7yC-Jebn",
-                "size": 595526,
+                "size": 602264,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 511 MAT.pdf",
                 "type": "file",
                 "fileId": "1p0vcP6Eyt8EXdwFA6s5msOsk7VEC6aYn",
-                "size": 1097868,
+                "size": 1104276,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 521 SCI1.pdf",
                 "type": "file",
                 "fileId": "1kUBkzGLsJp_ka9ScTXd8pU_NOOvQFgh8",
-                "size": 816311,
+                "size": 822476,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 522 SCI2.pdf",
                 "type": "file",
                 "fileId": "1fcT6eA39-win-5i_uctpLm7NJwVi5-Uh",
-                "size": 316066,
+                "size": 321854,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 523 SCI3.pdf",
                 "type": "file",
                 "fileId": "1auzQbtstZEK7RNLz3xefvo1ugOkytHje",
-                "size": 537943,
+                "size": 543203,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 531 FRE.pdf",
                 "type": "file",
                 "fileId": "1ZWpeqzjppTQl3GXP164TyCMhsv3Zg0sw",
-                "size": 207573,
+                "size": 210732,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7582,196 +7582,196 @@
                 "name": "ICSE 2024 - 551 GER.pdf",
                 "type": "file",
                 "fileId": "1sb1ybyzCpeLsMSPAaTHgC6AGxH2QsWV8",
-                "size": 185122,
+                "size": 188263,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 581 HGT1.pdf",
                 "type": "file",
                 "fileId": "10s5F_b6YbrG6J1I4n9Pp9imhvN73mPJt",
-                "size": 298522,
+                "size": 302747,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 582 HGT2.pdf",
                 "type": "file",
                 "fileId": "1pQYE6R6ZQg1w6GYf87EnS-m7ayFYhkIv",
-                "size": 423786,
+                "size": 429622,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 601 ART1.pdf",
                 "type": "file",
                 "fileId": "1k-NLshiXzWGV_vWOTyU8lS_IU4DnDq7d",
-                "size": 141085,
+                "size": 141633,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 602 ART2.pdf",
                 "type": "file",
                 "fileId": "1MsLjnzjZt5MHveknxYFi-m8Q4FZCdUv6",
-                "size": 138089,
+                "size": 138627,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 603 ART3.pdf",
                 "type": "file",
                 "fileId": "1Ri7ca30ML57QqC1-aU_1cp6TKGpY9RVx",
-                "size": 163797,
+                "size": 164524,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 604 ART4.pdf",
                 "type": "file",
                 "fileId": "1maz2Ta3B6bVJZfkJXteLWos-fkamGRAA",
-                "size": 161953,
+                "size": 162553,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 631 CST.pdf",
                 "type": "file",
                 "fileId": "1JpQQNW0mxfo0pYgVBGdckAACB8EcohT3",
-                "size": 262009,
+                "size": 266544,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 641 ECO.pdf",
                 "type": "file",
                 "fileId": "1eakGXfox-WVvpOtSuUH_o5QxwzNZYLiK",
-                "size": 217789,
+                "size": 222140,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 651 TDA.pdf",
                 "type": "file",
                 "fileId": "15FdLdByN3gyIHt-K7iC-TyYOpyskpYoQ",
-                "size": 548810,
+                "size": 550823,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 681 HSC.pdf",
                 "type": "file",
                 "fileId": "1VsUszcywFbktGWLvLaURJ-urHf21ZsnI",
-                "size": 178818,
+                "size": 182775,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 691 CKY.pdf",
                 "type": "file",
                 "fileId": "17V5mqXy6s54o5gOXxO65SXgeKG-uYcz9",
-                "size": 251609,
+                "size": 255660,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 701 FAD.pdf",
                 "type": "file",
                 "fileId": "1nQPnXGpflla7Yne2UEjM7sI5geUUeJf1",
-                "size": 229932,
+                "size": 233306,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 721 PED.pdf",
                 "type": "file",
                 "fileId": "1ZY-iKBuBIeSVWvJVmIVSb0EyhbppB0Ql",
-                "size": 248599,
+                "size": 255075,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 731 HPM.pdf",
                 "type": "file",
                 "fileId": "1tQ5jUjh0WIn43HuioLaxQeZXtlql4hGR",
-                "size": 179630,
+                "size": 183293,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 771 FRE.pdf",
                 "type": "file",
                 "fileId": "1V0GR3CXItYxdX1Y8WXKIRO8DSfVCe1F2",
-                "size": 271093,
+                "size": 273908,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 821 EVS.pdf",
                 "type": "file",
                 "fileId": "1DTDF2b72C4lcv_gMemqO0VRWDGUKpscg",
-                "size": 415047,
+                "size": 419004,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 841 YOG.pdf",
                 "type": "file",
                 "fileId": "1RAmGnxn0gHJ4m5-aOmk3pxdS6RXXcQN9",
-                "size": 438884,
+                "size": 444062,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 861 CTA.pdf",
                 "type": "file",
                 "fileId": "1WTDBaQG5a_8FVItrXpGm5EtBQb0cQczz",
-                "size": 280236,
+                "size": 284492,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 871 EAS.pdf",
                 "type": "file",
                 "fileId": "1YnoPImbeHI4IgRFFtplR5uzpuwEVH2nx",
-                "size": 515242,
+                "size": 520156,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 881 CAS.pdf",
                 "type": "file",
                 "fileId": "16sfS5qh6DHLNKyYTBsxiZCL-qCCxTP8w",
-                "size": 235746,
+                "size": 239717,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 891 ENA.pdf",
                 "type": "file",
                 "fileId": "1qtq8ustmmgk2OCQwG6JLER_IQ4k64NiT",
-                "size": 365958,
+                "size": 370168,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 901 MMC.pdf",
                 "type": "file",
                 "fileId": "1zLtFCAxU_DrvIso-4-j7aVcqdFCYa-sD",
-                "size": 305311,
+                "size": 309640,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 911 IMH.pdf",
                 "type": "file",
                 "fileId": "1Erngse8B2T80m7iFFXTnolaayMe1qEJd",
-                "size": 213050,
+                "size": 217775,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 921 IMC.pdf",
                 "type": "file",
                 "fileId": "1GxrNfR_TA8LPXtCK-YVUN8x0G0WXohvt",
-                "size": 263011,
+                "size": 266401,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 931 WMS.pdf",
                 "type": "file",
                 "fileId": "1s--ps1UrRyvW0te8r_Ge08HeDzuNkW_L",
-                "size": 231243,
+                "size": 234796,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 941 IND.pdf",
                 "type": "file",
                 "fileId": "1uJI-kyu83cM_nPifiwngZ5b7ZPGU4sFt",
-                "size": 227935,
+                "size": 232341,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2024 - 951 DMA.pdf",
                 "type": "file",
                 "fileId": "1GVRVeIjKss2savKYZfuKfU6eVNSorlmC",
-                "size": 1006774,
+                "size": 1011571,
                 "addedAt": "2026-09-17"
               }
             ]
@@ -7780,20 +7780,20 @@
             "name": "2025(Improvement examination)",
             "type": "folder",
             "fileId": "",
-            "size": 20407790,
+            "size": 20511802,
             "children": [
               {
                 "name": "ICSE 2025 Improvement - 011 - ENG1.pdf",
                 "type": "file",
                 "fileId": "1PqPHyGU5dviYEUfmtPZBslH1ZnxGpeU2",
-                "size": 329107,
+                "size": 333337,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 012 - ENG2.pdf",
                 "type": "file",
                 "fileId": "1iCOWzReLdhwXoV7xolnDAjZtIakMhkPh",
-                "size": 205242,
+                "size": 210072,
                 "addedAt": "2026-09-17"
               },
               {
@@ -7863,133 +7863,133 @@
                 "name": "ICSE 2025 Improvement - 271 - FRE27.pdf",
                 "type": "file",
                 "fileId": "1Uf7xn6bCbkaZfjC-DUH13J5qP_to2g9L",
-                "size": 355540,
+                "size": 358841,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 281 - GER28.pdf",
                 "type": "file",
                 "fileId": "1fBizGCse8weE_Nh1iQ8C2_5XopwwUwXT",
-                "size": 335101,
+                "size": 338013,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 361 - SPA36.pdf",
                 "type": "file",
                 "fileId": "1f_3wjx5Tu_LZrYl4i85KlhKTJCr_QUBI",
-                "size": 1240721,
+                "size": 1243670,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 501 - HCG1.pdf",
                 "type": "file",
                 "fileId": "1hlBwgAb2pKAO9XiA4MnsUK_rbdyw_9z-",
-                "size": 1072834,
+                "size": 1078057,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 502 - HCG2.pdf",
                 "type": "file",
                 "fileId": "1oFyg2sx-SQcs3XiD0CdFq2l86wNH6_h2",
-                "size": 676061,
+                "size": 682942,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 IMPROVEMENT - 511 MAT.pdf",
                 "type": "file",
                 "fileId": "1K7m_vusRuDv8pzeNvjSpvFJYmvcdzGqs",
-                "size": 756785,
+                "size": 763374,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 IMPROVEMENT - 521 - SCI1.pdf",
                 "type": "file",
                 "fileId": "1b6HEXrjCa21QY3_xQ1939pAuuLFQsNbp",
-                "size": 666604,
+                "size": 672845,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 522 - SCI2.pdf",
                 "type": "file",
                 "fileId": "1kxyehw-_Qy7PtuSx0Sc4vTBIYpdWR-tR",
-                "size": 461628,
+                "size": 467030,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 523 - SCI3.pdf",
                 "type": "file",
                 "fileId": "1i8_L9fCiEmajQTr4eNrJysunKbibwLEA",
-                "size": 1401221,
+                "size": 1407507,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 631 - CST.pdf",
                 "type": "file",
                 "fileId": "1SBseYBdDpt8aWP7fiFY7KGPThTqN6ZDK",
-                "size": 337970,
+                "size": 343013,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 641 - ECO.pdf",
                 "type": "file",
                 "fileId": "10XyziJxCtegLVEod_UjZ8WoTsMUAGb4Q",
-                "size": 582888,
+                "size": 587251,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 681 - HSC.pdf",
                 "type": "file",
                 "fileId": "1uOx0h47lFqqFysKpkvi-HdqmEjhfPAKJ",
-                "size": 845279,
+                "size": 850194,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 701 - FAD.pdf",
                 "type": "file",
                 "fileId": "12cypk7gOgB-6Vgp5aFQuDZR5hByUqvNN",
-                "size": 361682,
+                "size": 366033,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 721 - PED.pdf",
                 "type": "file",
                 "fileId": "1X8aBiPPk2MvUzZLs47luYC9rm9o4tqt5",
-                "size": 323686,
+                "size": 330092,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 821 - EVS.pdf",
                 "type": "file",
                 "fileId": "1m1cudpIEbc0wgy49Orj5h4kBZY3oA6A4",
-                "size": 410313,
+                "size": 414474,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 861 - CTA.pdf",
                 "type": "file",
                 "fileId": "18ad3g4-6QB_So99h78w8EDcEuOlakaM9",
-                "size": 310643,
+                "size": 315748,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 871 - EAS.pdf",
                 "type": "file",
                 "fileId": "1x_eaa6My65Q8Bjc16_vOcdE__6kn56IO",
-                "size": 760407,
+                "size": 765940,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 881 - CAS.pdf",
                 "type": "file",
                 "fileId": "1U2PM7cKx_jn1i2bcfDPTZPwOvtWyLVxT",
-                "size": 615900,
+                "size": 620510,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 Improvement - 891 - ENA.pdf",
                 "type": "file",
                 "fileId": "1jj5dq80vNeKTQqPHoz6LKqC5vQhxjhKr",
-                "size": 1231321,
+                "size": 1236002,
                 "addedAt": "2026-09-17"
               }
             ]
@@ -7998,7 +7998,7 @@
             "name": "2025(Main examination)",
             "type": "folder",
             "fileId": "",
-            "size": 33562742,
+            "size": 33763883,
             "children": [
               {
                 "name": "ICSE 2025 - 011 ENG1 - QP.pdf",
@@ -8011,7 +8011,7 @@
                 "name": "ICSE 2025 - 012 ENG2 - QP.pdf",
                 "type": "file",
                 "fileId": "10nCHp5bwO5QR_JGZY6O3xB-huETSesWA",
-                "size": 209423,
+                "size": 213904,
                 "addedAt": "2026-09-17"
               },
               {
@@ -8025,7 +8025,7 @@
                 "name": "ICSE 2025 - 031 BEN - QP.pdf",
                 "type": "file",
                 "fileId": "17e5pTuFIbeuNgdVqfW-KJ0bmfQ3msuQH",
-                "size": 214422,
+                "size": 215271,
                 "addedAt": "2026-09-17"
               },
               {
@@ -8039,7 +8039,7 @@
                 "name": "ICSE 2025 - 051 HIN - QP.pdf",
                 "type": "file",
                 "fileId": "1Lvu3kPFYNjUkUPnkLp0S5o5FQ31V--XD",
-                "size": 102386,
+                "size": 103159,
                 "addedAt": "2026-09-17"
               },
               {
@@ -8144,7 +8144,7 @@
                 "name": "ICSE 2025 - 221 ARB - QP.pdf",
                 "type": "file",
                 "fileId": "1Uw8SkVUmdfXdLd5Tl5USPulBcNvguWzK",
-                "size": 63882,
+                "size": 64572,
                 "addedAt": "2026-09-17"
               },
               {
@@ -8172,14 +8172,14 @@
                 "name": "ICSE 2025 - 271 FRE - QP.pdf",
                 "type": "file",
                 "fileId": "11SDpt9ckk9fc1OeBbaISmLO4gTNrNlak",
-                "size": 265214,
+                "size": 268478,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 281 GER - QP.pdf",
                 "type": "file",
                 "fileId": "1LT4QCAoWcBjLYue-4CWUQtZlEXFv2KNZ",
-                "size": 321802,
+                "size": 324806,
                 "addedAt": "2026-09-17"
               },
               {
@@ -8193,7 +8193,7 @@
                 "name": "ICSE 2025 - 361 SPA - QP.pdf",
                 "type": "file",
                 "fileId": "1BzyE0tRfCFraaHVnGmQDB3L8OOCh4PIF",
-                "size": 548033,
+                "size": 551084,
                 "addedAt": "2026-09-17"
               },
               {
@@ -8221,7 +8221,7 @@
                 "name": "ICSE 2025 - 431 POR - QP.pdf",
                 "type": "file",
                 "fileId": "1bAB-U1GmMa0MgH9rBnP_orKX9g2zmUwW",
-                "size": 446026,
+                "size": 447170,
                 "addedAt": "2026-09-17"
               },
               {
@@ -8235,119 +8235,119 @@
                 "name": "ICSE 2025 - 501 HCG1 - QP.pdf",
                 "type": "file",
                 "fileId": "1MjO_Gtuh_8Vz-iFo7r5sg9UpWDjHy2Qu",
-                "size": 974616,
+                "size": 979654,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 502 HCG2 - QP.pdf",
                 "type": "file",
                 "fileId": "19V9zCkErEgYk3GMaeOKpL0N89zf8lDf4",
-                "size": 698905,
+                "size": 705443,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 511 MAT - QP.pdf",
                 "type": "file",
                 "fileId": "1TeyHKU4E-opvYXoN2RbSmb1Zfi5jA3m_",
-                "size": 1603555,
+                "size": 1610517,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 521 SCI1 - QP.pdf",
                 "type": "file",
                 "fileId": "1hSs3Cx17iv4HaE7Ren5btQTMmdLvwe74",
-                "size": 537173,
+                "size": 543505,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 522 SCI2 - QP.pdf",
                 "type": "file",
                 "fileId": "1J_bowHZhOtaMBhCHSxhXrXv9Zdg5Rr_u",
-                "size": 484650,
+                "size": 491781,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 523 SCI3 - QP.pdf",
                 "type": "file",
                 "fileId": "19TJgldQYyqkQZyQCGtubpnT5ZLq0c7ro",
-                "size": 1131948,
+                "size": 1138305,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 531 FRE - QP.pdf",
                 "type": "file",
                 "fileId": "1WdnXOQMY-6hjpXSOWB9Yk6VL1i9opGqe",
-                "size": 212712,
+                "size": 216051,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 541 SPA - QP.pdf",
                 "type": "file",
                 "fileId": "1QCVj9y4T_HBh3WrPGc0Hkrdno5cIVrfG",
-                "size": 208101,
+                "size": 211494,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 551 GER - QP.pdf",
                 "type": "file",
                 "fileId": "18VQLzkMloYKdNgx_rShVALht2ruR3qJK",
-                "size": 187581,
+                "size": 190700,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 581 HGT1 - QP.pdf",
                 "type": "file",
                 "fileId": "1KoB3uR7T-SmkjCn5hpvRfEaS2JRlVwd0",
-                "size": 278788,
+                "size": 282820,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 582 HGT2 - QP.pdf",
                 "type": "file",
                 "fileId": "1Zf0uzJda4TW8eL1FxXuc2lYUcyVULQS4",
-                "size": 508225,
+                "size": 514873,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 601 ART1 - QP.pdf",
                 "type": "file",
                 "fileId": "1UQdV7iq1A1modlAlaWztYAe1EEP-rG_t",
-                "size": 144447,
+                "size": 145082,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 602 ART2 - QP.pdf",
                 "type": "file",
                 "fileId": "1_RpC7MPOh5QI3Ox2jZJ78Gf1KBWA_x-m",
-                "size": 142144,
+                "size": 142731,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 603 ART3 - QP.pdf",
                 "type": "file",
                 "fileId": "1xzGNewQQm6slRP68GlxMMQrnUeN_Soge",
-                "size": 165742,
+                "size": 166456,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 604 ART4 - QP.pdf",
                 "type": "file",
                 "fileId": "1P0yks5wCCy4Atu7f1CzqHFB1HavVJgIr",
-                "size": 169376,
+                "size": 170095,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 631 CST - QP.pdf",
                 "type": "file",
                 "fileId": "1Z2WVoShF8j4lUfKoCjiMn_BRkdH_UOg9",
-                "size": 481462,
+                "size": 486394,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 641 ECO - QP.pdf",
                 "type": "file",
                 "fileId": "1-Lt2W0861yRsEE2W3TmOlVVTp_74eLAa",
-                "size": 886073,
+                "size": 890593,
                 "addedAt": "2026-09-17"
               },
               {
@@ -8361,168 +8361,168 @@
                 "name": "ICSE 2025 - 661 RAI - QP.pdf",
                 "type": "file",
                 "fileId": "1l6ko_HdukYm8iLjElIn0j8W9PrQKUKK1",
-                "size": 272904,
+                "size": 277787,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 671 BDE - QP.pdf",
                 "type": "file",
                 "fileId": "18O9y39QFXVqlxAZw23XSO2MhAzebbTxu",
-                "size": 375264,
+                "size": 380757,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 681 HSC - QP.pdf",
                 "type": "file",
                 "fileId": "14vqBc_76Z7-xfkFF5ToHkSVUuhJlfTRb",
-                "size": 594202,
+                "size": 598957,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 691 CKY - QP.pdf",
                 "type": "file",
                 "fileId": "1lGJ6JzKFSakeduS7GHPmrkzWsRRKdmG5",
-                "size": 362925,
+                "size": 367597,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 701 FAD - QP.pdf",
                 "type": "file",
                 "fileId": "1rOHNxQT-RuK15ejGn3gxAcK3WqcmmFl1",
-                "size": 309617,
+                "size": 313892,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 711 DTE - QP.pdf",
                 "type": "file",
                 "fileId": "1HvMnZhSmGXVyteYbFTsbjmx1DXq6PxLG",
-                "size": 796289,
+                "size": 801423,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 721 PED - QP.pdf",
                 "type": "file",
                 "fileId": "1FXDm4YetgOzAWLlNIw2Y4nh6W01VvHZ8",
-                "size": 531455,
+                "size": 538603,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 731 HPM - QP.pdf",
                 "type": "file",
                 "fileId": "1ui5rEHiChLG4wS9IrYprPg3D4h0BJfqA",
-                "size": 902537,
+                "size": 907204,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 741 CSH - QP.pdf",
                 "type": "file",
                 "fileId": "14I4PRIhnU_bNqbzkFigGLPaMdO7ZbeL2",
-                "size": 187853,
+                "size": 192041,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 751 PAF - QP.pdf",
                 "type": "file",
                 "fileId": "1r52B1soahZoQX6LaqtROpX7LiXPl46p8",
-                "size": 260902,
+                "size": 265412,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 771 FRE - QP.pdf",
                 "type": "file",
                 "fileId": "1gI01mMiTOvToY1zjzniBbRgoCEZ2I0rN",
-                "size": 204769,
+                "size": 207673,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 821 EVS - QP.pdf",
                 "type": "file",
                 "fileId": "1Sln6Ck7DNEp0DPxoLm08BrhUUsdPJWFD",
-                "size": 702535,
+                "size": 707239,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 841 YOG - QP.pdf",
                 "type": "file",
                 "fileId": "11uC6pmPKfRvnZly-5AaiMbVKhM3uD1Q2",
-                "size": 313535,
+                "size": 319330,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 861 CTA - QP.pdf",
                 "type": "file",
                 "fileId": "1f7aT5aXJEWy4_5SIUWzBv8zZAtGvzKrV",
-                "size": 385203,
+                "size": 390314,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 871 EAS - QP.pdf",
                 "type": "file",
                 "fileId": "1a_YTT_ztVqksD4384qNQk_i6bz5i-usg",
-                "size": 575609,
+                "size": 581259,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 881 CAS - QP.pdf",
                 "type": "file",
                 "fileId": "1fn9Tt6LtcM7usfU_YAMRxeM0q_GC6Zyr",
-                "size": 441091,
+                "size": 445539,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 891 ENA - QP.pdf",
                 "type": "file",
                 "fileId": "1DWOItsh26vVXMrTFMHN2UqRS39VHXfdb",
-                "size": 1142424,
+                "size": 1147165,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 901 MMC - QP.pdf",
                 "type": "file",
                 "fileId": "138VmIZpjSVMUyjeRCfSn8ELN7Uo8eNib",
-                "size": 452994,
+                "size": 457515,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 911 IMH - QP.pdf",
                 "type": "file",
                 "fileId": "1WuB694trAMnIp1i8hyLy6AbGSVHP3UY3",
-                "size": 353954,
+                "size": 359276,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 921 IMC - QP.pdf",
                 "type": "file",
                 "fileId": "1E-GcSNy8VKkIbGBDSpdDji5DiYrkRZHM",
-                "size": 352895,
+                "size": 356233,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 931 WMS - QP.pdf",
                 "type": "file",
                 "fileId": "1Pfp4QreOIA4sSoY86-P_IgyAvMNhHGwQ",
-                "size": 253199,
+                "size": 257089,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 941 IND - QP.pdf",
                 "type": "file",
                 "fileId": "1Jwvc198tkcPX8IxtqA7FZTnk-puL_dH8",
-                "size": 218754,
+                "size": 223028,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 951 DMA - QP.pdf",
                 "type": "file",
                 "fileId": "123gj08MyTkJNVJIVhk4G_EgeqD_kdlc6",
-                "size": 576835,
+                "size": 581024,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2025 - 961 AST - QP.pdf",
                 "type": "file",
                 "fileId": "1-1F7d-RPHc1x6M2AmXXklSC5Ilxi1tUw",
-                "size": 275129,
+                "size": 279406,
                 "addedAt": "2026-09-17"
               }
             ]
@@ -8531,76 +8531,76 @@
             "name": "ICSE 2026 Improvement",
             "type": "folder",
             "fileId": "",
-            "size": 15143822,
+            "size": 15291983,
             "children": [
               {
                 "name": "ICSE 2026 Improvement - 011 - ENG1.pdf",
                 "type": "file",
                 "fileId": "1tTKHH0D-HiVVTHb3PmVpNtYfy3_qijvV",
-                "size": 243668,
+                "size": 247408,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement - 012 - ENG2.pdf",
                 "type": "file",
                 "fileId": "1Sj_84Xb7LdH1KmM9Y4ve3Lu3TiZ1CSWw",
-                "size": 207137,
+                "size": 211599,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement - 031 - BEN.pdf",
                 "type": "file",
                 "fileId": "1WJ2ZgQCARXBjw90oF3kayKutXM-wuADV",
-                "size": 149330,
+                "size": 150598,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement - 041 - GUJ.pdf",
                 "type": "file",
                 "fileId": "1-ZyT1pHwV6bG-Rl0pdu23lZyYkCuUe2U",
-                "size": 152286,
+                "size": 153475,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement - 051 - HIN.pdf",
                 "type": "file",
                 "fileId": "10naebQ9Ljaxg9F1tnAtpKd0-RcXvLltA",
-                "size": 141778,
+                "size": 142891,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 021 - ASM.pdf",
                 "type": "file",
                 "fileId": "1JjH0DMwOVAiUyqj3dv_UIwy1foINAIfn",
-                "size": 525424,
+                "size": 535251,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 061 - KAN.pdf",
                 "type": "file",
                 "fileId": "1GzUT3ovCU0Va3yZFxk-4Wt954bXKjaKl",
-                "size": 155746,
+                "size": 156914,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 071 - KHA.pdf",
                 "type": "file",
                 "fileId": "13SKnG17ZvQ5cxXm6qKn-reu-5twF_2N4",
-                "size": 519173,
+                "size": 524930,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 081 - MAL.pdf",
                 "type": "file",
                 "fileId": "1Evhm9x3ouc9PTPolLzdIj8II63KZQ90U",
-                "size": 174671,
+                "size": 175889,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 091 - MAR.pdf",
                 "type": "file",
                 "fileId": "1XFW3_uxStA0ljWob-0i8nWgvMWcF8l5z",
-                "size": 309260,
+                "size": 310377,
                 "addedAt": "2026-09-17"
               },
               {
@@ -8614,182 +8614,182 @@
                 "name": "ICSE 2026 Improvement- 111 - ODI.pdf",
                 "type": "file",
                 "fileId": "1b5i1iuSdhgWIKjeVJlI1ZO5TwCSxyzCY",
-                "size": 163431,
+                "size": 164686,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 141 - TEL.pdf",
                 "type": "file",
                 "fileId": "1e6EWlsExmNVQ25wRnJrp0yeXhorjsW8v",
-                "size": 195819,
+                "size": 197166,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 161 - URD.pdf",
                 "type": "file",
                 "fileId": "18mwLE_PKi0u1QouxTnhd-h1LMZ6WkFtm",
-                "size": 1264015,
+                "size": 1268783,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 191 - SAN.pdf",
                 "type": "file",
                 "fileId": "1Bl0UQ2fJQqFYJUc9Lo1JGekQbYldtcJL",
-                "size": 296922,
+                "size": 297760,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 271 - FRE.pdf",
                 "type": "file",
                 "fileId": "1ri-_Et5ADQpJEyYbljBX1KgN89KK3SU8",
-                "size": 561972,
+                "size": 565515,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 281 - GER28.pdf",
                 "type": "file",
                 "fileId": "1M6VuIEWY9M7zT-pFfG-CideBjT8Jsbht",
-                "size": 327579,
+                "size": 330892,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 501 - HCG1.pdf",
                 "type": "file",
                 "fileId": "1jAzJ5g7kZwRPDLWaE7eHS1AqA-BLM_cM",
-                "size": 936567,
+                "size": 941860,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 502 - HCG2.pdf",
                 "type": "file",
                 "fileId": "1xhxuz8tHHkYk0xxXXn3JWJtzt7p39kyO",
-                "size": 987601,
+                "size": 994367,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 511 - MAT.pdf",
                 "type": "file",
                 "fileId": "1t3lfP_W3P6klsBwXNs_zvq6yLMT4Xj-q",
-                "size": 430097,
+                "size": 439209,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 521 - SCI1.pdf",
                 "type": "file",
                 "fileId": "1NWM9KhtowL7qGZ19ZRGCwOtadC91BDg1",
-                "size": 636278,
+                "size": 642455,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 522 - SCI2.pdf",
                 "type": "file",
                 "fileId": "1ntzqlMpWw588VFy1aRfvFb5wmBMsfktu",
-                "size": 396909,
+                "size": 403902,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 523 - SCI3.pdf",
                 "type": "file",
                 "fileId": "18ANC52M-nUqyPUK55Ok8OghggBRZbhdW",
-                "size": 455100,
+                "size": 460462,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 531 - FRE53.pdf",
                 "type": "file",
                 "fileId": "1DbO1XRd5OMIB9mdTg07MexyzwKP8eDso",
-                "size": 217489,
+                "size": 220896,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 551 - GER55.pdf",
                 "type": "file",
                 "fileId": "17E99LHmlxAmU_BIEvuYvFyYOPoERtNnR",
-                "size": 238984,
+                "size": 242221,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 602 - ART.pdf",
                 "type": "file",
                 "fileId": "1SklMzByh-OcdpZZcEt-3ECQBKR4KKJGE",
-                "size": 148480,
+                "size": 149108,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 631 - CST.pdf",
                 "type": "file",
                 "fileId": "1YcCOZXe4jPdhRzYLugZ6CeNp1etsw_pR",
-                "size": 317506,
+                "size": 323432,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 641 - ECO.pdf",
                 "type": "file",
                 "fileId": "12ZiQSwZvYAvvWuoR31YWUzON4MElnUYU",
-                "size": 468333,
+                "size": 472806,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 661 - RAI.pdf",
                 "type": "file",
                 "fileId": "16dnuaF-arXKTHGkRJZCEGxr_RqnfNHEx",
-                "size": 334546,
+                "size": 339332,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 701 - FAD.pdf",
                 "type": "file",
                 "fileId": "1hT8YBSxPc0DRu4iDNAkWfYc-0DiRIJks",
-                "size": 833343,
+                "size": 837605,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 721 - PED.pdf",
                 "type": "file",
                 "fileId": "1Ws20lwczvaLLcwfjJIDhYgPFHtL0muzd",
-                "size": 436390,
+                "size": 443907,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 821 - EVS.pdf",
                 "type": "file",
                 "fileId": "1I9lEJKHL5DpmKmZkki76-lFos4HgkQUO",
-                "size": 205087,
+                "size": 209051,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 861 - CTA.pdf",
                 "type": "file",
                 "fileId": "1iDdMsLt7XAZOKglUE1s3Ln4EW7O1UXWA",
-                "size": 332477,
+                "size": 337627,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 871 - EAS.pdf",
                 "type": "file",
                 "fileId": "18k6eiOiZ0_1ntNQjrJ6GuiLmq0tAlEi3",
-                "size": 803995,
+                "size": 809091,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 881 - CAS.pdf",
                 "type": "file",
                 "fileId": "1Yx5bEQxMfeVXsLpN36u-lbBGiZxh0Gl3",
-                "size": 438475,
+                "size": 443101,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 891 - ENA.pdf",
                 "type": "file",
                 "fileId": "1mkxSl7hy0Pb6ok5iRxFXJq0-mcN9AuAy",
-                "size": 475622,
+                "size": 480436,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "ICSE 2026 Improvement- 901 - MMC.pdf",
                 "type": "file",
                 "fileId": "1NU_TAqQHfIHEqNLSYDg49jh6v6B4uvsL",
-                "size": 512465,
+                "size": 517114,
                 "addedAt": "2026-09-17"
               }
             ]
@@ -8798,7 +8798,7 @@
             "name": "ICSE 2026 MAIN",
             "type": "folder",
             "fileId": "",
-            "size": 37976499,
+            "size": 38192852,
             "children": [
               {
                 "name": "011 ENG1 - QP.pdf",
@@ -8818,28 +8818,28 @@
                 "name": "021 ASM - QP.pdf",
                 "type": "file",
                 "fileId": "18mxPgfj2bVCOTjsPwIwU3tKFpXQMly0P",
-                "size": 404125,
+                "size": 413775,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "031 BEN - QP.pdf",
                 "type": "file",
                 "fileId": "1f-SLMHcnCmN1ay7ti6dVXgnf0gMdvt0M",
-                "size": 159754,
+                "size": 161007,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "041 GUJ - QP.pdf",
                 "type": "file",
                 "fileId": "1-zQqURVVOfEg4LYDS2qCeSkUFxtLSnmJ",
-                "size": 160788,
+                "size": 161912,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "051 HIN - QP.pdf",
                 "type": "file",
                 "fileId": "1u_lZPnhVPTn_yG8K70GnNz_hF4ZrjbEQ",
-                "size": 235191,
+                "size": 236302,
                 "addedAt": "2026-09-17"
               },
               {
@@ -8853,203 +8853,203 @@
                 "name": "071 KHA - QP.pdf",
                 "type": "file",
                 "fileId": "1d1nG2oQoVtN7PK0II-R75zLAeK9-7zb_",
-                "size": 289951,
+                "size": 295572,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "081 MAL - QP.pdf",
                 "type": "file",
                 "fileId": "18TIoVQUt1dKWS1xmTIjQM3YYYGUzJ86l",
-                "size": 132130,
+                "size": 133337,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "091 MAR - QP.pdf",
                 "type": "file",
                 "fileId": "1_zPsQu1wsw-ZFD_vTYYeMlTJG38KmCFx",
-                "size": 151166,
+                "size": 152305,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "101 NEP - QP.pdf",
                 "type": "file",
                 "fileId": "1eRbalsXFcjbCtZdvmzkygMXrjKaXGt-R",
-                "size": 152426,
+                "size": 153577,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "111 ODI - QP.pdf",
                 "type": "file",
                 "fileId": "1VxJeFLRWLf2izUCQI_7wskLPySriQdI-",
-                "size": 177587,
+                "size": 178846,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "121 PUN - QP.pdf",
                 "type": "file",
                 "fileId": "1Gqr2NiUvzg1SJ7X0-q0j08HZTOAmGr3p",
-                "size": 148466,
+                "size": 149555,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "131 TAM - QP.pdf",
                 "type": "file",
                 "fileId": "1PJmJG3DhP9AG4SWKv6D_GlN2-IxItGgC",
-                "size": 204950,
+                "size": 205887,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "141 TEL - QP.pdf",
                 "type": "file",
                 "fileId": "19bOYCpouW_CqNS0wuodRxa4d6qM8OvpD",
-                "size": 256169,
+                "size": 257317,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "151 TIB - QP.pdf",
                 "type": "file",
                 "fileId": "1el8lpiEw9PHmqWS-6wMrdWNJbZUvF9-x",
-                "size": 837424,
+                "size": 844629,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "161 URD - QP.pdf",
                 "type": "file",
                 "fileId": "1T9rPHtGBum3nRdEGC7eA4wSDcCdIp9UW",
-                "size": 1784281,
+                "size": 1789971,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "171 MIZO - QP.pdf",
                 "type": "file",
                 "fileId": "18-rjds660lBbVg8C66nULCI8Z5JElmlc",
-                "size": 258142,
+                "size": 263686,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "191 SAN - QP.pdf",
                 "type": "file",
                 "fileId": "1JcmjRCHlAH5yGAkBcVIRdHgQBtCjgbP1",
-                "size": 139193,
+                "size": 140076,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "201 LEP - QP.pdf",
                 "type": "file",
                 "fileId": "1Tgvew32r2uGYENUq-iLSKix7MBY-ZMyJ",
-                "size": 4153397,
+                "size": 4154971,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "221 ARB - QP.pdf",
                 "type": "file",
                 "fileId": "1q5Mn7FCtOLQJXospBJaUIKYnhIp_7A3_",
-                "size": 73402,
+                "size": 74376,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "231 ARM - QP.pdf",
                 "type": "file",
                 "fileId": "1QwLLg5_BQjGqq0pHuhDGW7D3a89NU3uU",
-                "size": 299251,
+                "size": 302891,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "251 CHI - QP.pdf",
                 "type": "file",
                 "fileId": "1PZWRpslIw1DJRocxFsuCKP-W27iHfDls",
-                "size": 500622,
+                "size": 505278,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "261 DZO - QP.pdf",
                 "type": "file",
                 "fileId": "1pKh3oHHVKznibxBl4uFKOAdtsiUkpLje",
-                "size": 311830,
+                "size": 319106,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "271 FRE - QP.pdf",
                 "type": "file",
                 "fileId": "1CSrgv-6V8ZMioQ-Cm2Vy_fKhipIeUu3o",
-                "size": 252034,
+                "size": 255533,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "281 GER28 - QP.pdf",
                 "type": "file",
                 "fileId": "1fUlucawWPFuNxntOnLMvVYYFUcYjAsUi",
-                "size": 278223,
+                "size": 281384,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "331 PER - QP.pdf",
                 "type": "file",
                 "fileId": "1x82fuWgcv2_pliTvywG6quqR7kABUh1p",
-                "size": 240435,
+                "size": 242817,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "361 SPA - QP.pdf",
                 "type": "file",
                 "fileId": "1PuScYdJhpGzPrcKY86DKeMvInNVaKMxM",
-                "size": 205926,
+                "size": 209669,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "381 THA - QP.pdf",
                 "type": "file",
                 "fileId": "1hoyKXklpiKtFtMKC_M59W5uIgpto6Yj8",
-                "size": 242012,
+                "size": 247327,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "401 GAR - QP.pdf",
                 "type": "file",
                 "fileId": "1CvzJpbrCdtddSGTHSDh12USQ-DaMTEG9",
-                "size": 235554,
+                "size": 241413,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "421 ANG - QP.pdf",
                 "type": "file",
                 "fileId": "1U_wntBSqPKTvaIGJ3NN6o0u_ioMu_l_K",
-                "size": 224838,
+                "size": 230291,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "431 POR - QP.pdf",
                 "type": "file",
                 "fileId": "1vHXoTtsAVq746Byu9a_C5XAKCcKv_xYb",
-                "size": 683524,
+                "size": 686730,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "471 TAN - QP.pdf",
                 "type": "file",
                 "fileId": "1Bqcv64R0p2qNy1DcrBBqEgAOFdyTM-3P",
-                "size": 331410,
+                "size": 336178,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "501 HCG1 - QP.pdf",
                 "type": "file",
                 "fileId": "1St7SeLwpJ_58pbbVAg6wDYdMBBpOvxjv",
-                "size": 406697,
+                "size": 412085,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "502 HCG2 - QP.pdf",
                 "type": "file",
                 "fileId": "1Bhb5ypEEWI5YO01F7xCga22Hs-XHby7M",
-                "size": 1479937,
+                "size": 1487298,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "511 MAT - QP.pdf",
                 "type": "file",
                 "fileId": "1DBAzq-mxdyT37n9BpzPEBmjh5TZG7LMc",
-                "size": 1312019,
+                "size": 1318471,
                 "addedAt": "2026-09-17"
               },
               {
@@ -9077,21 +9077,21 @@
                 "name": "531 FRE53 - QP.pdf",
                 "type": "file",
                 "fileId": "1vWaTMtw9CHsvo2HvHbqntK4sOCck-q5X",
-                "size": 219943,
+                "size": 223421,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "541 SPA54 - QP.pdf",
                 "type": "file",
                 "fileId": "1UJthqaM4onvKvrynMsWePPjy9RzIV8X8",
-                "size": 236089,
+                "size": 239520,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "551 GER55 - QP.pdf",
                 "type": "file",
                 "fileId": "1qyYT6JihXiDFA5VjDaQpYsMK_GSfOIXS",
-                "size": 227195,
+                "size": 230376,
                 "addedAt": "2026-09-17"
               },
               {
@@ -9105,7 +9105,7 @@
                 "name": "582 HGT2 - QP.pdf",
                 "type": "file",
                 "fileId": "1Vr1toSSLgHPAZWIImAx-ynzCH0t2hCTO",
-                "size": 531076,
+                "size": 538153,
                 "addedAt": "2026-09-17"
               },
               {
@@ -9140,21 +9140,21 @@
                 "name": "631 CST - QP.pdf",
                 "type": "file",
                 "fileId": "1Qyl8EPr55Kc2pQBuyxe76ylFs3X1Kmmd",
-                "size": 306546,
+                "size": 311573,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "641 ECO - QP.pdf",
                 "type": "file",
                 "fileId": "1b_uLq6KnOCYxUk1xODJaD56cnSAqN11L",
-                "size": 406956,
+                "size": 412063,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "651 TDA - QP.pdf",
                 "type": "file",
                 "fileId": "1jIqg7HKJL8sdwV01NrYvOPl2-SZTpsBD",
-                "size": 676901,
+                "size": 679159,
                 "addedAt": "2026-09-17"
               },
               {
@@ -9175,7 +9175,7 @@
                 "name": "681 HSC - QP.pdf",
                 "type": "file",
                 "fileId": "1Cw_Lz_IbLesuaNzpN_mV7eYPeAAhawGH",
-                "size": 865019,
+                "size": 870510,
                 "addedAt": "2026-09-17"
               },
               {
@@ -9224,49 +9224,49 @@
                 "name": "751 PAF - QP.pdf",
                 "type": "file",
                 "fileId": "1_sfJdZu1yRauupOcDTMkymSFjE0kXRu6",
-                "size": 319711,
+                "size": 324081,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "771 FRE77 - QP.pdf",
                 "type": "file",
                 "fileId": "1PZsK8tTDye2HwQ83D0gUW7QAJpA9NW1p",
-                "size": 206291,
+                "size": 209249,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "821 EVS - QP.pdf",
                 "type": "file",
                 "fileId": "1Dw8UuQApb61VHJ4O5pM3i21uxUF7yki_",
-                "size": 424964,
+                "size": 429753,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "841 YOG - QP.pdf",
                 "type": "file",
                 "fileId": "1P_SR5n0vSl7r9eV8IttXSnYKE3zMpkOD",
-                "size": 537434,
+                "size": 543451,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "861 CTA - QP.pdf",
                 "type": "file",
                 "fileId": "10h-9vzWWJA_mRIKsUl4Mj1dwp__1TUZw",
-                "size": 414706,
+                "size": 419468,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "871 EAS - QP.pdf",
                 "type": "file",
                 "fileId": "17bpUVA52PSPDd-GjnBns5LJc6I2goRVp",
-                "size": 936336,
+                "size": 941637,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "881 CAS - QP.pdf",
                 "type": "file",
                 "fileId": "16oRaEQtgwkr2_5FZR4tCpHWUxS3Dh5DC",
-                "size": 451613,
+                "size": 456325,
                 "addedAt": "2026-09-17"
               },
               {
@@ -9280,7 +9280,7 @@
                 "name": "901 MMC - QP.pdf",
                 "type": "file",
                 "fileId": "1RiZ76mc7bP89WWo5zVkugiIzGaswfCTg",
-                "size": 356770,
+                "size": 361551,
                 "addedAt": "2026-09-17"
               },
               {
@@ -9294,35 +9294,35 @@
                 "name": "921 IMC - QP.pdf",
                 "type": "file",
                 "fileId": "1DaNeX22l7EHUz3ZLBS-U3GBoHu8UfdM2",
-                "size": 364501,
+                "size": 367998,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "931 WMS - QP.pdf",
                 "type": "file",
                 "fileId": "10IRlQJJCKvJyMyXcM1HzDztPpOo5KpIt",
-                "size": 313595,
+                "size": 317584,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "941 IND - QP.pdf",
                 "type": "file",
                 "fileId": "1tO9mBHHF2GH5X9rZIgfRW7c9vSggQgCn",
-                "size": 517619,
+                "size": 522081,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "951 DMA - QP.pdf",
                 "type": "file",
                 "fileId": "1sMWWpoWkmJCGhXzDZ1mfpsVs4ECyp9aP",
-                "size": 1159236,
+                "size": 1165111,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "961 AST - QP.pdf",
                 "type": "file",
                 "fileId": "1H48t3AavjSP5xoOAfkgtn_ptLm3F8WBR",
-                "size": 710796,
+                "size": 715868,
                 "addedAt": "2026-09-17"
               }
             ]
@@ -9333,7 +9333,7 @@
         "name": "ICSE Specimen papers(Official)",
         "type": "folder",
         "fileId": "",
-        "size": 24866614,
+        "size": 24873331,
         "children": [
           {
             "name": "ICSE 2024 Specimen papers",
@@ -9538,7 +9538,7 @@
             "name": "ICSE 2027 Specimen papers",
             "type": "folder",
             "fileId": "",
-            "size": 5523939,
+            "size": 5530656,
             "children": [
               {
                 "name": "ICSE-2027-SPECIMEN-011-ENGLISH-LANGUAGE-QP-MS.pdf",
@@ -9600,7 +9600,7 @@
                 "name": "ICSE-2027-SPECIMEN-661-ROBOTICS-ARTIFICIAL-INTELLIGENCE-QP-MS.pdf",
                 "type": "file",
                 "fileId": "1jIBahx0d9kECSWh5hGIUqHHRkFLy-kw2",
-                "size": 368878,
+                "size": 375595,
                 "addedAt": "2026-10-29"
               }
             ]
@@ -9611,13 +9611,13 @@
         "name": "Miscellaneous",
         "type": "folder",
         "fileId": "",
-        "size": 22023038,
+        "size": 22025838,
         "children": [
           {
             "name": "1.-ICSE-Year-2027-Examination-Timetable-and-Instructions-to-Candidates.pdf",
             "type": "file",
             "fileId": "1hHsK0WEPDO0R3-5wWSFLpT2FRiFWbWsA",
-            "size": 1897051,
+            "size": 1899851,
             "addedAt": "2026-11-19"
           },
           {
