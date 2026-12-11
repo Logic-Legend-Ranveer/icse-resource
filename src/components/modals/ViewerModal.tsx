@@ -20,7 +20,7 @@ import { useUI } from "../../context/UIContext";
 import PdfCanvasViewer, { type PdfControlState } from "./PdfCanvasViewer";
 import HtmlNotesViewer, { type HtmlViewerStatus } from "./HtmlNotesViewer";
 
-const PDF_STREAM_BASE = "https://icse-file-proxy1.bybro.workers.dev/pdf";
+const PDF_STREAM_BASE = "/api/pdf";
 
 type Status = "loading" | "ready" | "error";
 
