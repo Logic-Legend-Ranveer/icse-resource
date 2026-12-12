@@ -3,3 +3,4 @@ Add an option for the users to contribute resources through an easily navigable 
 Increase the size of the pdf viewer as it wastes too much space and users get too much small window.- 10- Done
 Add more questions to the quizzes files from the html question files. -6- Pending
 Add a cache storage feature that saves the quizzes already attempted and got right with the date of the save, then whenever the next time the user attempts the quiz for this subject, don't ask the questions whose indexes are saved in the cache. But also delete the question indexes saved in the cache after 2 weeks, then the saame questions can be repeated. -6- Pending
+Remove the extra search bar at the top bar. -7- Pending
