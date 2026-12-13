@@ -3,7 +3,7 @@ name: Sync Manifests
 on:
   schedule:
     - cron: '0 0 * * *'
-  
+
   workflow_dispatch:
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24' 
+          node-version: '24'
 
       - name: Install Dependencies
         run: npm install
@@ -31,7 +31,7 @@ jobs:
         run: |
           echo "$GDRIVE_CREDENTIALS" > credentials.json
           echo "$GDRIVE_TOKEN" > token.json
-          
+
           # If Account 2 credentials exist, write them out
           if [ -n "$GDRIVE_CREDENTIALS_2" ]; then
             echo "$GDRIVE_CREDENTIALS_2" > credentials2.json
@@ -40,6 +40,7 @@ jobs:
 
       - name: Run Manifest Generator
         run: |
+          cp public/files.json /tmp/old_files.json || echo "[]" > /tmp/old_files.json
           node generate_manifests.cjs
 
       - name: Update Cloudflare KV Namespace
@@ -54,3 +55,10 @@ jobs:
         with:
           commit_message: "auto: sync files from multiple Google Drive accounts and update manifests"
           file_pattern: "public/files.json public/quizzes.json"
+
+      - name: Notify IndexNow of New or Updated Files
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          sleep 30
+          node submit_indexnow.cjs
