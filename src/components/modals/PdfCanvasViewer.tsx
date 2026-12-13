@@ -427,6 +427,24 @@ export default function PdfCanvasViewer({
     };
   }, [url]);
 
+  // 2. Measure exact container width via ResizeObserver
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateWidth = () => {
+      if (el.clientWidth > 0) {
+        setContainerWidth(el.clientWidth);
+      }
+    };
+
+    updateWidth();
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, [loading]);
+
   // 3. Auto fit-to-width on initial load or rotation change
   useEffect(() => {
     if (!pdfDoc || containerWidth <= 0 || userZoomed) return;
