@@ -13,6 +13,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import { applySeoMetadata } from "../../App";
 import { fetchFileEmbed } from "../../lib/api";
 import { isImageFile, stripFileExtension } from "../../lib/fileTree";
 import { getSavedBookChapterId, saveBookChapterId } from "../../lib/recentHistory";
@@ -22,6 +23,7 @@ import PdfCanvasViewer, { type PdfControlState } from "./PdfCanvasViewer";
 import HtmlNotesViewer, { type HtmlViewerStatus } from "./HtmlNotesViewer";
 
 const PDF_STREAM_BASE = "/api/pdf";
+const SITE_ORIGIN = "https://icse-resource.pages.dev";
 
 type Status = "loading" | "ready" | "error";
 
@@ -99,6 +101,32 @@ export default function ViewerModal() {
   const activeFileId = activeFile?.id ?? "";
   const activeDriveId = activeFile?.driveId ?? "";
   const activeFileName = activeFile?.name ?? "";
+
+  // Sync deep-link URL (?file=<driveId>) & SEO tags for search engine indexing
+  useEffect(() => {
+    if (!viewerFile || !activeFile) return;
+    const shareableId = activeDriveId || activeFileId;
+    if (!shareableId) return;
+
+    const currentParams = new URLSearchParams(window.location.search);
+    if (currentParams.get("file") !== shareableId) {
+      currentParams.set("file", shareableId);
+      const nextUrl = `${window.location.pathname}?${currentParams.toString()}`;
+      window.history.pushState({ file: shareableId }, "", nextUrl);
+    }
+
+    const cleanFileTitle = stripFileExtension(activeFileName || viewerFile.name);
+    const cleanBookTitle = stripFileExtension(viewerFile.name);
+    const displayTitle = isBook
+      ? `${cleanFileTitle} — ${cleanBookTitle}`
+      : cleanFileTitle;
+
+    applySeoMetadata({
+      title: `${displayTitle} | ICSE Resources`,
+      description: `Read and download ${displayTitle} for ICSE Class 10 preparation on ICSE Resources.`,
+      canonicalUrl: `${SITE_ORIGIN}/?file=${encodeURIComponent(shareableId)}`,
+    });
+  }, [viewerFile, activeFile, activeDriveId, activeFileId, activeFileName, isBook]);
 
   // Reset download state when switching files or chapters
   useEffect(() => {
@@ -303,11 +331,11 @@ export default function ViewerModal() {
                 </span>
               </span>
             )}
-            <h2 className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-100 sm:text-sm">
+            <h1 className="min-w-0 flex-1 truncate text-xs font-semibold text-slate-100 sm:text-sm">
               {isBook
                 ? `${stripFileExtension(viewerFile.name)} — ${stripFileExtension(activeName)}`
                 : viewerFile.name}
-            </h2>
+            </h1>
           </div>
 
           <button

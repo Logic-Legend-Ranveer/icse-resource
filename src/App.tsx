@@ -7,7 +7,13 @@ import { TAB_SOURCE_FOLDER_NAME } from "./data/tabs";
 import type { FileItem } from "./types";
 import { fetchFilesJson, fetchQuizManifest, fetchSynonyms, fetchExceptions } from "./lib/api";
 import { buildQuizTree, countFiles, findFolderChildren, getRecentRawFiles, normalizeFileTree } from "./lib/fileTree";
-import { loadRecentHistory, pushRecentHistory, pushRecentQuizBundle, saveRecentHistory } from "./lib/recentHistory";
+import {
+  loadRecentHistory,
+  pushRecentHistory,
+  pushRecentQuizBundle,
+  saveBookChapterId,
+  saveRecentHistory,
+} from "./lib/recentHistory";
 import type { RecentHistoryEntry } from "./lib/recentHistory";
 import { buildSearchIndex, buildTermGroups, matchesTermGroups } from "./lib/search";
 import type { SearchEntry } from "./lib/search";
@@ -27,6 +33,19 @@ import RecentAdditionsModal from "./components/modals/RecentAdditionsModal";
 import ConstellationBackground from "./components/layout/ConstellationBackground";
 
 const DEFAULT_TAB_ID: TabId = "syllabus";
+const SITE_ORIGIN = "https://icse-resource.pages.dev";
+const DEFAULT_TITLE = "ICSE Resources";
+const DEFAULT_DESCRIPTION =
+  "Free ICSE Class 10 syllabus, study notes, previous year prelim papers, official CISCE resources, and book solutions.";
+
+const INDEXABLE_TAB_IDS: TreeTabId[] = [
+  "syllabus",
+  "study",
+  "pyq-prelims",
+  "official-cisce-resources",
+  "book-solutions",
+];
+
 const EMPTY_TREES: Record<TreeTabId, FileItem[]> = {
   syllabus: [],
   study: [],
@@ -38,9 +57,105 @@ const EMPTY_TREES: Record<TreeTabId, FileItem[]> = {
 
 type DataStatus = "loading" | "ready" | "error";
 
+interface ResolvedDeepLink {
+  tabId: TreeTabId;
+  ancestors: FileItem[];
+  targetItem: FileItem;
+  chapterItem?: FileItem;
+}
+
+function findIndexableItemByParam(
+  trees: Record<TreeTabId, FileItem[]>,
+  fileParam: string
+): ResolvedDeepLink | null {
+  const needle = fileParam.trim();
+  if (!needle) return null;
+
+  function searchNodes(
+    nodes: FileItem[],
+    tabId: TreeTabId,
+    ancestors: FileItem[]
+  ): ResolvedDeepLink | null {
+    for (const node of nodes) {
+      if (node.type === "book") {
+        const chapters = node.children ?? [];
+        const matchedChapter = chapters.find(
+          (ch) => ch.driveId === needle || ch.id === needle
+        );
+        if (matchedChapter) {
+          return {
+            tabId,
+            ancestors,
+            targetItem: node,
+            chapterItem: matchedChapter,
+          };
+        }
+        if (node.driveId === needle || node.id === needle) {
+          return {
+            tabId,
+            ancestors,
+            targetItem: node,
+          };
+        }
+        continue;
+      }
+
+      if (node.type === "folder") {
+        const found = searchNodes(node.children ?? [], tabId, [...ancestors, node]);
+        if (found) return found;
+        continue;
+      }
+
+      if (node.driveId === needle || node.id === needle) {
+        return {
+          tabId,
+          ancestors,
+          targetItem: node,
+        };
+      }
+    }
+    return null;
+  }
+
+  for (const tabId of INDEXABLE_TAB_IDS) {
+    const found = searchNodes(trees[tabId] ?? [], tabId, []);
+    if (found) return found;
+  }
+  return null;
+}
+
+export function applySeoMetadata({
+  title,
+  description,
+  canonicalUrl,
+}: {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+}) {
+  document.title = title;
+
+  let metaDesc = document.querySelector('meta[name="description"]');
+  if (!metaDesc) {
+    metaDesc = document.createElement("meta");
+    metaDesc.setAttribute("name", "description");
+    document.head.appendChild(metaDesc);
+  }
+  metaDesc.setAttribute("content", description);
+
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
+  }
+  canonical.setAttribute("href", canonicalUrl);
+}
+
 function AppShell() {
-  const { activeModal, openViewer, openQuiz } = useUI();
+  const { activeModal, viewerFile, openViewer, openQuiz, closeModal } = useUI();
   const heroSearchRef = useRef<HTMLInputElement>(null);
+  const initialDeepLinkHandledRef = useRef(false);
 
   const [dataStatus, setDataStatus] = useState<DataStatus>("loading");
   const [dataError, setDataError] = useState("");
@@ -54,7 +169,6 @@ function AppShell() {
   const [selectedQuizIds, setSelectedQuizIds] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState("");
 
-  
   useEffect(() => {
     let cancelled = false;
     Promise.all([fetchFilesJson(), fetchQuizManifest(), fetchSynonyms(), fetchExceptions()])
@@ -83,6 +197,87 @@ function AppShell() {
       cancelled = true;
     };
   }, []);
+
+  const openResolvedDeepLink = useCallback(
+    (resolved: ResolvedDeepLink) => {
+      setSearchQuery("");
+      setActiveTabId(resolved.tabId);
+      setExplorerPath(resolved.ancestors);
+      if (resolved.chapterItem) {
+        saveBookChapterId(resolved.targetItem.id, resolved.chapterItem.id);
+      }
+      openViewer(resolved.targetItem);
+    },
+    [openViewer]
+  );
+
+  // Open ?file=<driveId> deep link on initial load once trees are ready
+  useEffect(() => {
+    if (dataStatus !== "ready" || initialDeepLinkHandledRef.current) return;
+    initialDeepLinkHandledRef.current = true;
+
+    const fileParam = new URLSearchParams(window.location.search).get("file");
+    if (!fileParam) {
+      applySeoMetadata({
+        title: DEFAULT_TITLE,
+        description: DEFAULT_DESCRIPTION,
+        canonicalUrl: `${SITE_ORIGIN}/`,
+      });
+      return;
+    }
+
+    const resolved = findIndexableItemByParam(contentTrees, fileParam);
+    if (resolved) {
+      openResolvedDeepLink(resolved);
+    }
+  }, [dataStatus, contentTrees, openResolvedDeepLink]);
+
+  // Sync browser Back / Forward navigation with ?file= deep links
+  useEffect(() => {
+    if (dataStatus !== "ready") return;
+
+    function handlePopState() {
+      const fileParam = new URLSearchParams(window.location.search).get("file");
+      if (!fileParam) {
+        if (activeModal === "viewer") {
+          closeModal();
+        }
+        applySeoMetadata({
+          title: DEFAULT_TITLE,
+          description: DEFAULT_DESCRIPTION,
+          canonicalUrl: `${SITE_ORIGIN}/`,
+        });
+        return;
+      }
+
+      const resolved = findIndexableItemByParam(contentTrees, fileParam);
+      if (resolved) {
+        openResolvedDeepLink(resolved);
+      }
+    }
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [dataStatus, contentTrees, activeModal, closeModal, openResolvedDeepLink]);
+
+  // Reset URL & default SEO metadata when the file viewer closes
+  useEffect(() => {
+    if (dataStatus !== "ready" || activeModal === "viewer") return;
+
+    const currentParams = new URLSearchParams(window.location.search);
+    if (currentParams.has("file")) {
+      currentParams.delete("file");
+      const nextSearch = currentParams.toString();
+      const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}`;
+      window.history.pushState({}, "", nextUrl);
+    }
+
+    applySeoMetadata({
+      title: DEFAULT_TITLE,
+      description: DEFAULT_DESCRIPTION,
+      canonicalUrl: `${SITE_ORIGIN}/`,
+    });
+  }, [dataStatus, activeModal, viewerFile]);
 
   useEffect(() => {
     setSelectedQuizIds(new Set());
