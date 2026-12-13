@@ -6,7 +6,14 @@ import type { TabId, TreeTabId } from "./data/tabs";
 import { TAB_SOURCE_FOLDER_NAME } from "./data/tabs";
 import type { FileItem } from "./types";
 import { fetchFilesJson, fetchQuizManifest, fetchSynonyms, fetchExceptions } from "./lib/api";
-import { buildQuizTree, countFiles, findFolderChildren, getRecentRawFiles, normalizeFileTree } from "./lib/fileTree";
+import {
+  buildQuizTree,
+  countFiles,
+  findFolderChildren,
+  getRecentRawFiles,
+  normalizeFileTree,
+  stripFileExtension,
+} from "./lib/fileTree";
 import {
   loadRecentHistory,
   pushRecentHistory,
@@ -62,6 +69,31 @@ interface ResolvedDeepLink {
   ancestors: FileItem[];
   targetItem: FileItem;
   chapterItem?: FileItem;
+}
+
+function truncateText(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  const sliced = text.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  const clean = lastSpace > Math.floor(maxLen * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return `${clean.replace(/[\s\-–—:,;|]+$/, "")}…`;
+}
+
+function buildSeoTitle(rawName: string): string {
+  const suffix = " | ICSE Resources";
+  const maxNameLen = 60 - suffix.length; // 43 chars max so total <= 60
+  const cleanName = truncateText(stripFileExtension(rawName), maxNameLen);
+  return `${cleanName}${suffix}`;
+}
+
+function buildSeoDescription(rawName: string, tabName: string, subjectName?: string): string {
+  const cleanName = stripFileExtension(rawName);
+  const category = [tabName, subjectName].filter(Boolean).join(" · ");
+  const rawDesc = category
+    ? `Free ICSE Class 10 ${category}: ${cleanName}. View and download study material without ads.`
+    : `Free ICSE Class 10 resource: ${cleanName}. View and download study material without ads.`;
+
+  return truncateText(rawDesc, 155);
 }
 
 function findIndexableItemByParam(
@@ -304,19 +336,11 @@ function AppShell() {
       }
 
       const displayItem = resolved?.chapterItem ?? resolved?.targetItem ?? viewerFile;
-      const breadcrumbParts = resolved
-        ? [
-            TAB_LABELS[resolved.tabId],
-            ...resolved.ancestors.map((a) => a.name),
-            ...(resolved.chapterItem
-              ? [resolved.targetItem.name, resolved.chapterItem.name]
-              : [resolved.targetItem.name]),
-          ]
-        : [displayItem.name];
+      const tabName = resolved ? TAB_LABELS[resolved.tabId] : TAB_LABELS[activeTabId];
+      const subjectName = resolved?.ancestors[0]?.name;
 
-      const breadcrumb = breadcrumbParts.join(" > ");
-      const title = `${displayItem.name} | ICSE Class 10 Resources`;
-      const description = `Free ICSE Class 10 study resource: ${displayItem.name} (${breadcrumb}). View and download notes, solutions, and past papers without ads.`;
+      const title = buildSeoTitle(displayItem.name);
+      const description = buildSeoDescription(displayItem.name, tabName, subjectName);
       const canonicalUrl = effectiveId
         ? `${SITE_ORIGIN}/?file=${encodeURIComponent(effectiveId)}`
         : `${SITE_ORIGIN}/`;
@@ -341,7 +365,7 @@ function AppShell() {
         canonicalUrl: `${SITE_ORIGIN}/`,
       });
     }
-  }, [dataStatus, activeModal, viewerFile, contentTrees]);
+  }, [dataStatus, activeModal, viewerFile, contentTrees, activeTabId]);
 
   useEffect(() => {
     setSelectedQuizIds(new Set());
