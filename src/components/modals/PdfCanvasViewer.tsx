@@ -15,7 +15,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 const PDFJS_CDN_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}`;
 const MAX_CANVAS_AREA = 16_000_000; // ~16 MP safe limit across desktop & mobile browsers
-const RANGE_CHUNK_SIZE = 1_048_576; // 1 MB strict 206 byte-range chunks
+const RANGE_BLOCK_SIZE = 1_048_576; // 1 MB aligned HTTP 206 byte-range blocks
 const WINDOW_RADIUS = 5; // Render 5 pages backward and 5 pages forward
 const EVICT_AFTER_MS = 2 * 60 * 1000; // 2 minutes outside the ±5 window
 const EVICT_CHECK_INTERVAL_MS = 15 * 1000; // Check every 15 seconds
@@ -114,15 +114,6 @@ const HIGHLIGHT_SWATCHES: {
     overlayClass: "bg-rose-300/50 hover:bg-rose-300/70",
   },
 ];
-
-// Add alongside RANGE_CHUNK_SIZE at the top of PdfCanvasViewer.tsx:
-const INITIAL_PROBE_BYTES = 1_048_576; // 1 MB initial 206 byte-range probe
-
-function parseTotalBytesFromContentRange(contentRange: string | null): number {
-  if (!contentRange) return 0;
-  const match = /\/(\d+)\s*$/i.exec(contentRange.trim());
-  return match ? Number(match[1]) : 0;
-}
 
 function getOverlayClass(color: HighlightColor): string {
   return (
@@ -233,6 +224,12 @@ function mergeLineRects(rects: NormalizedRect[]): NormalizedRect[] {
   return merged;
 }
 
+/** Extract total byte size from HTTP 206 Content-Range header (e.g. "bytes 0-1048575/79063186") */
+function parseTotalBytesFromContentRange(contentRange: string | null): number {
+  if (!contentRange) return 0;
+  const match = /\/(\d+)\s*$/i.exec(contentRange.trim());
+  return match ? Number(match[1]) : 0;
+}
 
 export default function PdfCanvasViewer({
   url,
@@ -330,7 +327,7 @@ export default function PdfCanvasViewer({
     });
   };
 
-  // 1. Strict HTTP 206 Partial Content loader via custom PDFDataRangeTransport
+  // 1. On-demand HTTP 206 loader with 1 MB aligned block coalescing & deduplication
   useEffect(() => {
     let cancelled = false;
     const abortController = new AbortController();
@@ -358,9 +355,9 @@ export default function PdfCanvasViewer({
 
     (async () => {
       try {
-        // Send Range on the very first request so Cloudflare Pages preserves 206 + Content-Range
+        // Fetch initial 1 MB 206 slice (bytes=0-1048575)
         const probeRes = await fetch(url, {
-          headers: { Range: `bytes=0-${INITIAL_PROBE_BYTES - 1}` },
+          headers: { Range: `bytes=0-${RANGE_BLOCK_SIZE - 1}` },
           signal: abortController.signal,
         });
 
@@ -385,17 +382,40 @@ export default function PdfCanvasViewer({
             `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
           );
 
+          // Track fetched/in-flight 1 MB aligned blocks so PDF.js's 64 KB requests
+          // coalesce into single 1 MB edge-cache-aligned 206 requests
+          const fetchedBlocks = new Set<number>([0]);
+          const inFlightBlocks = new Map<number, Promise<void>>();
+
+          // progressiveDone = false prevents PDF.js from calling requestAllChunks() on the whole file
           const rangeTransport = new pdfjsLib.PDFDataRangeTransport(
             totalBytes,
             initialBytes,
-            true
+            false
           );
 
-          rangeTransport.requestDataRange = (begin: number, end: number) => {
-            void (async () => {
+          const fetchAlignedBlock = (blockIndex: number): Promise<void> => {
+            if (fetchedBlocks.has(blockIndex)) {
+              return Promise.resolve();
+            }
+            const existing = inFlightBlocks.get(blockIndex);
+            if (existing) {
+              return existing;
+            }
+
+            const blockStart = blockIndex * RANGE_BLOCK_SIZE;
+            if (blockStart >= totalBytes) {
+              return Promise.resolve();
+            }
+            const blockEnd = Math.min(
+              totalBytes - 1,
+              blockStart + RANGE_BLOCK_SIZE - 1
+            );
+
+            const promise = (async () => {
               try {
                 const chunkRes = await fetch(url, {
-                  headers: { Range: `bytes=${begin}-${end - 1}` },
+                  headers: { Range: `bytes=${blockStart}-${blockEnd}` },
                   signal: abortController.signal,
                 });
 
@@ -410,12 +430,13 @@ export default function PdfCanvasViewer({
                 if (cancelled) return;
 
                 const chunkBytes = new Uint8Array(chunkBuffer);
+                fetchedBlocks.add(blockIndex);
                 loadedBytes += chunkBytes.byteLength;
                 setLoadProgress(
                   `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
                 );
 
-                rangeTransport.onDataRange(begin, chunkBytes);
+                rangeTransport.onDataRange(blockStart, chunkBytes);
               } catch (err: unknown) {
                 if (
                   !cancelled &&
@@ -426,8 +447,25 @@ export default function PdfCanvasViewer({
                       "Failed to stream PDF byte range."
                   );
                 }
+              } finally {
+                inFlightBlocks.delete(blockIndex);
               }
             })();
+
+            inFlightBlocks.set(blockIndex, promise);
+            return promise;
+          };
+
+          rangeTransport.requestDataRange = (begin: number, end: number) => {
+            const clampedEnd = Math.min(end, totalBytes);
+            if (begin >= clampedEnd) return;
+
+            const startBlock = Math.floor(begin / RANGE_BLOCK_SIZE);
+            const endBlock = Math.floor((clampedEnd - 1) / RANGE_BLOCK_SIZE);
+
+            for (let b = startBlock; b <= endBlock; b++) {
+              void fetchAlignedBlock(b);
+            }
           };
 
           loadingTask = pdfjsLib.getDocument({
@@ -435,7 +473,7 @@ export default function PdfCanvasViewer({
             disableStream: true,
             disableRange: false,
             disableAutoFetch: true,
-            rangeChunkSize: RANGE_CHUNK_SIZE,
+            rangeChunkSize: RANGE_BLOCK_SIZE,
             wasmUrl: `${PDFJS_CDN_BASE}/wasm/`,
             cMapUrl: `${PDFJS_CDN_BASE}/cmaps/`,
             cMapPacked: true,
@@ -506,7 +544,7 @@ export default function PdfCanvasViewer({
       void loadingTask?.destroy();
     };
   }, [url]);
-  
+
   // 2. Measure exact container width via ResizeObserver
   useEffect(() => {
     const el = containerRef.current;
