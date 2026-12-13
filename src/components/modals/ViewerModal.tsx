@@ -622,28 +622,28 @@ export default function ViewerModal() {
           </aside>
 
           {/* ── MOBILE BOTTOM BAR (< md) ──────────────────────────────────────── */}
-          <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between gap-1.5 border-t border-[#131826] bg-[#070a12] px-2.5 py-2 md:hidden">
-            <div className="flex min-w-0 items-center gap-1.5">
+          <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between gap-1 border-t border-[#131826] bg-[#070a12] px-2 py-2 sm:gap-1.5 sm:px-2.5 md:hidden">
+            <div className="flex min-w-0 items-center gap-1 sm:gap-1.5">
               {isBook && chapters.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setIsMobileChaptersOpen((prev) => !prev)}
                   aria-expanded={isMobileChaptersOpen}
                   aria-label="Open chapters"
-                  className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1.5 text-xs font-medium transition-colors sm:gap-1.5 sm:px-2.5 ${
                     isMobileChaptersOpen
                       ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200"
                       : "border-[#161d30] bg-[#090d18] text-slate-200 active:bg-[#0e1424]"
                   }`}
                 >
-                  <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
+                  <BookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                   <span>Chapters</span>
                 </button>
               )}
 
               {isPdf && pdfControls && (
                 <>
-                  <div className="flex items-center gap-0.5 rounded-lg border border-[#161d30] bg-[#090d18] px-1 py-1 text-xs text-slate-200">
+                  <div className="flex items-center gap-0.5 rounded-lg border border-[#161d30] bg-[#090d18] px-0.5 py-1 text-xs text-slate-200 sm:px-1">
                     <button
                       type="button"
                       onClick={pdfControls.prevPage}
@@ -674,38 +674,41 @@ export default function ViewerModal() {
                     aria-label="Rotate"
                     className="flex items-center gap-1 rounded-lg border border-[#161d30] bg-[#090d18] px-2 py-1.5 text-xs font-medium text-slate-200 active:bg-[#0e1424]"
                   >
-                    <RotateCw className="h-3.5 w-3.5 text-accent-indigo-soft" />
+                    <RotateCw className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft" />
                     {!isBook && <span>Rotate</span>}
                   </button>
                 </>
               )}
             </div>
 
-            <div className="ml-auto flex shrink-0 items-center gap-1.5">
+            <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
               <a
                 href={driveViewUrl}
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label="Open in Drive"
+                title="Open in Google Drive"
+                aria-label="Open in Google Drive"
                 aria-disabled={actionsDisabled}
                 onClick={(event) => {
                   if (actionsDisabled) event.preventDefault();
                 }}
-                className={`flex items-center justify-center rounded-lg border border-[#161d30] bg-[#090d18] p-2 text-slate-300 transition-colors hover:bg-[#0e1424] ${
+                className={`flex items-center gap-1 rounded-lg border border-[#161d30] bg-[#090d18] px-2 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-accent-indigo/45 hover:bg-[#0e1424] hover:text-slate-100 ${
                   actionsDisabled ? "pointer-events-none opacity-40" : ""
                 }`}
               >
-                <ExternalLink className="h-4 w-4" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft" />
+                <span className="whitespace-nowrap">Google Drive</span>
               </a>
 
               <a
                 href={htmlDownloadHref}
                 target={isHtml ? "_blank" : undefined}
                 rel={isHtml ? "noreferrer noopener" : undefined}
+                title="Download"
                 aria-label="Download"
                 aria-disabled={downloadDisabled}
                 onClick={handleDownload}
-                className={`flex items-center justify-center rounded-lg bg-gradient-to-r from-accent-indigo to-accent-violet p-2 text-white transition-transform hover:scale-[1.02] ${
+                className={`flex items-center justify-center rounded-lg bg-gradient-to-r from-accent-indigo to-accent-violet p-[7px] text-white transition-transform hover:scale-[1.02] ${
                   downloadDisabled ? "pointer-events-none opacity-40" : ""
                 }`}
               >
