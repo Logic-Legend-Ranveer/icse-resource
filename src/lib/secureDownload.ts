@@ -43,7 +43,11 @@ function getTurnstileToken(): Promise<string> {
   });
 }
 
-export async function triggerSecureDownload(fileId: string, fileName?: string): Promise<void> {
+export async function triggerSecureDownload(
+  fileId: string,
+  fileName?: string,
+  options?: { isHtml?: boolean }
+): Promise<void> {
   const turnstileToken = await getTurnstileToken();
 
   const res = await fetch("/api/download-token", {
@@ -57,9 +61,24 @@ export async function triggerSecureDownload(fileId: string, fileName?: string): 
     throw new Error(data.error || "Unable to start download.");
   }
 
-  const downloadUrl = fileName
-    ? `${data.url}&name=${encodeURIComponent(fileName)}`
-    : data.url;
+  let downloadUrl: string;
+
+  if (options?.isHtml) {
+    const tokenParams = new URL(data.url, window.location.origin).searchParams;
+    const exp = tokenParams.get("exp") || "";
+    const sig = tokenParams.get("sig") || "";
+    const htmlUrl = new URL("https://icse-file-proxy2.bybro.workers.dev/file");
+    htmlUrl.searchParams.set("id", fileId);
+    htmlUrl.searchParams.set("download", "true");
+    htmlUrl.searchParams.set("exp", exp);
+    htmlUrl.searchParams.set("sig", sig);
+    if (fileName) htmlUrl.searchParams.set("name", fileName);
+    downloadUrl = htmlUrl.toString();
+  } else {
+    downloadUrl = fileName
+      ? `${data.url}&name=${encodeURIComponent(fileName)}`
+      : data.url;
+  }
 
   const link = document.createElement("a");
   link.href = downloadUrl;
