@@ -622,7 +622,7 @@ export default function ViewerModal() {
           </aside>
 
           {/* ── MOBILE BOTTOM BAR (< md) ──────────────────────────────────────── */}
-          <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between gap-1 border-t border-[#131826] bg-[#070a12] px-2 py-2 sm:gap-1.5 sm:px-2.5 md:hidden">
+          <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between gap-1 border-t border-[#131826] bg-[#070a12] px-1.5 py-2 sm:gap-1.5 sm:px-2.5 md:hidden">
             <div className="flex min-w-0 items-center gap-1 sm:gap-1.5">
               {isBook && chapters.length > 0 && (
                 <button
@@ -630,7 +630,7 @@ export default function ViewerModal() {
                   onClick={() => setIsMobileChaptersOpen((prev) => !prev)}
                   aria-expanded={isMobileChaptersOpen}
                   aria-label="Open chapters"
-                  className={`flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1.5 text-xs font-medium transition-colors sm:gap-1.5 sm:px-2.5 ${
+                  className={`flex shrink-0 items-center gap-1 rounded-lg border px-1.5 py-1.5 text-xs font-medium transition-colors sm:gap-1.5 sm:px-2.5 ${
                     isMobileChaptersOpen
                       ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200"
                       : "border-[#161d30] bg-[#090d18] text-slate-200 active:bg-[#0e1424]"
@@ -672,7 +672,7 @@ export default function ViewerModal() {
                     onClick={pdfControls.rotate}
                     title="Rotate 90°"
                     aria-label="Rotate"
-                    className="flex items-center gap-1 rounded-lg border border-[#161d30] bg-[#090d18] px-2 py-1.5 text-xs font-medium text-slate-200 active:bg-[#0e1424]"
+                    className="flex items-center gap-1 rounded-lg border border-[#161d30] bg-[#090d18] px-1.5 py-1.5 text-xs font-medium text-slate-200 active:bg-[#0e1424] sm:px-2"
                   >
                     <RotateCw className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft" />
                     {!isBook && <span>Rotate</span>}
@@ -692,7 +692,7 @@ export default function ViewerModal() {
                 onClick={(event) => {
                   if (actionsDisabled) event.preventDefault();
                 }}
-                className={`flex items-center gap-1 rounded-lg border border-[#161d30] bg-[#090d18] px-2 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-accent-indigo/45 hover:bg-[#0e1424] hover:text-slate-100 ${
+                className={`flex items-center gap-1 rounded-lg border border-[#161d30] bg-[#090d18] px-1.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-accent-indigo/45 hover:bg-[#0e1424] hover:text-slate-100 sm:px-2.5 ${
                   actionsDisabled ? "pointer-events-none opacity-40" : ""
                 }`}
               >
@@ -708,15 +708,18 @@ export default function ViewerModal() {
                 aria-label="Download"
                 aria-disabled={downloadDisabled}
                 onClick={handleDownload}
-                className={`flex items-center justify-center rounded-lg bg-gradient-to-r from-accent-indigo to-accent-violet p-[7px] text-white transition-transform hover:scale-[1.02] ${
+                className={`flex items-center gap-1 rounded-lg bg-gradient-to-r from-accent-indigo to-accent-violet px-1.5 py-1.5 text-xs font-medium text-white transition-transform hover:scale-[1.02] sm:px-2.5 ${
                   downloadDisabled ? "pointer-events-none opacity-40" : ""
                 }`}
               >
                 {isDownloading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
                 ) : (
-                  <Download className="h-4 w-4" />
+                  <Download className="h-3.5 w-3.5 shrink-0" />
                 )}
+                <span className="whitespace-nowrap">
+                  {isDownloading ? "Preparing…" : "Download"}
+                </span>
               </a>
             </div>
           </div>
