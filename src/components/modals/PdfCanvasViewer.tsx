@@ -16,6 +16,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 const PDFJS_CDN_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}`;
 const MAX_CANVAS_AREA = 16_000_000; // ~16 MP safe limit across desktop & mobile browsers
 const RANGE_BLOCK_SIZE = 1_048_576; // 1 MB aligned HTTP 206 byte-range blocks
+const MAX_CONCURRENT_RANGE_FETCHES = 3; // Prevent 100+ simultaneous requests if a PDF triggers XRef recovery
 const WINDOW_RADIUS = 5; // Render 5 pages backward and 5 pages forward
 const EVICT_AFTER_MS = 2 * 60 * 1000; // 2 minutes outside the ±5 window
 const EVICT_CHECK_INTERVAL_MS = 15 * 1000; // Check every 15 seconds
@@ -327,7 +328,7 @@ export default function PdfCanvasViewer({
     });
   };
 
-  // 1. On-demand HTTP 206 loader with 1 MB aligned block coalescing & deduplication
+  // 1. On-demand HTTP 206 loader with 1 MB aligned block coalescing & bounded concurrency queue
   useEffect(() => {
     let cancelled = false;
     const abortController = new AbortController();
@@ -382,78 +383,83 @@ export default function PdfCanvasViewer({
             `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
           );
 
-          // Track fetched/in-flight 1 MB aligned blocks so PDF.js's 64 KB requests
-          // coalesce into single 1 MB edge-cache-aligned 206 requests
+          // Track fetched, in-flight, and queued 1 MB aligned blocks
           const fetchedBlocks = new Set<number>([0]);
           const inFlightBlocks = new Map<number, Promise<void>>();
+          const queuedBlocks: number[] = [];
+          const queuedSet = new Set<number>();
+          let activeFetches = 0;
+          let fullScanLogged = false;
 
-          // progressiveDone = false prevents PDF.js from calling requestAllChunks() on the whole file
           const rangeTransport = new pdfjsLib.PDFDataRangeTransport(
             totalBytes,
             initialBytes,
             false
           );
 
-          const fetchAlignedBlock = (blockIndex: number): Promise<void> => {
-            if (fetchedBlocks.has(blockIndex)) {
-              return Promise.resolve();
-            }
-            const existing = inFlightBlocks.get(blockIndex);
-            if (existing) {
-              return existing;
-            }
+          const pumpQueue = () => {
+            while (
+              !cancelled &&
+              activeFetches < MAX_CONCURRENT_RANGE_FETCHES &&
+              queuedBlocks.length > 0
+            ) {
+              const blockIndex = queuedBlocks.shift()!;
+              queuedSet.delete(blockIndex);
 
-            const blockStart = blockIndex * RANGE_BLOCK_SIZE;
-            if (blockStart >= totalBytes) {
-              return Promise.resolve();
-            }
-            const blockEnd = Math.min(
-              totalBytes - 1,
-              blockStart + RANGE_BLOCK_SIZE - 1
-            );
+              if (fetchedBlocks.has(blockIndex)) continue;
 
-            const promise = (async () => {
-              try {
-                const chunkRes = await fetch(url, {
-                  headers: { Range: `bytes=${blockStart}-${blockEnd}` },
-                  signal: abortController.signal,
-                });
+              const blockStart = blockIndex * RANGE_BLOCK_SIZE;
+              if (blockStart >= totalBytes) continue;
+              const blockEnd = Math.min(
+                totalBytes - 1,
+                blockStart + RANGE_BLOCK_SIZE - 1
+              );
 
-                if (chunkRes.status !== 206) {
-                  await chunkRes.body?.cancel();
-                  throw new Error(
-                    `Expected HTTP 206 Partial Content, received HTTP ${chunkRes.status}.`
+              activeFetches++;
+              const promise = (async () => {
+                try {
+                  const chunkRes = await fetch(url, {
+                    headers: { Range: `bytes=${blockStart}-${blockEnd}` },
+                    signal: abortController.signal,
+                  });
+
+                  if (chunkRes.status !== 206) {
+                    await chunkRes.body?.cancel();
+                    throw new Error(
+                      `Expected HTTP 206 Partial Content, received HTTP ${chunkRes.status}.`
+                    );
+                  }
+
+                  const chunkBuffer = await chunkRes.arrayBuffer();
+                  if (cancelled) return;
+
+                  const chunkBytes = new Uint8Array(chunkBuffer);
+                  fetchedBlocks.add(blockIndex);
+                  loadedBytes += chunkBytes.byteLength;
+                  setLoadProgress(
+                    `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
                   );
+
+                  rangeTransport.onDataRange(blockStart, chunkBytes);
+                } catch (err: unknown) {
+                  if (
+                    !cancelled &&
+                    (err as { name?: string })?.name !== "AbortError"
+                  ) {
+                    setError(
+                      (err as { message?: string })?.message ||
+                        "Failed to stream PDF byte range."
+                    );
+                  }
+                } finally {
+                  activeFetches--;
+                  inFlightBlocks.delete(blockIndex);
+                  pumpQueue();
                 }
+              })();
 
-                const chunkBuffer = await chunkRes.arrayBuffer();
-                if (cancelled) return;
-
-                const chunkBytes = new Uint8Array(chunkBuffer);
-                fetchedBlocks.add(blockIndex);
-                loadedBytes += chunkBytes.byteLength;
-                setLoadProgress(
-                  `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
-                );
-
-                rangeTransport.onDataRange(blockStart, chunkBytes);
-              } catch (err: unknown) {
-                if (
-                  !cancelled &&
-                  (err as { name?: string })?.name !== "AbortError"
-                ) {
-                  setError(
-                    (err as { message?: string })?.message ||
-                      "Failed to stream PDF byte range."
-                  );
-                }
-              } finally {
-                inFlightBlocks.delete(blockIndex);
-              }
-            })();
-
-            inFlightBlocks.set(blockIndex, promise);
-            return promise;
+              inFlightBlocks.set(blockIndex, promise);
+            }
           };
 
           rangeTransport.requestDataRange = (begin: number, end: number) => {
@@ -462,10 +468,26 @@ export default function PdfCanvasViewer({
 
             const startBlock = Math.floor(begin / RANGE_BLOCK_SIZE);
             const endBlock = Math.floor((clampedEnd - 1) / RANGE_BLOCK_SIZE);
+            const blockCount = endBlock - startBlock + 1;
+
+            if (blockCount > 8 && !fullScanLogged) {
+              fullScanLogged = true;
+              console.warn(
+                `[PdfCanvasViewer] "${fileName}" triggered an XRef recovery scan (${blockCount} blocks). Repairing with "qpdf --linearize" will allow instant 1-2 MB opening.`
+              );
+            }
 
             for (let b = startBlock; b <= endBlock; b++) {
-              void fetchAlignedBlock(b);
+              if (
+                !fetchedBlocks.has(b) &&
+                !inFlightBlocks.has(b) &&
+                !queuedSet.has(b)
+              ) {
+                queuedBlocks.push(b);
+                queuedSet.add(b);
+              }
             }
+            pumpQueue();
           };
 
           loadingTask = pdfjsLib.getDocument({
@@ -543,7 +565,7 @@ export default function PdfCanvasViewer({
       activeTextLayersRef.current.clear();
       void loadingTask?.destroy();
     };
-  }, [url]);
+  }, [url, fileName]);
 
   // 2. Measure exact container width via ResizeObserver
   useEffect(() => {
