@@ -67,9 +67,12 @@ export async function onRequest(context) {
   }
 
   const canonicalUrl = `https://icse-resource.pages.dev/?file=${encodeURIComponent(fileId)}`;
-  const breadcrumb = matchedFile.path.join(" > ");
+  // Remove the filename at the end (.slice(0, -1)) and keep only the first 2 folders (.slice(0, 2))
+  const shortBreadcrumb = matchedFile.path.slice(0, -1).slice(0, 2).join(" > ");
   const pageTitle = `${matchedFile.name} | ICSE Class 10 Resources`;
-  const pageDescription = `ICSE Class 10 study resource: ${matchedFile.name} (${breadcrumb}).`;
+  const pageDescription = shortBreadcrumb
+    ? `ICSE Class 10 study resource: ${matchedFile.name} (${shortBreadcrumb}).`
+    : `ICSE Class 10 study resource: ${matchedFile.name}.`;
 
   return new HTMLRewriter()
     .on("title", {
@@ -126,7 +129,7 @@ export async function onRequest(context) {
       element(el) {
         el.setInnerContent(
           `<main class="sr-only">
-            <nav aria-label="Breadcrumb">${escapeHtml(breadcrumb)}</nav>
+            <nav aria-label="Breadcrumb">${escapeHtml(shortBreadcrumb)}</nav>
             <h1>${escapeHtml(matchedFile.name)}</h1>
             <p>${escapeHtml(pageDescription)}</p>
           </main>`,
