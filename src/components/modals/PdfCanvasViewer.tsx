@@ -15,7 +15,6 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 const PDFJS_CDN_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}`;
 const MAX_CANVAS_AREA = 16_000_000; // ~16 MP safe limit across desktop & mobile browsers
-const INITIAL_PROBE_BYTES = 1_048_576; // 1 MB initial 206 byte-range probe (header + Page 1 in 1 trip)
 const RANGE_CHUNK_SIZE = 1_048_576; // 1 MB strict 206 byte-range chunks
 const WINDOW_RADIUS = 5; // Render 5 pages backward and 5 pages forward
 const EVICT_AFTER_MS = 2 * 60 * 1000; // 2 minutes outside the ±5 window
@@ -225,12 +224,6 @@ function mergeLineRects(rects: NormalizedRect[]): NormalizedRect[] {
   return merged;
 }
 
-/** Extract total byte size from HTTP 206 Content-Range header (e.g. "bytes 0-1048575/79063186") */
-function parseTotalBytesFromContentRange(contentRange: string | null): number {
-  if (!contentRange) return 0;
-  const match = /\/(\d+)\s*$/i.exec(contentRange.trim());
-  return match ? Number(match[1]) : 0;
-}
 
 export default function PdfCanvasViewer({
   url,
