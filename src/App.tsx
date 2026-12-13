@@ -34,9 +34,9 @@ import ConstellationBackground from "./components/layout/ConstellationBackground
 
 const DEFAULT_TAB_ID: TabId = "syllabus";
 const SITE_ORIGIN = "https://icse-resource.pages.dev";
-const DEFAULT_TITLE = "ICSE Resources";
+const DEFAULT_TITLE = "Class 10 ICSE Resources";
 const DEFAULT_DESCRIPTION =
-  "Free ICSE Class 10 syllabus, study notes, previous year prelim papers, official CISCE resources, and book solutions.";
+  "Download 5000+ free ICSE Class 10 notes, worksheets, book solutions, PYQs, and practice quizzes — organized by subject in one place.";
 
 const INDEXABLE_TAB_IDS: TreeTabId[] = [
   "syllabus",
@@ -124,6 +124,16 @@ function findIndexableItemByParam(
   return null;
 }
 
+function upsertMetaTag(attrName: "name" | "property", attrValue: string, content: string) {
+  let tag = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.setAttribute(attrName, attrValue);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute("content", content);
+}
+
 export function applySeoMetadata({
   title,
   description,
@@ -135,13 +145,14 @@ export function applySeoMetadata({
 }) {
   document.title = title;
 
-  let metaDesc = document.querySelector('meta[name="description"]');
-  if (!metaDesc) {
-    metaDesc = document.createElement("meta");
-    metaDesc.setAttribute("name", "description");
-    document.head.appendChild(metaDesc);
-  }
-  metaDesc.setAttribute("content", description);
+  upsertMetaTag("name", "title", title);
+  upsertMetaTag("name", "description", description);
+  upsertMetaTag("property", "og:url", canonicalUrl);
+  upsertMetaTag("property", "og:title", title);
+  upsertMetaTag("property", "og:description", description);
+  upsertMetaTag("property", "twitter:url", canonicalUrl);
+  upsertMetaTag("property", "twitter:title", title);
+  upsertMetaTag("property", "twitter:description", description);
 
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) {
@@ -156,6 +167,7 @@ function AppShell() {
   const { activeModal, viewerFile, openViewer, openQuiz, closeModal } = useUI();
   const heroSearchRef = useRef<HTMLInputElement>(null);
   const initialDeepLinkHandledRef = useRef(false);
+  const wasViewerOpenRef = useRef(false);
 
   const [dataStatus, setDataStatus] = useState<DataStatus>("loading");
   const [dataError, setDataError] = useState("");
@@ -239,6 +251,7 @@ function AppShell() {
     function handlePopState() {
       const fileParam = new URLSearchParams(window.location.search).get("file");
       if (!fileParam) {
+        wasViewerOpenRef.current = false;
         if (activeModal === "viewer") {
           closeModal();
         }
@@ -260,24 +273,75 @@ function AppShell() {
     return () => window.removeEventListener("popstate", handlePopState);
   }, [dataStatus, contentTrees, activeModal, closeModal, openResolvedDeepLink]);
 
-  // Reset URL & default SEO metadata when the file viewer closes
+  // Sync URL (?file=...) and per-file SEO metadata when ViewerModal opens or closes
   useEffect(() => {
-    if (dataStatus !== "ready" || activeModal === "viewer") return;
+    if (dataStatus !== "ready") return;
 
-    const currentParams = new URLSearchParams(window.location.search);
-    if (currentParams.has("file")) {
-      currentParams.delete("file");
-      const nextSearch = currentParams.toString();
-      const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}`;
-      window.history.pushState({}, "", nextUrl);
+    if (activeModal === "viewer" && viewerFile) {
+      wasViewerOpenRef.current = true;
+
+      const currentParams = new URLSearchParams(window.location.search);
+      const currentFileParam = currentParams.get("file");
+      const currentResolved = currentFileParam
+        ? findIndexableItemByParam(contentTrees, currentFileParam)
+        : null;
+
+      const matchesCurrentParam =
+        Boolean(currentFileParam) && currentResolved?.targetItem.id === viewerFile.id;
+
+      const effectiveId = matchesCurrentParam
+        ? currentFileParam!
+        : viewerFile.driveId || viewerFile.id;
+
+      const resolved = matchesCurrentParam
+        ? currentResolved
+        : findIndexableItemByParam(contentTrees, effectiveId);
+
+      if (!matchesCurrentParam && effectiveId) {
+        currentParams.set("file", effectiveId);
+        const nextUrl = `${window.location.pathname}?${currentParams.toString()}`;
+        window.history.pushState({}, "", nextUrl);
+      }
+
+      const displayItem = resolved?.chapterItem ?? resolved?.targetItem ?? viewerFile;
+      const breadcrumbParts = resolved
+        ? [
+            TAB_LABELS[resolved.tabId],
+            ...resolved.ancestors.map((a) => a.name),
+            ...(resolved.chapterItem
+              ? [resolved.targetItem.name, resolved.chapterItem.name]
+              : [resolved.targetItem.name]),
+          ]
+        : [displayItem.name];
+
+      const breadcrumb = breadcrumbParts.join(" > ");
+      const title = `${displayItem.name} | ICSE Class 10 Resources`;
+      const description = `Free ICSE Class 10 study resource: ${displayItem.name} (${breadcrumb}). View and download notes, solutions, and past papers without ads.`;
+      const canonicalUrl = effectiveId
+        ? `${SITE_ORIGIN}/?file=${encodeURIComponent(effectiveId)}`
+        : `${SITE_ORIGIN}/`;
+
+      applySeoMetadata({ title, description, canonicalUrl });
+      return;
     }
 
-    applySeoMetadata({
-      title: DEFAULT_TITLE,
-      description: DEFAULT_DESCRIPTION,
-      canonicalUrl: `${SITE_ORIGIN}/`,
-    });
-  }, [dataStatus, activeModal, viewerFile]);
+    if (wasViewerOpenRef.current) {
+      wasViewerOpenRef.current = false;
+      const currentParams = new URLSearchParams(window.location.search);
+      if (currentParams.has("file")) {
+        currentParams.delete("file");
+        const nextSearch = currentParams.toString();
+        const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}`;
+        window.history.pushState({}, "", nextUrl);
+      }
+
+      applySeoMetadata({
+        title: DEFAULT_TITLE,
+        description: DEFAULT_DESCRIPTION,
+        canonicalUrl: `${SITE_ORIGIN}/`,
+      });
+    }
+  }, [dataStatus, activeModal, viewerFile, contentTrees]);
 
   useEffect(() => {
     setSelectedQuizIds(new Set());
