@@ -90,8 +90,8 @@ function buildSeoDescription(rawName: string, tabName: string, subjectName?: str
   const cleanName = stripFileExtension(rawName);
   const category = [tabName, subjectName].filter(Boolean).join(" · ");
   const rawDesc = category
-    ? `Free ICSE Class 10 ${category}: ${cleanName}. View and download study material without ads.`
-    : `Free ICSE Class 10 resource: ${cleanName}. View and download study material without ads.`;
+    ? `ICSE Class 10 ${category}: ${cleanName}. View and download study material.`
+    : `ICSE Class 10 resource: ${cleanName}. View and download study material.`;
 
   return truncateText(rawDesc, 155);
 }
