@@ -348,7 +348,7 @@ export default function PdfCanvasViewer({
     const loadingTask = pdfjsLib.getDocument({
       url,
       withCredentials: false,
-      disableStream: false,
+      disableStream: true,
       disableRange: false,
       disableAutoFetch: true,
       rangeChunkSize: RANGE_CHUNK_SIZE,
