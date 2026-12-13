@@ -69,7 +69,7 @@ export async function onRequest(context) {
   const canonicalUrl = `https://icse-resource.pages.dev/?file=${encodeURIComponent(fileId)}`;
   // Remove the filename at the end (.slice(0, -1)) and keep only the first 2 folders (.slice(0, 2))
   const shortBreadcrumb = matchedFile.path.slice(0, -1).slice(0, 2).join(" > ");
-  const pageTitle = `${matchedFile.name} | ICSE Class 10 Resources`;
+  const pageTitle = `${matchedFile.name}`;
   const pageDescription = shortBreadcrumb
     ? `ICSE Class 10 study resource: ${matchedFile.name} (${shortBreadcrumb}).`
     : `ICSE Class 10 study resource: ${matchedFile.name}.`;
