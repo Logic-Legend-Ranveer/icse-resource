@@ -115,6 +115,15 @@ const HIGHLIGHT_SWATCHES: {
   },
 ];
 
+// Add alongside RANGE_CHUNK_SIZE at the top of PdfCanvasViewer.tsx:
+const INITIAL_PROBE_BYTES = 1_048_576; // 1 MB initial 206 byte-range probe
+
+function parseTotalBytesFromContentRange(contentRange: string | null): number {
+  if (!contentRange) return 0;
+  const match = /\/(\d+)\s*$/i.exec(contentRange.trim());
+  return match ? Number(match[1]) : 0;
+}
+
 function getOverlayClass(color: HighlightColor): string {
   return (
     HIGHLIGHT_SWATCHES.find((s) => s.color === color)?.overlayClass ??
@@ -321,9 +330,11 @@ export default function PdfCanvasViewer({
     });
   };
 
-  // 1. Load PDF document with progressive streaming + Range support
+  // 1. Strict HTTP 206 Partial Content loader via custom PDFDataRangeTransport
   useEffect(() => {
     let cancelled = false;
+    const abortController = new AbortController();
+    let loadingTask: pdfjsLib.PDFDocumentLoadingTask | null = null;
 
     setLoading(true);
     setLoadProgress("");
@@ -345,39 +356,112 @@ export default function PdfCanvasViewer({
     pendingAnchorRef.current = null;
     emptySpaceDragRef.current = null;
 
-    const loadingTask = pdfjsLib.getDocument({
-      url,
-      withCredentials: false,
-      disableStream: true,
-      disableRange: false,
-      disableAutoFetch: true,
-      rangeChunkSize: RANGE_CHUNK_SIZE,
-      wasmUrl: `${PDFJS_CDN_BASE}/wasm/`,
-      cMapUrl: `${PDFJS_CDN_BASE}/cmaps/`,
-      cMapPacked: true,
-      standardFontDataUrl: `${PDFJS_CDN_BASE}/standard_fonts/`,
-      maxImageSize: -1,
-    });
+    (async () => {
+      try {
+        // Send Range on the very first request so Cloudflare Pages preserves 206 + Content-Range
+        const probeRes = await fetch(url, {
+          headers: { Range: `bytes=0-${INITIAL_PROBE_BYTES - 1}` },
+          signal: abortController.signal,
+        });
 
-    loadingTask.onProgress = ({
-      loaded,
-      total,
-    }: {
-      loaded: number;
-      total: number;
-    }) => {
-      if (cancelled) return;
-      const loadedMb = (loaded / (1024 * 1024)).toFixed(1);
-      if (total > 0) {
-        const totalMb = (total / (1024 * 1024)).toFixed(1);
-        setLoadProgress(`${loadedMb} MB / ${totalMb} MB`);
-      } else {
-        setLoadProgress(`${loadedMb} MB loaded`);
-      }
-    };
+        if (probeRes.status === 206) {
+          const totalBytes = parseTotalBytesFromContentRange(
+            probeRes.headers.get("Content-Range")
+          );
+          if (!totalBytes || totalBytes <= 0) {
+            await probeRes.body?.cancel();
+            throw new Error(
+              "Missing valid Content-Range total size on 206 response."
+            );
+          }
 
-    loadingTask.promise
-      .then(async (doc) => {
+          const initialBuffer = await probeRes.arrayBuffer();
+          if (cancelled) return;
+
+          const initialBytes = new Uint8Array(initialBuffer);
+          let loadedBytes = initialBytes.byteLength;
+          const totalMb = (totalBytes / (1024 * 1024)).toFixed(1);
+          setLoadProgress(
+            `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
+          );
+
+          const rangeTransport = new pdfjsLib.PDFDataRangeTransport(
+            totalBytes,
+            initialBytes,
+            true
+          );
+
+          rangeTransport.requestDataRange = (begin: number, end: number) => {
+            void (async () => {
+              try {
+                const chunkRes = await fetch(url, {
+                  headers: { Range: `bytes=${begin}-${end - 1}` },
+                  signal: abortController.signal,
+                });
+
+                if (chunkRes.status !== 206) {
+                  await chunkRes.body?.cancel();
+                  throw new Error(
+                    `Expected HTTP 206 Partial Content, received HTTP ${chunkRes.status}.`
+                  );
+                }
+
+                const chunkBuffer = await chunkRes.arrayBuffer();
+                if (cancelled) return;
+
+                const chunkBytes = new Uint8Array(chunkBuffer);
+                loadedBytes += chunkBytes.byteLength;
+                setLoadProgress(
+                  `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
+                );
+
+                rangeTransport.onDataRange(begin, chunkBytes);
+              } catch (err: unknown) {
+                if (
+                  !cancelled &&
+                  (err as { name?: string })?.name !== "AbortError"
+                ) {
+                  setError(
+                    (err as { message?: string })?.message ||
+                      "Failed to stream PDF byte range."
+                  );
+                }
+              }
+            })();
+          };
+
+          loadingTask = pdfjsLib.getDocument({
+            range: rangeTransport,
+            disableStream: true,
+            disableRange: false,
+            disableAutoFetch: true,
+            rangeChunkSize: RANGE_CHUNK_SIZE,
+            wasmUrl: `${PDFJS_CDN_BASE}/wasm/`,
+            cMapUrl: `${PDFJS_CDN_BASE}/cmaps/`,
+            cMapPacked: true,
+            standardFontDataUrl: `${PDFJS_CDN_BASE}/standard_fonts/`,
+            maxImageSize: -1,
+          });
+        } else if (probeRes.ok) {
+          // Graceful fallback if upstream returned 200 OK instead of 206
+          const fullBuffer = await probeRes.arrayBuffer();
+          if (cancelled) return;
+          const mb = (fullBuffer.byteLength / (1024 * 1024)).toFixed(1);
+          setLoadProgress(`${mb} MB / ${mb} MB`);
+
+          loadingTask = pdfjsLib.getDocument({
+            data: new Uint8Array(fullBuffer),
+            wasmUrl: `${PDFJS_CDN_BASE}/wasm/`,
+            cMapUrl: `${PDFJS_CDN_BASE}/cmaps/`,
+            cMapPacked: true,
+            standardFontDataUrl: `${PDFJS_CDN_BASE}/standard_fonts/`,
+            maxImageSize: -1,
+          });
+        } else {
+          throw new Error(`Failed to fetch PDF (HTTP ${probeRes.status}).`);
+        }
+
+        const doc = await loadingTask.promise;
         if (cancelled) return;
 
         const firstPage = await doc.getPage(1);
@@ -400,26 +484,29 @@ export default function PdfCanvasViewer({
         setPdfDoc(doc);
         setNumPages(doc.numPages);
         setLoading(false);
-      })
-      .catch((err: unknown) => {
-        if (cancelled) return;
+      } catch (err: unknown) {
+        if (cancelled || (err as { name?: string })?.name === "AbortError") {
+          return;
+        }
         setError(
           (err as { message?: string })?.message ||
             "Failed to load PDF document."
         );
         setLoading(false);
-      });
+      }
+    })();
 
     return () => {
       cancelled = true;
+      abortController.abort();
       activeRenderTasksRef.current.forEach((task) => task.cancel());
       activeRenderTasksRef.current.clear();
       activeTextLayersRef.current.forEach((tl) => tl.cancel());
       activeTextLayersRef.current.clear();
-      void loadingTask.destroy();
+      void loadingTask?.destroy();
     };
   }, [url]);
-
+  
   // 2. Measure exact container width via ResizeObserver
   useEffect(() => {
     const el = containerRef.current;
