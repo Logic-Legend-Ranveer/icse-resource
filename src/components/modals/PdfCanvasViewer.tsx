@@ -328,11 +328,9 @@ export default function PdfCanvasViewer({
     });
   };
 
-  // 1. Strict HTTP 206 Partial Content loader via custom PDFDataRangeTransport (zero 200 OK full downloads)
+  // 1. Load PDF document with progressive streaming + Range support
   useEffect(() => {
     let cancelled = false;
-    const abortController = new AbortController();
-    let loadingTask: pdfjsLib.PDFDocumentLoadingTask | null = null;
 
     setLoading(true);
     setLoadProgress("");
@@ -354,100 +352,39 @@ export default function PdfCanvasViewer({
     pendingAnchorRef.current = null;
     emptySpaceDragRef.current = null;
 
-    (async () => {
-      try {
-        // Initial 1 MB 206 probe — never sends an un-ranged GET
-        const probeRes = await fetch(url, {
-          headers: { Range: `bytes=0-${INITIAL_PROBE_BYTES - 1}` },
-          signal: abortController.signal,
-        });
+    const loadingTask = pdfjsLib.getDocument({
+      url,
+      withCredentials: false,
+      disableStream: false,
+      disableRange: false,
+      disableAutoFetch: true,
+      rangeChunkSize: RANGE_CHUNK_SIZE,
+      wasmUrl: `${PDFJS_CDN_BASE}/wasm/`,
+      cMapUrl: `${PDFJS_CDN_BASE}/cmaps/`,
+      cMapPacked: true,
+      standardFontDataUrl: `${PDFJS_CDN_BASE}/standard_fonts/`,
+      maxImageSize: -1,
+    });
 
-        if (probeRes.status !== 206) {
-          await probeRes.body?.cancel();
-          throw new Error(
-            `Expected HTTP 206 Partial Content, received HTTP ${probeRes.status}.`
-          );
-        }
+    loadingTask.onProgress = ({
+      loaded,
+      total,
+    }: {
+      loaded: number;
+      total: number;
+    }) => {
+      if (cancelled) return;
+      const loadedMb = (loaded / (1024 * 1024)).toFixed(1);
+      if (total > 0) {
+        const totalMb = (total / (1024 * 1024)).toFixed(1);
+        setLoadProgress(`${loadedMb} MB / ${totalMb} MB`);
+      } else {
+        setLoadProgress(`${loadedMb} MB loaded`);
+      }
+    };
 
-        const totalBytes = parseTotalBytesFromContentRange(
-          probeRes.headers.get("Content-Range")
-        );
-        if (!totalBytes || totalBytes <= 0) {
-          await probeRes.body?.cancel();
-          throw new Error("Missing valid Content-Range total size on 206 response.");
-        }
-
-        const initialBuffer = await probeRes.arrayBuffer();
-        if (cancelled) return;
-
-        const initialBytes = new Uint8Array(initialBuffer);
-        let loadedBytes = initialBytes.byteLength;
-        const totalMb = (totalBytes / (1024 * 1024)).toFixed(1);
-        setLoadProgress(
-          `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
-        );
-
-        // progressiveDone = true disables background full-file streaming;
-        // PDF.js only calls requestDataRange() for byte slices actually needed.
-        const rangeTransport = new pdfjsLib.PDFDataRangeTransport(
-          totalBytes,
-          initialBytes,
-          true
-        );
-
-        rangeTransport.requestDataRange = (begin: number, end: number) => {
-          void (async () => {
-            try {
-              const chunkRes = await fetch(url, {
-                headers: { Range: `bytes=${begin}-${end - 1}` },
-                signal: abortController.signal,
-              });
-
-              if (chunkRes.status !== 206) {
-                await chunkRes.body?.cancel();
-                throw new Error(
-                  `Expected HTTP 206 Partial Content, received HTTP ${chunkRes.status}.`
-                );
-              }
-
-              const chunkBuffer = await chunkRes.arrayBuffer();
-              if (cancelled) return;
-
-              const chunkBytes = new Uint8Array(chunkBuffer);
-              loadedBytes += chunkBytes.byteLength;
-              setLoadProgress(
-                `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
-              );
-
-              rangeTransport.onDataRange(begin, chunkBytes);
-            } catch (err: unknown) {
-              if (
-                !cancelled &&
-                (err as { name?: string })?.name !== "AbortError"
-              ) {
-                setError(
-                  (err as { message?: string })?.message ||
-                    "Failed to stream PDF byte range."
-                );
-              }
-            }
-          })();
-        };
-
-        loadingTask = pdfjsLib.getDocument({
-          range: rangeTransport,
-          disableStream: true,
-          disableRange: false,
-          disableAutoFetch: true,
-          rangeChunkSize: RANGE_CHUNK_SIZE,
-          wasmUrl: `${PDFJS_CDN_BASE}/wasm/`,
-          cMapUrl: `${PDFJS_CDN_BASE}/cmaps/`,
-          cMapPacked: true,
-          standardFontDataUrl: `${PDFJS_CDN_BASE}/standard_fonts/`,
-          maxImageSize: -1,
-        });
-
-        const doc = await loadingTask.promise;
+    loadingTask.promise
+      .then(async (doc) => {
         if (cancelled) return;
 
         const firstPage = await doc.getPage(1);
@@ -470,46 +407,25 @@ export default function PdfCanvasViewer({
         setPdfDoc(doc);
         setNumPages(doc.numPages);
         setLoading(false);
-      } catch (err: unknown) {
-        if (cancelled || (err as { name?: string })?.name === "AbortError") {
-          return;
-        }
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
         setError(
           (err as { message?: string })?.message ||
             "Failed to load PDF document."
         );
         setLoading(false);
-      }
-    })();
+      });
 
     return () => {
       cancelled = true;
-      abortController.abort();
       activeRenderTasksRef.current.forEach((task) => task.cancel());
       activeRenderTasksRef.current.clear();
       activeTextLayersRef.current.forEach((tl) => tl.cancel());
       activeTextLayersRef.current.clear();
-      void loadingTask?.destroy();
+      void loadingTask.destroy();
     };
   }, [url]);
-
-  // 2. Measure exact container width via ResizeObserver
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    const updateWidth = () => {
-      if (el.clientWidth > 0) {
-        setContainerWidth(el.clientWidth);
-      }
-    };
-
-    updateWidth();
-    const observer = new ResizeObserver(updateWidth);
-    observer.observe(el);
-
-    return () => observer.disconnect();
-  }, [loading]);
 
   // 3. Auto fit-to-width on initial load or rotation change
   useEffect(() => {
