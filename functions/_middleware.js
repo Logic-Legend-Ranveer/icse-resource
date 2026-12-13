@@ -69,7 +69,7 @@ export async function onRequest(context) {
   const canonicalUrl = `https://icse-resource.pages.dev/?file=${encodeURIComponent(fileId)}`;
   const breadcrumb = matchedFile.path.join(" > ");
   const pageTitle = `${matchedFile.name} | ICSE Class 10 Resources`;
-  const pageDescription = `Free ICSE Class 10 study resource: ${matchedFile.name} (${breadcrumb}). View and download notes, solutions, and past papers without ads.`;
+  const pageDescription = `ICSE Class 10 study resource: ${matchedFile.name} (${breadcrumb}).`;
 
   return new HTMLRewriter()
     .on("title", {
