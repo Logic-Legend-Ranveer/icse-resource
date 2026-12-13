@@ -1,3 +1,6 @@
+const TITLE_LIMIT = 69; // Strictly under 70 characters (66 chars + "...")
+const DESCRIPTION_LIMIT = 159; // Strictly under 160 characters (156 chars + "...")
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -5,6 +8,12 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function truncateWithEllipsis(str, maxLength) {
+  const text = String(str);
+  if (text.length <= maxLength) return text;
+  return `${text.slice(0, maxLength - 3).trimEnd()}...`;
 }
 
 function findFileById(nodes, targetId, parentPath = []) {
@@ -69,10 +78,14 @@ export async function onRequest(context) {
   const canonicalUrl = `https://icse-resource.pages.dev/?file=${encodeURIComponent(fileId)}`;
   // Remove the filename at the end (.slice(0, -1)) and keep only the first 2 folders (.slice(0, 2))
   const shortBreadcrumb = matchedFile.path.slice(0, -1).slice(0, 2).join(" > ");
-  const pageTitle = `${matchedFile.name}`;
-  const pageDescription = shortBreadcrumb
+
+  const rawTitle = `${matchedFile.name}`;
+  const rawDescription = shortBreadcrumb
     ? `ICSE Class 10 study resource: ${matchedFile.name} (${shortBreadcrumb}).`
     : `ICSE Class 10 study resource: ${matchedFile.name}.`;
+
+  const pageTitle = truncateWithEllipsis(rawTitle, TITLE_LIMIT);
+  const pageDescription = truncateWithEllipsis(rawDescription, DESCRIPTION_LIMIT);
 
   return new HTMLRewriter()
     .on("title", {
