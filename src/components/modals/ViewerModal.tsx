@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -16,6 +16,7 @@ import {
 import { fetchFileEmbed } from "../../lib/api";
 import { isImageFile, stripFileExtension } from "../../lib/fileTree";
 import { getSavedBookChapterId, saveBookChapterId } from "../../lib/recentHistory";
+import { triggerSecureDownload } from "../../lib/secureDownload";
 import { useUI } from "../../context/UIContext";
 import PdfCanvasViewer, { type PdfControlState } from "./PdfCanvasViewer";
 import HtmlNotesViewer, { type HtmlViewerStatus } from "./HtmlNotesViewer";
@@ -56,6 +57,8 @@ export default function ViewerModal() {
   const [errorMessage, setErrorMessage] = useState("");
   const [pdfControls, setPdfControls] = useState<PdfControlState | null>(null);
   const [htmlStatus, setHtmlStatus] = useState<HtmlViewerStatus>("loading");
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
 
   const [activeChapterIndex, setActiveChapterIndex] = useState(0);
   const [isMobileChaptersOpen, setIsMobileChaptersOpen] = useState(false);
@@ -96,6 +99,19 @@ export default function ViewerModal() {
   const activeFileId = activeFile?.id ?? "";
   const activeDriveId = activeFile?.driveId ?? "";
   const activeFileName = activeFile?.name ?? "";
+
+  // Reset download state when switching files or chapters
+  useEffect(() => {
+    setIsDownloading(false);
+    setDownloadError(null);
+  }, [viewerId, activeFileId]);
+
+  // Auto-dismiss transient download error banner
+  useEffect(() => {
+    if (!downloadError) return;
+    const timer = window.setTimeout(() => setDownloadError(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [downloadError]);
 
   // Persist chapter selection & vertically align active card inside both chapter lists
   useEffect(() => {
@@ -206,17 +222,41 @@ export default function ViewerModal() {
     ? `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/view`
     : "#";
 
-  const driveDownloadUrl = driveId
-    ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveId)}`
-    : "#";
-
-  const downloadHref =
+  const htmlDownloadHref =
     isHtml && driveId
       ? `https://icse-file-proxy2.bybro.workers.dev/file?id=${encodeURIComponent(driveId)}&download=true`
-      : driveDownloadUrl;
+      : "#";
 
   const actionsDisabled =
     !driveId || status !== "ready" || (isHtml && htmlStatus !== "ready");
+
+  const downloadDisabled = actionsDisabled || isDownloading;
+
+  async function handleDownload(event: MouseEvent<HTMLAnchorElement>) {
+    if (downloadDisabled || !driveId) {
+      event.preventDefault();
+      return;
+    }
+
+    // Preserve standalone HTML notes download via Worker 2
+    if (isHtml) {
+      return;
+    }
+
+    event.preventDefault();
+    setDownloadError(null);
+    setIsDownloading(true);
+
+    try {
+      await triggerSecureDownload(driveId, activeName);
+    } catch (err) {
+      setDownloadError(
+        err instanceof Error ? err.message : "Unable to start download."
+      );
+    } finally {
+      setIsDownloading(false);
+    }
+  }
 
   const nextChapter =
     isBook && activeChapterIndex < chapters.length - 1
@@ -417,6 +457,24 @@ export default function ViewerModal() {
               </>
             )}
 
+            {/* Download error toast */}
+            {downloadError && (
+              <div className="absolute inset-x-0 top-3 z-30 flex justify-center px-3 md:pr-32">
+                <div className="flex max-w-md items-center gap-2 rounded-lg border border-red-500/40 bg-[#140a10]/95 px-3 py-2 text-xs text-red-200 shadow-lg backdrop-blur-md">
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-red-400" />
+                  <span className="flex-1">{downloadError}</span>
+                  <button
+                    type="button"
+                    onClick={() => setDownloadError(null)}
+                    aria-label="Dismiss download error"
+                    className="rounded p-0.5 text-red-300/80 hover:text-white"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+
             {/* Quick "Next Chapter" pill on final page */}
             {showNextChapterPill && nextChapter && (
               <div className="pointer-events-none absolute inset-x-0 bottom-[62px] z-20 flex justify-center px-3 md:bottom-4 md:pr-32">
@@ -437,19 +495,21 @@ export default function ViewerModal() {
           {/* ── DESKTOP RIGHT CONTROLS SIDEBAR (>= md) ────────────────────────── */}
           <aside className="absolute inset-y-0 right-0 z-30 hidden w-28 flex-col items-stretch gap-2.5 border-l border-[#131826] bg-[#070a12] p-2.5 md:flex">
             <a
-              href={downloadHref}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-disabled={actionsDisabled}
-              onClick={(event) => {
-                if (actionsDisabled) event.preventDefault();
-              }}
+              href={htmlDownloadHref}
+              target={isHtml ? "_blank" : undefined}
+              rel={isHtml ? "noreferrer noopener" : undefined}
+              aria-disabled={downloadDisabled}
+              onClick={handleDownload}
               className={`flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-accent-indigo to-accent-violet px-2.5 py-2 text-xs font-medium text-white transition-transform hover:scale-[1.02] ${
-                actionsDisabled ? "pointer-events-none opacity-40" : ""
+                downloadDisabled ? "pointer-events-none opacity-40" : ""
               }`}
             >
-              <Download className="h-3.5 w-3.5 shrink-0" />
-              <span>Download</span>
+              {isDownloading ? (
+                <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
+              ) : (
+                <Download className="h-3.5 w-3.5 shrink-0" />
+              )}
+              <span>{isDownloading ? "Preparing…" : "Download"}</span>
             </a>
 
             <a
@@ -611,19 +671,21 @@ export default function ViewerModal() {
               </a>
 
               <a
-                href={downloadHref}
-                target="_blank"
-                rel="noreferrer noopener"
+                href={htmlDownloadHref}
+                target={isHtml ? "_blank" : undefined}
+                rel={isHtml ? "noreferrer noopener" : undefined}
                 aria-label="Download"
-                aria-disabled={actionsDisabled}
-                onClick={(event) => {
-                  if (actionsDisabled) event.preventDefault();
-                }}
+                aria-disabled={downloadDisabled}
+                onClick={handleDownload}
                 className={`flex items-center justify-center rounded-lg bg-gradient-to-r from-accent-indigo to-accent-violet p-2 text-white transition-transform hover:scale-[1.02] ${
-                  actionsDisabled ? "pointer-events-none opacity-40" : ""
+                  downloadDisabled ? "pointer-events-none opacity-40" : ""
                 }`}
               >
-                <Download className="h-4 w-4" />
+                {isDownloading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Download className="h-4 w-4" />
+                )}
               </a>
             </div>
           </div>
