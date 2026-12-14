@@ -468,14 +468,6 @@ export default function PdfCanvasViewer({
 
             const startBlock = Math.floor(begin / RANGE_BLOCK_SIZE);
             const endBlock = Math.floor((clampedEnd - 1) / RANGE_BLOCK_SIZE);
-            const blockCount = endBlock - startBlock + 1;
-
-            if (blockCount > 8 && !fullScanLogged) {
-              fullScanLogged = true;
-              console.warn(
-                `[PdfCanvasViewer] "${fileName}" triggered an XRef recovery scan (${blockCount} blocks). Repairing with "qpdf --linearize" will allow instant 1-2 MB opening.`
-              );
-            }
 
             for (let b = startBlock; b <= endBlock; b++) {
               if (
@@ -487,6 +479,14 @@ export default function PdfCanvasViewer({
                 queuedSet.add(b);
               }
             }
+
+            if (queuedBlocks.length > 8 && !fullScanLogged) {
+              fullScanLogged = true;
+              console.warn(
+                `[PdfCanvasViewer] "${fileName}" queued ${queuedBlocks.length} blocks (XRef scan or stale edge-cached range).`
+              );
+            }
+
             pumpQueue();
           };
 
