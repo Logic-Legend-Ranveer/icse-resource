@@ -3,7 +3,7 @@
     "name": "Study Assets",
     "type": "folder",
     "fileId": "",
-    "size": 6334827144,
+    "size": 6563985380,
     "children": [
       {
         "name": "Biology",
@@ -632,7 +632,7 @@
         "name": "Chemistry",
         "type": "folder",
         "fileId": "",
-        "size": 837957130,
+        "size": 846769967,
         "children": [
           {
             "name": "Chapterwise PYQs",
@@ -921,7 +921,7 @@
             "name": "Notes",
             "type": "folder",
             "fileId": "",
-            "size": 61237466,
+            "size": 66955342,
             "children": [
               {
                 "name": "Chemistry - Notes.pdf",
@@ -955,7 +955,7 @@
                 "name": "Chemistry Syllabus and Mind maps.pdf",
                 "type": "file",
                 "fileId": "1b-c2FWEWh-NOze9Riyjk9y-hm2hd1sLy",
-                "size": 31743311,
+                "size": 37461187,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -964,7 +964,7 @@
             "name": "Question banks",
             "type": "folder",
             "fileId": "",
-            "size": 726778077,
+            "size": 729873038,
             "children": [
               {
                 "name": "CFQ-ICSE-Chemistry.pdf",
@@ -1005,7 +1005,7 @@
                 "name": "Chemistry - Question Bank - Nodia.pdf",
                 "type": "file",
                 "fileId": "1m013WMlFvY-8OY2ffvxYlZ2iDYHuunMP",
-                "size": 11010368,
+                "size": 14105329,
                 "addedAt": "2026-10-28"
               },
               {
@@ -1270,13 +1270,13 @@
         "name": "Computer Applications",
         "type": "folder",
         "fileId": "",
-        "size": 436438479,
+        "size": 448302483,
         "children": [
           {
             "name": "Chapterwise PYQs",
             "type": "folder",
             "fileId": "",
-            "size": 18582358,
+            "size": 20050648,
             "children": [
               {
                 "name": "01 - ICSE Class 10 - Computer Applications - Class As The Basis Of All Computations - PYQ.pdf",
@@ -1317,7 +1317,7 @@
                 "name": "06 - ICSE Class 10 - Computer Applications - Arrays - PYQ.pdf",
                 "type": "file",
                 "fileId": "1tSURXt_SHh6aEoVmLMSJGfFk6IeyvaTm",
-                "size": 3186104,
+                "size": 4654394,
                 "addedAt": "2026-09-23"
               },
               {
@@ -1362,13 +1362,13 @@
             "name": "Notes",
             "type": "folder",
             "fileId": "",
-            "size": 113632323,
+            "size": 113617360,
             "children": [
               {
                 "name": "Chapterwise Notes with Practice Questions",
                 "type": "folder",
                 "fileId": "",
-                "size": 40679828,
+                "size": 40664865,
                 "children": [
                   {
                     "name": "Chapter 1-Variables and Datatypes",
@@ -1418,7 +1418,7 @@
                     "name": "Chapter 11-Abstract Classes",
                     "type": "folder",
                     "fileId": "",
-                    "size": 4603458,
+                    "size": 4602414,
                     "children": [
                       {
                         "name": "Chapter11PS.pdf",
@@ -1431,7 +1431,7 @@
                         "name": "Chapter_11_Abstract Classes.pdf",
                         "type": "file",
                         "fileId": "1hWGUFFJhbB4DhxgkVvPBMBK4lX1D2cnd",
-                        "size": 3802545,
+                        "size": 3801501,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -1440,7 +1440,7 @@
                     "name": "Chapter 12-Packages in Java",
                     "type": "folder",
                     "fileId": "",
-                    "size": 3597877,
+                    "size": 3596959,
                     "children": [
                       {
                         "name": "Ch12psJava.pdf",
@@ -1453,7 +1453,7 @@
                         "name": "Packages in Java.pdf",
                         "type": "file",
                         "fileId": "1TvU7mx5eHd0-eVFvf75aLIhsJt4XPYD3",
-                        "size": 2705129,
+                        "size": 2704211,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -1462,7 +1462,7 @@
                     "name": "Chapter 13-Multithreading",
                     "type": "folder",
                     "fileId": "",
-                    "size": 2546727,
+                    "size": 2545810,
                     "children": [
                       {
                         "name": "Chapter13PracticeSetJava.pdf",
@@ -1475,7 +1475,7 @@
                         "name": "Multithreading.pdf",
                         "type": "file",
                         "fileId": "1wesjhwy6ZJPC1p5CC6DLhT4O4T_E1Iy5",
-                        "size": 1955069,
+                        "size": 1954152,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -1484,7 +1484,7 @@
                     "name": "Chapter 14-Errors and Exceptions",
                     "type": "folder",
                     "fileId": "",
-                    "size": 4560505,
+                    "size": 4559329,
                     "children": [
                       {
                         "name": "Ch14PS.pdf",
@@ -1497,7 +1497,7 @@
                         "name": "Errors & Exceptions.pdf",
                         "type": "file",
                         "fileId": "1vPVfQGmU3vkAL2fcalP60lT8XAUy93PN",
-                        "size": 3878840,
+                        "size": 3877664,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -1521,7 +1521,7 @@
                     "name": "Chapter 2-Operators & Expressions",
                     "type": "folder",
                     "fileId": "",
-                    "size": 1919622,
+                    "size": 1918703,
                     "children": [
                       {
                         "name": "Ch2_Practice.pdf",
@@ -1534,7 +1534,7 @@
                         "name": "Operators and Expressions.pdf",
                         "type": "file",
                         "fileId": "13GUR6v_HUSzIkQfPXwx0rbEJWX9xs-Tt",
-                        "size": 1495178,
+                        "size": 1494259,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -1543,7 +1543,7 @@
                     "name": "Chapter 3-Strings",
                     "type": "folder",
                     "fileId": "",
-                    "size": 1991684,
+                    "size": 1991308,
                     "children": [
                       {
                         "name": "Chapter 3 - Practice Set.pdf",
@@ -1556,7 +1556,7 @@
                         "name": "Chapter 3 - Strings.pdf",
                         "type": "file",
                         "fileId": "1U4-HgjjpPHzQZLHedR_pM9RHtaKQ8uh6",
-                        "size": 1612457,
+                        "size": 1612081,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -1565,20 +1565,20 @@
                     "name": "Chapter 4-Conditional Statements",
                     "type": "folder",
                     "fileId": "",
-                    "size": 3274048,
+                    "size": 3272077,
                     "children": [
                       {
                         "name": "Chapter 4 - Conditionals.pdf",
                         "type": "file",
                         "fileId": "1YyAQRj2CcqjR1rB8ld94I-jpjIKHuR65",
-                        "size": 2461333,
+                        "size": 2460158,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "Chapter 4 - Practice Set.pdf",
                         "type": "file",
                         "fileId": "1Y-TmHzSMg4iXFCmH0sOTsUopqfgxM8Qn",
-                        "size": 812715,
+                        "size": 811919,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -1587,20 +1587,20 @@
                     "name": "Chapter 5-Loops",
                     "type": "folder",
                     "fileId": "",
-                    "size": 2329994,
+                    "size": 2328278,
                     "children": [
                       {
                         "name": "Chapter_5 _Practice_Set.pdf",
                         "type": "file",
                         "fileId": "1kFK-qKhUaLhW1zPPHfXp66WAOzBlbDR6",
-                        "size": 799325,
+                        "size": 798533,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "Loops.pdf",
                         "type": "file",
                         "fileId": "1aJ73LxB6DOt-bwc57oL6_ErOeS9bRFQB",
-                        "size": 1530669,
+                        "size": 1529745,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -1609,13 +1609,13 @@
                     "name": "Chapter 6-Arrays",
                     "type": "folder",
                     "fileId": "",
-                    "size": 2145372,
+                    "size": 2144455,
                     "children": [
                       {
                         "name": "Chapter_6_Arrays.pdf",
                         "type": "file",
                         "fileId": "1nVzGx8dihj0reQirsIFpnF5MpfNxF5GM",
-                        "size": 1631416,
+                        "size": 1630499,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -1631,20 +1631,20 @@
                     "name": "Chapter 7-Methods",
                     "type": "folder",
                     "fileId": "",
-                    "size": 3511220,
+                    "size": 3509376,
                     "children": [
                       {
                         "name": "Chapter7_PracticeSet.pdf",
                         "type": "file",
                         "fileId": "1_ZsSxOzxI4S6S6GSCYUndOu5aG0PBmpD",
-                        "size": 1330227,
+                        "size": 1329432,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "Methods.pdf",
                         "type": "file",
                         "fileId": "19Uy1E5nTebtRWYX0zv7BjCOX-1KL8XmR",
-                        "size": 2180993,
+                        "size": 2179944,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -1653,20 +1653,20 @@
                     "name": "Chapter 8-Introduction to OOP",
                     "type": "folder",
                     "fileId": "",
-                    "size": 2233768,
+                    "size": 2232186,
                     "children": [
                       {
                         "name": "Ch8_PS.pdf",
                         "type": "file",
                         "fileId": "1JtjHYTF3ApYauTX7N9pet2KgQdjpyQRA",
-                        "size": 610777,
+                        "size": 610114,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "Introduction to OOP.pdf",
                         "type": "file",
                         "fileId": "1zZSlv3_pMKf_hG7461brq9TziL1eMj07",
-                        "size": 1622991,
+                        "size": 1622072,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -1675,20 +1675,20 @@
                     "name": "Chapter 9-Access Modifiers & Constructors",
                     "type": "folder",
                     "fileId": "",
-                    "size": 2408418,
+                    "size": 2406835,
                     "children": [
                       {
                         "name": "Access Modifiers & Constructors.pdf",
                         "type": "file",
                         "fileId": "1fuaRvO8i9BtPokXdzJVkfa4GfAJkAwft",
-                        "size": 1707782,
+                        "size": 1706862,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "Ch9PS.pdf",
                         "type": "file",
                         "fileId": "131MtbBfnrVGlkfrO2ow6jCKFnV2bXV6U",
-                        "size": 700636,
+                        "size": 699973,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -1743,27 +1743,27 @@
             "name": "Question Banks",
             "type": "folder",
             "fileId": "",
-            "size": 286973894,
+            "size": 287227133,
             "children": [
               {
                 "name": "CFQs-ICSE_Computer-Application-Class-X.pdf",
                 "type": "file",
                 "fileId": "1f7SUc9hBEMZleDeEhOZqcKemu4JkDmSy",
-                "size": 900651,
+                "size": 942708,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "Computer Applications - Gurukul Oswal MCQs.pdf",
                 "type": "file",
                 "fileId": "1U8m5GM0hka-Ff5FsZDmN0kTT2UA7rXGX",
-                "size": 16960508,
+                "size": 16962233,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Computer Applications - MCQs.pdf",
                 "type": "file",
                 "fileId": "1SEJxQImoUhlwBcQQguyW-YfuGesa1zwX",
-                "size": 664963,
+                "size": 693066,
                 "addedAt": "2026-09-23"
               },
               {
@@ -1784,21 +1784,21 @@
                 "name": "Computer Question Bank - Goyal.pdf",
                 "type": "file",
                 "fileId": "1pyoPcrFHuhYrjC8gfYQxl7h_lhrtCKgF",
-                "size": 12225286,
+                "size": 12323010,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Sample Papers - APC.pdf",
                 "type": "file",
                 "fileId": "1PkAfoPrRqboCNuatJD4_AyPIyHEJDsOx",
-                "size": 87298976,
+                "size": 87329804,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Sample Papers - Arihant.pdf",
                 "type": "file",
                 "fileId": "1ivyhi8DoDGmmR5Cj0AO-HSNKJsU2bhEc",
-                "size": 78624122,
+                "size": 78676924,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -1807,27 +1807,27 @@
             "name": "Sample Papers",
             "type": "folder",
             "fileId": "",
-            "size": 17161200,
+            "size": 27318638,
             "children": [
               {
                 "name": "Computer Appications - Model Test Paper - 3 (Solved).pdf",
                 "type": "file",
                 "fileId": "1g6gfl6Xqdhyt2xgbqvXPIAOeuhXaGqH8",
-                "size": 4917085,
+                "size": 9977618,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Applications - Model Test Paper - 1 (Solved).pdf",
                 "type": "file",
                 "fileId": "1yQ7vQMuhQDn4cg6T5nAcxTWz8pVLEnQ-",
-                "size": 4485578,
+                "size": 9134680,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Applications - Sample Paper - 01.pdf",
                 "type": "file",
                 "fileId": "1lnpVScJotgYjuG9su4zoTinqLYHVDwOe",
-                "size": 522300,
+                "size": 563579,
                 "addedAt": "2026-09-23"
               },
               {
@@ -1841,63 +1841,63 @@
                 "name": "Computer Applications - Sample Paper - 03.pdf",
                 "type": "file",
                 "fileId": "1ANehzsLelrv62ZgUZXgGWXzyTj6H5zCg",
-                "size": 534324,
+                "size": 576224,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Applications - Sample Paper - 04.pdf",
                 "type": "file",
                 "fileId": "1vv-yU6sHTF-LZQ0u8GIvz20mMXGVG_4V",
-                "size": 537030,
+                "size": 577649,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Applications - Sample Paper - 05.pdf",
                 "type": "file",
                 "fileId": "1g48VSbjBzPe_j5n9A64O9N_6RYgN6R7L",
-                "size": 560228,
+                "size": 601351,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Applications - Sample Paper - 06.pdf",
                 "type": "file",
                 "fileId": "1wxVoU-tBeu4YYczMYUDjr1jXqbIBbclu",
-                "size": 507412,
+                "size": 546953,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Applications - Sample Paper - 07.pdf",
                 "type": "file",
                 "fileId": "11Jbqc8fRcAcfYVQ506STJ3YvJPNbmv8K",
-                "size": 534120,
+                "size": 574037,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Applications - Sample Paper - 08.pdf",
                 "type": "file",
                 "fileId": "1r1gN_Z8b-2U8dXHvSlNeTkjtWqSE6XmT",
-                "size": 507207,
+                "size": 548366,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Applications - Sample Paper - 09.pdf",
                 "type": "file",
                 "fileId": "1Zu-1Ih4exUR_DFxRTQBFzRQCkKw4kSgW",
-                "size": 543745,
+                "size": 583687,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Applications - Sample Paper - 10.pdf",
                 "type": "file",
                 "fileId": "1W3GZegdcWGkvEqDLefJMEIYJ3nmPob2w",
-                "size": 526287,
+                "size": 568475,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Computer Applications - Sample Paper - 11.pdf",
                 "type": "file",
                 "fileId": "1vO0WNh8YU90y2iPvo7xM2b3RBN9dNkfl",
-                "size": 528573,
+                "size": 567949,
                 "addedAt": "2026-09-23"
               },
               {
@@ -1925,7 +1925,7 @@
                 "name": "Computer Applications - Sample Paper - 15.pdf",
                 "type": "file",
                 "fileId": "1NLqb7ucTfsqsr3P-z_Ow5IKRH3-n1gqX",
-                "size": 515296,
+                "size": 556055,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -1936,33 +1936,33 @@
         "name": "English Language",
         "type": "folder",
         "fileId": "",
-        "size": 791499229,
+        "size": 802445075,
         "children": [
           {
             "name": "Books",
             "type": "folder",
             "fileId": "",
-            "size": 93418691,
+            "size": 94271692,
             "children": [
               {
                 "name": "English Language - Wren and Martin.pdf",
                 "type": "file",
                 "fileId": "16QzXymyfdGH_8R_qYV9-eWzC8QI6dXQ0",
-                "size": 18234073,
+                "size": 18904118,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Grammatically Yours.pdf",
                 "type": "file",
                 "fileId": "14M4Ne7DZmFsqmcpNvB_hPsmYcADgbi9z",
-                "size": 72476209,
+                "size": 72498287,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Total English - Teacher_s Handbook.pdf",
                 "type": "file",
                 "fileId": "10uArK0-m366rfOQkH11J_9dfe_QSMs2x",
-                "size": 2708409,
+                "size": 2869287,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -1971,7 +1971,7 @@
             "name": "Notes and Guides",
             "type": "folder",
             "fileId": "",
-            "size": 641603815,
+            "size": 641630387,
             "children": [
               {
                 "name": "100 Most Important Phrasal Verbs.pdf",
@@ -1984,20 +1984,20 @@
                 "name": "Composition writing Guides",
                 "type": "folder",
                 "fileId": "",
-                "size": 622586783,
+                "size": 622634719,
                 "children": [
                   {
                     "name": "English Language - Composition Writing Guide.pdf",
                     "type": "file",
                     "fileId": "1hpuLjTAa4AKsLSmiclCShRg0RiNfcgPq",
-                    "size": 1570862,
+                    "size": 1616156,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "SWS - Argumentative Writing.pdf",
                     "type": "file",
                     "fileId": "1Mm6UBGn0NdEab7WdQpRTwmG2nUdQP2F_",
-                    "size": 312164511,
+                    "size": 312166302,
                     "addedAt": "2026-09-23"
                   },
                   {
@@ -2011,21 +2011,21 @@
                     "name": "SWS - Descriptive Essays.pdf",
                     "type": "file",
                     "fileId": "1ubucjiOivmjJnuxzLLWZGqvzQw_-qDev",
-                    "size": 113445614,
+                    "size": 113445777,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "SWS - Narrative Essays.pdf",
                     "type": "file",
                     "fileId": "1ZtJIIFSQyxn2wr9M40y657-MRxAUniRb",
-                    "size": 191595411,
+                    "size": 191597501,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "SWS - Story Writing.pdf",
                     "type": "file",
                     "fileId": "1W6T8sNS1-1XxTmknJu0Wjx4A3MGe7yWQ",
-                    "size": 3810385,
+                    "size": 3808983,
                     "addedAt": "2026-09-23"
                   }
                 ]
@@ -2041,7 +2041,7 @@
                 "name": "English Language - Important Phrasal Verbs.pdf",
                 "type": "file",
                 "fileId": "1Aq1oeODeL7n1VJ4tqd7qGNhFQ10R1YO2",
-                "size": 3840420,
+                "size": 3831953,
                 "addedAt": "2026-09-23"
               },
               {
@@ -2055,14 +2055,14 @@
                 "name": "English Language - Notes.pdf",
                 "type": "file",
                 "fileId": "1Gs4VFl_wTLryox5BQToNCpBJU8bt5w4W",
-                "size": 12634434,
+                "size": 12619632,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English Language - Workshop.pdf",
                 "type": "file",
                 "fileId": "1YUJvCJlJEDWQHpEW_9ousHpWYzWAoshV",
-                "size": 2212184,
+                "size": 2214089,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -2071,48 +2071,48 @@
             "name": "Question Banks & Practice Sets",
             "type": "folder",
             "fileId": "",
-            "size": 39145051,
+            "size": 39722279,
             "children": [
               {
                 "name": "CFQ-ICSE-English-Language-X.pdf",
                 "type": "file",
                 "fileId": "1DRVCrBLsAIihqSRVl5Z-Q0NIWyrfn1Kd",
-                "size": 706738,
+                "size": 734942,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "English Language - Oswal - Top School Preboards.pdf",
                 "type": "file",
                 "fileId": "1-3aKrhPEFissQO4HABwuoRVb12GQp5VQ",
-                "size": 10850718,
+                "size": 10850129,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "English Language Question Bank - Goyal.pdf",
                 "type": "file",
                 "fileId": "1pxjOdTLP7InAIBGAq-KDuue1XrPKarqR",
-                "size": 14454586,
+                "size": 14531525,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Phrasal Verbs - Practice Set.pdf",
                 "type": "file",
                 "fileId": "1tPI5HL9P7u6k3lbn2vWTpS_sclrqntLJ",
-                "size": 1486654,
+                "size": 1545730,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Phrasal Verbs.pdf",
                 "type": "file",
                 "fileId": "184hw3NH9Gg75iuDsu80orVU8G846ziC4",
-                "size": 9634017,
+                "size": 10001554,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Prepositions-Practice.pdf",
                 "type": "file",
                 "fileId": "1I0_X40lQLKEaEoWWGBwL_Z0sxz5Ycugj",
-                "size": 2012338,
+                "size": 2058399,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -2121,27 +2121,27 @@
             "name": "Sample Papers",
             "type": "folder",
             "fileId": "",
-            "size": 17331672,
+            "size": 26820717,
             "children": [
               {
                 "name": "English Language - Model Test Paper - 1 (Unsolved).pdf",
                 "type": "file",
                 "fileId": "1734Dg6eNbDAIC5C9qfK_xdwJilp8TN_2",
-                "size": 3414194,
+                "size": 6768640,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English Language - Model Test Paper - 2 (Unsolved).pdf",
                 "type": "file",
                 "fileId": "1_lLuYjTgNC2DFinv2jf6PdWI1_5jZZN3",
-                "size": 2938761,
+                "size": 5773384,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English Language - Model Test Paper - 3 (Unsolved).pdf",
                 "type": "file",
                 "fileId": "1Fm5KHKbmKIncoCRfpV-kliUZUjW5RSSR",
-                "size": 3495986,
+                "size": 6795962,
                 "addedAt": "2026-09-23"
               },
               {
@@ -2285,32 +2285,32 @@
         "name": "English Literature",
         "type": "folder",
         "fileId": "",
-        "size": 650481269,
+        "size": 702740617,
         "children": [
           {
             "name": "English Literature Revision notes.pdf",
             "type": "file",
             "fileId": "1Ny4yZyvcF70tXbNKlPb5_L9Kqc5kMHmO",
-            "size": 9020198,
+            "size": 10197138,
             "addedAt": "2026-09-23"
           },
           {
             "name": "Julius Caesar",
             "type": "folder",
             "fileId": "",
-            "size": 176811449,
+            "size": 205301828,
             "children": [
               {
                 "name": "ACT - III",
                 "type": "folder",
                 "fileId": "",
-                "size": 11372922,
+                "size": 11584788,
                 "children": [
                   {
                     "name": "SCENE - I",
                     "type": "folder",
                     "fileId": "",
-                    "size": 5212855,
+                    "size": 5304494,
                     "children": [
                       {
                         "name": "Act - III, Scene - I - Brief.pdf",
@@ -2344,7 +2344,7 @@
                         "name": "Act - III, Scene - I- Explanation.pdf",
                         "type": "file",
                         "fileId": "1bCeBylIDCBC0TGDz75XvG05JYnLueeRT",
-                        "size": 4195600,
+                        "size": 4287239,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -2353,7 +2353,7 @@
                     "name": "SCENE - II",
                     "type": "folder",
                     "fileId": "",
-                    "size": 2380622,
+                    "size": 2466423,
                     "children": [
                       {
                         "name": "Act - III, Scene - II - Brief.pdf",
@@ -2366,7 +2366,7 @@
                         "name": "Act - III, Scene - II - Explanation.pdf",
                         "type": "file",
                         "fileId": "1u_l2EuRXuC1HP7445W_OmVqE9tHyRTgD",
-                        "size": 1527363,
+                        "size": 1602914,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -2387,7 +2387,7 @@
                         "name": "Act 3 scene 2 MCQs.pdf",
                         "type": "file",
                         "fileId": "1zCtzroOnDhbdrmJv8vMhbyzfsjMDXisa",
-                        "size": 562389,
+                        "size": 572639,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -2396,7 +2396,7 @@
                     "name": "SCENE - III",
                     "type": "folder",
                     "fileId": "",
-                    "size": 3779445,
+                    "size": 3813871,
                     "children": [
                       {
                         "name": "Act - III, Scene - III - Brief.pdf",
@@ -2409,7 +2409,7 @@
                         "name": "Act - III, Scene - III - Explanation.pdf",
                         "type": "file",
                         "fileId": "1CNJPtu4QizZusF5KgdBD40Q1ZBsIhp8u",
-                        "size": 2226904,
+                        "size": 2261330,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -2448,33 +2448,33 @@
                 "name": "ACT - IV",
                 "type": "folder",
                 "fileId": "",
-                "size": 7359257,
+                "size": 7439992,
                 "children": [
                   {
                     "name": "Act 4 scene 1 & 2 MCQs.pdf",
                     "type": "file",
                     "fileId": "1JecCW5ln1YVI1VKSuaLzZ_-zwFhSy3o4",
-                    "size": 558896,
+                    "size": 570679,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "SCENE - I",
                     "type": "folder",
                     "fileId": "",
-                    "size": 3863792,
+                    "size": 3904211,
                     "children": [
                       {
                         "name": "Act - IV, Scene - I - Brief.pdf",
                         "type": "file",
                         "fileId": "14gNuC4khWTN3c_RJil4jAZAN60iq2E0g",
-                        "size": 621314,
+                        "size": 632898,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "Act - IV, Scene - I - Explanation.pdf",
                         "type": "file",
                         "fileId": "1xEzUe12CE-Tc92pyK52ua_o8IEoCwpiX",
-                        "size": 2601249,
+                        "size": 2630084,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -2504,7 +2504,7 @@
                     "name": "SCENE - II",
                     "type": "folder",
                     "fileId": "",
-                    "size": 2936569,
+                    "size": 2965102,
                     "children": [
                       {
                         "name": "Act - IV, Scene - II - Brief.pdf",
@@ -2517,7 +2517,7 @@
                         "name": "Act - IV, Scene - II - Explanation.pdf",
                         "type": "file",
                         "fileId": "1XuPHRN2-PLy8NExSB3EpPqyjOJMWkXv9",
-                        "size": 2056400,
+                        "size": 2084933,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -2549,26 +2549,26 @@
                 "name": "ACT - V",
                 "type": "folder",
                 "fileId": "",
-                "size": 32826794,
+                "size": 33229572,
                 "children": [
                   {
                     "name": "Act 5 MCQs.pdf",
                     "type": "file",
                     "fileId": "1EWOHOWZkJjNpkNZeUenJHjKiuICS06R7",
-                    "size": 1313857,
+                    "size": 1345450,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "SCENE - I",
                     "type": "folder",
                     "fileId": "",
-                    "size": 7483850,
+                    "size": 7575493,
                     "children": [
                       {
                         "name": "Act - V, Scene - I - Explanation.pdf",
                         "type": "file",
                         "fileId": "1r9Ct_M-GCaKvcdnGoOxM1OuA5It1Kmhf",
-                        "size": 6402569,
+                        "size": 6494212,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -2598,7 +2598,7 @@
                     "name": "SCENE - II",
                     "type": "folder",
                     "fileId": "",
-                    "size": 2366594,
+                    "size": 2381074,
                     "children": [
                       {
                         "name": "Act - V, Scene - II - Brief.pdf",
@@ -2611,7 +2611,7 @@
                         "name": "Act - V, Scene - II - Explanation.pdf",
                         "type": "file",
                         "fileId": "1N1N60MbEF0stndo3iIIkPtgi5IjfIxPH",
-                        "size": 1533311,
+                        "size": 1547791,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -2641,7 +2641,7 @@
                     "name": "SCENE - III",
                     "type": "folder",
                     "fileId": "",
-                    "size": 5593477,
+                    "size": 5650010,
                     "children": [
                       {
                         "name": "Act - V, Scene - III - Brief.pdf",
@@ -2654,7 +2654,7 @@
                         "name": "Act - V, Scene - III - Explanation.pdf",
                         "type": "file",
                         "fileId": "1GBrca4Jp3wKLwHRR_K8aTFuvPxy25V-v",
-                        "size": 4520454,
+                        "size": 4576987,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -2684,20 +2684,20 @@
                     "name": "SCENE - IV",
                     "type": "folder",
                     "fileId": "",
-                    "size": 5620465,
+                    "size": 5706477,
                     "children": [
                       {
                         "name": "Act - V, Scene - IV - Brief.pdf",
                         "type": "file",
                         "fileId": "1WZMK7n0_7dphxx5u4cWM3CVjOesbdlLv",
-                        "size": 693946,
+                        "size": 708681,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "Act - V, Scene - IV - Explanation.pdf",
                         "type": "file",
                         "fileId": "1P9jYMkzPG22pqbgPvFoke4qlxnIS0uSU",
-                        "size": 2521681,
+                        "size": 2546944,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -2725,7 +2725,7 @@
                         "name": "ACT_IV_QnA.pdf",
                         "type": "file",
                         "fileId": "1IK41oRkDBUoOghcBPfritkHUqRBmBNpq",
-                        "size": 1750468,
+                        "size": 1796482,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -2734,20 +2734,20 @@
                     "name": "SCENE - V",
                     "type": "folder",
                     "fileId": "",
-                    "size": 10448551,
+                    "size": 10571068,
                     "children": [
                       {
                         "name": "Act - V, Scene - V - Brief.pdf",
                         "type": "file",
                         "fileId": "1iD_hvTq01kH21VfUbLweSba8tWnlgNpW",
-                        "size": 590702,
+                        "size": 603253,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "Act - V, Scene - V - Explanation.pdf",
                         "type": "file",
                         "fileId": "1ZyFj7CMwQ-9qsB0EXMeDwIBayIAaghx5",
-                        "size": 6878073,
+                        "size": 6940660,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -2775,7 +2775,7 @@
                         "name": "ACT_V_QnA.pdf",
                         "type": "file",
                         "fileId": "1T4MsIPsRDzPskuObEH374VouLYrXxMSM",
-                        "size": 1828888,
+                        "size": 1876267,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -2786,70 +2786,70 @@
                 "name": "English Literature - Self-Help by Arun Deep.pdf",
                 "type": "file",
                 "fileId": "1ezLaaFeom1bIJMS2rJdAVsqQ2VtULo_m",
-                "size": 30604962,
+                "size": 30606596,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Julius Caesar - Keywords.pdf",
                 "type": "file",
                 "fileId": "1vXWMna8wRPwgZSUlWVip-iuz18DDcenx",
-                "size": 956508,
+                "size": 961901,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Julius Caesar - ShakesCleare Translation.pdf",
                 "type": "file",
                 "fileId": "1aFRTZdcXm4rKG53nbGMz_hvUlh6KpqOC",
-                "size": 5903994,
+                "size": 10604557,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Julius Caesar - Summary Notes.pdf",
                 "type": "file",
                 "fileId": "1KZeJjsK9ld3QXLCrQgMARRPFrE_5pFnB",
-                "size": 817233,
+                "size": 857664,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Julius Caesar PYQs - 1992-2006.pdf",
                 "type": "file",
                 "fileId": "1XVYtn_rLSO_cu47Bh4aWnd-FiB_3ndd4",
-                "size": 16469467,
+                "size": 16468215,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Julius Caesar PYQs - 2007-2008.pdf",
                 "type": "file",
                 "fileId": "1ckQPcZXtJxLmlexqCDNgG3omCKkii4kv",
-                "size": 2791723,
+                "size": 2791825,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Julius Caesar_ Entire Play.pdf",
                 "type": "file",
                 "fileId": "1nXuYZiBO50oFS6Lu4DlYEZxano8fG2wr",
-                "size": 1889416,
+                "size": 2141348,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Julius Caesar_Entire play with paraphrase.pdf",
                 "type": "file",
                 "fileId": "1_dFeW1fcxVtULhA8r961lm_pyCXkmdHb",
-                "size": 22184045,
+                "size": 45004775,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Shakespeare-s-Julius-Caesar-Manga-Edition.pdf",
                 "type": "file",
                 "fileId": "1KivNgDGm9Q53bfk3Rg08b4wTbD0QGXrZ",
-                "size": 32019072,
+                "size": 31988278,
                 "addedAt": "2026-11-23"
               },
               {
                 "name": "📘 Scene-wise Locations and Settings (Board Revision Notes).pdf",
                 "type": "file",
                 "fileId": "1km_7HV4Ntk10omIiN4RMbj8IDLMB8_dV",
-                "size": 11616056,
+                "size": 11622317,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -2858,62 +2858,62 @@
             "name": "Question banks",
             "type": "folder",
             "fileId": "",
-            "size": 395968642,
+            "size": 416425970,
             "children": [
               {
                 "name": "CFQ-ICSE-Literature-in-English-X.pdf",
                 "type": "file",
                 "fileId": "1fQFsnk4Tg4P20y9X04_YCbWlmxmo6rgB",
-                "size": 831447,
+                "size": 873794,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "English Literature - Model Test Papers - Frank.pdf",
                 "type": "file",
                 "fileId": "1Qw95tub669_67j0KMCEp0F3uLFEz73PT",
-                "size": 56358453,
+                "size": 56377984,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English Literature CBQs - Clarify Knowledge.pdf",
                 "type": "file",
                 "fileId": "1mGYuP90p96Cb2OC1GZ_CAZGcLCuxgC0p",
-                "size": 13266111,
+                "size": 25746171,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English Literature Sample Papers - Arihant.pdf",
                 "type": "file",
                 "fileId": "195mgV8wePGSP3WSivv0HRC67INyvn_I6",
-                "size": 53240478,
+                "size": 53926283,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English Literature Sample Papers - Frank.pdf",
                 "type": "file",
                 "fileId": "1_rh0DSAJQrqlU4D9nBYWFUsQg0GEG77c",
-                "size": 56347035,
+                "size": 56339249,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Julius Caesar Question Bank - Educart.pdf",
                 "type": "file",
                 "fileId": "1id39WxD-Y1NCiaPPonc_GxtrbW2sZM8a",
-                "size": 31390866,
+                "size": 31416658,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Julius Caesar Teacher_s Handbook.pdf",
                 "type": "file",
                 "fileId": "1wb3ADjh8DhU5h32YR9Oot6Hs4sqo_GNy",
-                "size": 18256411,
+                "size": 18382553,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Julius Caesar Workbook - Almond.pdf",
                 "type": "file",
                 "fileId": "1EZN8aWVpd3wn--FoBs9WX-5Z3jg9_J89",
-                "size": 56086249,
+                "size": 56128701,
                 "addedAt": "2026-09-23"
               },
               {
@@ -2927,14 +2927,14 @@
                 "name": "Literature in English - Oswal - Top School Preboards.pdf",
                 "type": "file",
                 "fileId": "1trISQzYm7cPBgx4CyHZnrrojM3ucEjeF",
-                "size": 14543286,
+                "size": 14542681,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Literature in English - Question Bank - Nodia.pdf",
                 "type": "file",
                 "fileId": "1CBmZR8eJkrVIWhalzUbg3ipiDfFaPOFz",
-                "size": 2900302,
+                "size": 9943892,
                 "addedAt": "2026-10-28"
               }
             ]
@@ -2943,13 +2943,13 @@
             "name": "Sample Papers",
             "type": "folder",
             "fileId": "",
-            "size": 6415868,
+            "size": 6777609,
             "children": [
               {
                 "name": "English Literature - Sample Paper - 01.pdf",
                 "type": "file",
                 "fileId": "1NpEIuj5cpWQMpiE1JgQ4yovl1cxYSSdS",
-                "size": 532089,
+                "size": 579841,
                 "addedAt": "2026-09-23"
               },
               {
@@ -2963,28 +2963,28 @@
                 "name": "English Literature - Sample Paper - 05.pdf",
                 "type": "file",
                 "fileId": "18QJSrz7A4d8nlQY4V52pe-c3My5i_Nbk",
-                "size": 535748,
+                "size": 578441,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English Literature - Sample Paper - 06.pdf",
                 "type": "file",
                 "fileId": "1Y6w46tG0mrVNSkxx6aOQB0rDpY27hSt5",
-                "size": 520323,
+                "size": 562857,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English Literature - Sample Paper - 07.pdf",
                 "type": "file",
                 "fileId": "1L59SQje8Dlpk8l5BqjQOsWVAPgcEK2SN",
-                "size": 498646,
+                "size": 539822,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English Literature - Sample Paper - 08.pdf",
                 "type": "file",
                 "fileId": "1CGpaNi-8at0X9yE1bN8ozwumGqa_PeCB",
-                "size": 510373,
+                "size": 552408,
                 "addedAt": "2026-09-23"
               },
               {
@@ -2998,14 +2998,14 @@
                 "name": "English Literature - Sample Paper - 12.pdf",
                 "type": "file",
                 "fileId": "1nMRpJZcBbNzjulsaK22GeVWQhKOsIFfg",
-                "size": 559037,
+                "size": 607426,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English Literature - Sample Paper - 13.pdf",
                 "type": "file",
                 "fileId": "1lCaWCggZVMpTJkifQqPRYKY7jenIus6D",
-                "size": 572955,
+                "size": 621161,
                 "addedAt": "2026-09-23"
               },
               {
@@ -3026,7 +3026,7 @@
                 "name": "English Literature - Sample Paper - 18.pdf",
                 "type": "file",
                 "fileId": "1V3pc26BDUFaEPQ3vgNjYPqsqbvCC9wCl",
-                "size": 553684,
+                "size": 602640,
                 "addedAt": "2026-09-23"
               },
               {
@@ -3049,46 +3049,46 @@
             "name": "Treasure Chest",
             "type": "folder",
             "fileId": "",
-            "size": 62265112,
+            "size": 64038072,
             "children": [
               {
                 "name": "Chapter-wise Notes.pdf",
                 "type": "file",
                 "fileId": "1QhN6YVxklkPwVBkdObjnJr3bXRYLC_0Z",
-                "size": 5340327,
+                "size": 5335894,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English - Literary Terms and Devices - Quick Reference.pdf",
                 "type": "file",
                 "fileId": "1hCrhGOshnVtYKf8bgF5ow-dXkiaosg_l",
-                "size": 3602596,
+                "size": 4548641,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "English Literature - Chapterwise Study Guide.pdf",
                 "type": "file",
                 "fileId": "1TanZDMAGPtBRxM1NVBbX29rWGn34w96u",
-                "size": 701830,
+                "size": 733406,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Poems",
                 "type": "folder",
                 "fileId": "",
-                "size": 18866745,
+                "size": 19042554,
                 "children": [
                   {
                     "name": "A Considerable Speck",
                     "type": "folder",
                     "fileId": "",
-                    "size": 3172282,
+                    "size": 3215766,
                     "children": [
                       {
                         "name": "A Considerable Speck - Explaination.pdf",
                         "type": "file",
                         "fileId": "1EhxNxt-v1C4jtz2O1WzliISoeM8Awsfp",
-                        "size": 1554042,
+                        "size": 1577312,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -3116,7 +3116,7 @@
                         "name": "CONSIDERABLE_SPECK_QnA.pdf",
                         "type": "file",
                         "fileId": "1V_Z_Jb-XOWI6vAAOHTYQ7uZP8L6cg0Ud",
-                        "size": 745736,
+                        "size": 765950,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -3125,13 +3125,13 @@
                     "name": "Haunted Houses",
                     "type": "folder",
                     "fileId": "",
-                    "size": 1161022,
+                    "size": 1176589,
                     "children": [
                       {
                         "name": "Haunted Houses - Brief.pdf",
                         "type": "file",
                         "fileId": "1dIgTMSe8aowBLLi2Cu3T_T3NEQdTgOSo",
-                        "size": 877933,
+                        "size": 893500,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -3147,7 +3147,7 @@
                     "name": "The Glove and the Lions",
                     "type": "folder",
                     "fileId": "",
-                    "size": 1473692,
+                    "size": 1512871,
                     "children": [
                       {
                         "name": "The Glove and the Lions - Brief.pdf",
@@ -3160,7 +3160,7 @@
                         "name": "The Glove and the Lions - Explanation.pdf",
                         "type": "file",
                         "fileId": "13UjBW4RvDHspyyDzf7wb3xAEanGPOxfk",
-                        "size": 654738,
+                        "size": 678826,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -3181,7 +3181,7 @@
                         "name": "THE_GLOVE_AND_THE_LIONS_QnA.pdf",
                         "type": "file",
                         "fileId": "1ZurWPALEcmJvy7su1tQlbsZPkE9eN7q-",
-                        "size": 632996,
+                        "size": 648087,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -3212,27 +3212,27 @@
                     "name": "When Great Trees Fall",
                     "type": "folder",
                     "fileId": "",
-                    "size": 12383324,
+                    "size": 12460903,
                     "children": [
                       {
                         "name": "When Great Trees Fall - Analysis.pdf",
                         "type": "file",
                         "fileId": "1bROx-mAz4qbw--wrqbMI1E1EkmnOx_R6",
-                        "size": 1447732,
+                        "size": 1456525,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "When Great Trees Fall - Critical Review.pdf",
                         "type": "file",
                         "fileId": "1tMbqS60lRVS1PDwYjmSdqQEfTKAJfq6H",
-                        "size": 2075059,
+                        "size": 2085358,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "When Great Trees Fall - Explanation.pdf",
                         "type": "file",
                         "fileId": "1lYNfGSHQO-1LRMO1TBWKT2drOwBTLk5B",
-                        "size": 5800069,
+                        "size": 5833214,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -3246,14 +3246,14 @@
                         "name": "When Great Trees Fall - Style.pdf",
                         "type": "file",
                         "fileId": "1jqM9Qp4J_pWT5Fe-Gw7dN7lp_ftfTjYi",
-                        "size": 2091702,
+                        "size": 2104201,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "WHEN_GREAT_TREES_FALL_MCQs.pdf",
                         "type": "file",
                         "fileId": "1H26AZ7FhN0AyB_sQQfCDhL-GLV6v3dIY",
-                        "size": 565210,
+                        "size": 578053,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -3264,13 +3264,13 @@
                 "name": "Stories",
                 "type": "folder",
                 "fileId": "",
-                "size": 26185209,
+                "size": 26653040,
                 "children": [
                   {
                     "name": "The Elevator",
                     "type": "folder",
                     "fileId": "",
-                    "size": 1854419,
+                    "size": 1898391,
                     "children": [
                       {
                         "name": "The Elevator - Brief.pdf",
@@ -3283,7 +3283,7 @@
                         "name": "The Elevator - Explanation.pdf",
                         "type": "file",
                         "fileId": "1aQMTeiIeZLViEvqR6xsJGCOzISbjiAek",
-                        "size": 561950,
+                        "size": 588565,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -3311,7 +3311,7 @@
                         "name": "THE_ELEVATOR_MCQs.pdf",
                         "type": "file",
                         "fileId": "1ByvHG7Oe9HtuD83_0lrNwvdsR4bd_SAU",
-                        "size": 845309,
+                        "size": 862666,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -3320,7 +3320,7 @@
                     "name": "The Girl Who Can",
                     "type": "folder",
                     "fileId": "",
-                    "size": 5648938,
+                    "size": 5751194,
                     "children": [
                       {
                         "name": "The Girl Who Can - Brief.pdf",
@@ -3333,7 +3333,7 @@
                         "name": "The Girl Who Can - Explanation.pdf",
                         "type": "file",
                         "fileId": "1OoR7CDuERUn-OtNPQPBBvPA-qMsGcQ-d",
-                        "size": 3319524,
+                        "size": 3389475,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -3354,14 +3354,14 @@
                         "name": "THE_GIRL_WHO_CAN_MCQs.pdf",
                         "type": "file",
                         "fileId": "1NYef0NJT8LPcm2pa9YfmnpulIBA61QLX",
-                        "size": 652449,
+                        "size": 666092,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "THE_GIRL_WHO_CAN_QnA.pdf",
                         "type": "file",
                         "fileId": "1QG3E2IHgl6zOSp4uzriLJQi7l0TxdBkC",
-                        "size": 718982,
+                        "size": 737644,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -3370,20 +3370,20 @@
                     "name": "The Last Lesson",
                     "type": "folder",
                     "fileId": "",
-                    "size": 5329404,
+                    "size": 5434378,
                     "children": [
                       {
                         "name": "The Last Lesson - Brief.pdf",
                         "type": "file",
                         "fileId": "19v5HA6SWAYRL6AzBM0jqaqIphQfuUAHX",
-                        "size": 551739,
+                        "size": 566026,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "The Last Lesson - Explanation.pdf",
                         "type": "file",
                         "fileId": "1CvvoSMQeryat4eNVNXIuGNxOtys5YFdK",
-                        "size": 3202083,
+                        "size": 3273891,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -3404,7 +3404,7 @@
                         "name": "THE_LAST_LESSON_QnA.pdf",
                         "type": "file",
                         "fileId": "1A-ry31CheLybHIFavVNTkb1xNgdgqjLV",
-                        "size": 764543,
+                        "size": 783422,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -3413,7 +3413,7 @@
                     "name": "The Pedestrian",
                     "type": "folder",
                     "fileId": "",
-                    "size": 6708628,
+                    "size": 6806418,
                     "children": [
                       {
                         "name": "The Pedestrian - Brief.pdf",
@@ -3426,7 +3426,7 @@
                         "name": "The Pedestrian - Explanation.pdf",
                         "type": "file",
                         "fileId": "10x2tK58wWvlQHRk17U28ZERb7XT5YZMD",
-                        "size": 4605290,
+                        "size": 4685529,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -3454,7 +3454,7 @@
                         "name": "THE_PEDESTRIAN_MCQs.pdf",
                         "type": "file",
                         "fileId": "1d25vgyqOhlwuXK3o6TAI83tnQqFoPt79",
-                        "size": 742148,
+                        "size": 759699,
                         "addedAt": "2026-09-23"
                       }
                     ]
@@ -3463,20 +3463,20 @@
                     "name": "With The Photographer",
                     "type": "folder",
                     "fileId": "",
-                    "size": 6643820,
+                    "size": 6762659,
                     "children": [
                       {
                         "name": "With The Photographer - Brief.pdf",
                         "type": "file",
                         "fileId": "1A3rh2Z5hwLtScdFpgiZGgjkV3ics2Su9",
-                        "size": 535719,
+                        "size": 549681,
                         "addedAt": "2026-09-23"
                       },
                       {
                         "name": "With The Photographer - Explanation.pdf",
                         "type": "file",
                         "fileId": "1zIZ89J-qyO_-GQYjTtopZy8Rtzzf8Ump",
-                        "size": 5521532,
+                        "size": 5626409,
                         "addedAt": "2026-09-23"
                       },
                       {
@@ -3501,14 +3501,14 @@
                 "name": "Treasure Chest - Summary Notes.pdf",
                 "type": "file",
                 "fileId": "1aAmRIIjbrQbrHnP4s0h6ugZ95xBQe2ZG",
-                "size": 2466062,
+                "size": 2625632,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Treasure Chest Teacher_s Handbook.pdf",
                 "type": "file",
                 "fileId": "1vk5gIwtCLLZNE0CtcQz8DVyhbuosMRMN",
-                "size": 5102343,
+                "size": 5098905,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -3519,103 +3519,103 @@
         "name": "Geography",
         "type": "folder",
         "fileId": "",
-        "size": 333522324,
+        "size": 366294631,
         "children": [
           {
             "name": "Chapterwise PYQs",
             "type": "folder",
             "fileId": "",
-            "size": 34904205,
+            "size": 46046426,
             "children": [
               {
                 "name": "01 - ICSE Class 10 - Geography - Interpretation Of Topographical Maps - PYQ.pdf",
                 "type": "file",
                 "fileId": "1s27Iqv1rpHJoSA2FZruV_izd61iS3p9S",
-                "size": 2199767,
+                "size": 2817572,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "02 - ICSE Class 10 - Geography - Map Of India - PYQ.pdf",
                 "type": "file",
                 "fileId": "1y9mEQcMndtfp2LyY6jjei3jucMBko7c6",
-                "size": 1262613,
+                "size": 1628245,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "03 - ICSE Class 10 - Geography - Location Extent And Physical Features - PYQ.pdf",
                 "type": "file",
                 "fileId": "1SU5w051JQ3Sm0TwKMPYhR80H8-E5VWd9",
-                "size": 2033052,
+                "size": 2648632,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "04 - ICSE Class 10 - Geography - Climate - PYQ.pdf",
                 "type": "file",
                 "fileId": "1EG9H7bAWAzPwciqM7Pm0cyv5kqvORQ2Q",
-                "size": 3735142,
+                "size": 4982403,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "05 - ICSE Class 10 - Geography - Soil Resources - PYQ.pdf",
                 "type": "file",
                 "fileId": "12xvMUqhahovaQHZpHCjJPRaLMocNGB-c",
-                "size": 3566042,
+                "size": 4804826,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "06 - ICSE Class 10 - Geography - Natural Vegetation - PYQ.pdf",
                 "type": "file",
                 "fileId": "1ZpsO4HPoaiBYgacUN92gVViBIwuNu7eU",
-                "size": 1693530,
+                "size": 2189219,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "07 - ICSE Class 10 - Geography - Water Resources - PYQ.pdf",
                 "type": "file",
                 "fileId": "1zsyDOslFgo1kjZuz6M9GPqlGX27KFFUI",
-                "size": 3447264,
+                "size": 4563926,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "08 - ICSE Class 10 - Geography - Mineral Resources - PYQ.pdf",
                 "type": "file",
                 "fileId": "1Bw1xpmkbKd5Rp1yO5JYnfxdVSETQEz1x",
-                "size": 1714387,
+                "size": 2204897,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "09 - ICSE Class 10 - Geography - Energy Resources - PYQ.pdf",
                 "type": "file",
                 "fileId": "1OZcFdQzhBo4zKk0LBbTYFP9-XrvjG2kS",
-                "size": 3036237,
+                "size": 4027659,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "10 - ICSE Class 10 - Geography - Agriculture - PYQ.pdf",
                 "type": "file",
                 "fileId": "12D8AGIHsLcAyGKVGvIC2UvYHbitX6edB",
-                "size": 3891809,
+                "size": 5131625,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "11 - ICSE Class 10 - Geography - Manufacturing Industries - PYQ.pdf",
                 "type": "file",
                 "fileId": "1RVzLlaGGFy9ENyRPFsS_Vk2F3Wzh7E8n",
-                "size": 2748714,
+                "size": 3615873,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "12 - ICSE Class 10 - Geography - Transport - PYQ.pdf",
                 "type": "file",
                 "fileId": "1rhNFqC-3XhnsmOsWJb8qdYZhBAanFGPu",
-                "size": 2745808,
+                "size": 3611359,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "13 - ICSE Class 10 - Geography - Waste Management - PYQ.pdf",
                 "type": "file",
                 "fileId": "1vh9oNvCwhecp1eC5UZqPmR6q6ijuqZeF",
-                "size": 2829840,
+                "size": 3820190,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -3667,48 +3667,48 @@
             "name": "Notes",
             "type": "folder",
             "fileId": "",
-            "size": 25090370,
+            "size": 36164097,
             "children": [
               {
                 "name": "Climate of India Notes.pdf",
                 "type": "file",
                 "fileId": "1WWZ07NuVeVVQuMjKroD6V6UQC4iMcDOV",
-                "size": 943563,
+                "size": 974917,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Revision Notes.pdf",
                 "type": "file",
                 "fileId": "1OJYIsV-X9JxlqEmGlTqfVpdutG1wSIQC",
-                "size": 2477307,
+                "size": 2476233,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Terms Related to Toposheet.pdf",
                 "type": "file",
                 "fileId": "16cuwJkf4-U3_ypAyck9tsVrnaDLgCcTC",
-                "size": 1368282,
+                "size": 1367648,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography Notes and mind maps.pdf",
                 "type": "file",
                 "fileId": "11qjf31Fbm0HQVuKQxRmtX7D997-6KE9w",
-                "size": 18246798,
+                "size": 29247663,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Natural Vegetation of India Notes.pdf",
                 "type": "file",
                 "fileId": "19BqetY2kELqhjLUc1XCyD2EJZ1JnAnuG",
-                "size": 1139150,
+                "size": 1163356,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Soils in India Notes.pdf",
                 "type": "file",
                 "fileId": "1OLLQwsZve7sYCF0-KKzbl9SrRAAoNt7c",
-                "size": 915270,
+                "size": 934280,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -3717,55 +3717,55 @@
             "name": "Question Banks & Books",
             "type": "folder",
             "fileId": "",
-            "size": 254057985,
+            "size": 263468712,
             "children": [
               {
                 "name": "CFQ-ICSE-Geography.pdf",
                 "type": "file",
                 "fileId": "1vSBmX5osN6c2wpiU1svZxDT4O8qSWP-0",
-                "size": 1909732,
+                "size": 1941427,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "Geography -  Map Marking + Indirect Questions.pdf",
                 "type": "file",
                 "fileId": "17LRCvpJgfAUFAO9nZLlIeQZhehfuA7lJ",
-                "size": 22190253,
+                "size": 24039759,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Indirect Questions for Maps.pdf",
                 "type": "file",
                 "fileId": "1QzarvoQz4k9j86stvBF0q8n-n_MCBzp5",
-                "size": 2729464,
+                "size": 2729589,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - MCQs by Team of ICSE Teachers.pdf",
                 "type": "file",
                 "fileId": "1kHAQoDwdnBUystbJTMqleuJSbzzkr85a",
-                "size": 13415715,
+                "size": 13403849,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - MCQs of All Schools.pdf",
                 "type": "file",
                 "fileId": "1KiwJMP8m-5XHJSGCtkBPAh1thxyoK7P0",
-                "size": 4583297,
+                "size": 5509010,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Oswal - Top School Preboards.pdf",
                 "type": "file",
                 "fileId": "1FmgNwE1xv_ssaLhlPQatyzaxWrGI-g5p",
-                "size": 11108450,
+                "size": 11107870,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Geography - Previous Year Maps Solved by Council.pdf",
                 "type": "file",
                 "fileId": "12jyYbd8duV4ZihvroEnl4H54E355okkf",
-                "size": 1268799,
+                "size": 1281594,
                 "addedAt": "2026-09-23"
               },
               {
@@ -3779,56 +3779,56 @@
                 "name": "Geography - Question Bank - Educart.pdf",
                 "type": "file",
                 "fileId": "1mo-WcTsOlPq4IxYN6TJNvMlywXJh_fVG",
-                "size": 23315150,
+                "size": 23302156,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Geography - Question Bank - Nodia.pdf",
                 "type": "file",
                 "fileId": "1ZehysmdKYl55KCBo7pH-AaxckSMDclya",
-                "size": 4571258,
+                "size": 10833468,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Geography - Self-Help by Arun Deep.pdf",
                 "type": "file",
                 "fileId": "1BSfqEmgXYHgfcI85NhArTDbpGWdU0uB-",
-                "size": 7129092,
+                "size": 7121786,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Suggestive Questions.pdf",
                 "type": "file",
                 "fileId": "153uJdtfv_nWsxhactGX8nrvJfhmf8kdI",
-                "size": 8456779,
+                "size": 8828245,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Teacher_s Handbook.pdf",
                 "type": "file",
                 "fileId": "11NJBvi54TGm-G2mXl_-5MOuiXxOgDFd2",
-                "size": 7694218,
+                "size": 7689115,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Terms Related to Toposheet.pdf",
                 "type": "file",
                 "fileId": "1_jjPYI3ihOKUvxQXXWXJJi2mXIKiIQbA",
-                "size": 1366381,
+                "size": 1365722,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Geography Question Bank - Oswal.pdf",
                 "type": "file",
                 "fileId": "1ENuY7XJCXyrBsiWlWRcHoaceShDypfVk",
-                "size": 48747764,
+                "size": 48745850,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography Resource Book.pdf",
                 "type": "file",
                 "fileId": "1v0R5OqxDFeKLjrsFFMoSu4Vj_da19qoJ",
-                "size": 19587467,
+                "size": 19585106,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -3837,55 +3837,55 @@
             "name": "Sample Papers",
             "type": "folder",
             "fileId": "",
-            "size": 19399986,
+            "size": 20545618,
             "children": [
               {
                 "name": "Geography - Model Test Paper - 1 (Solved).pdf",
                 "type": "file",
                 "fileId": "1Aesbwa-zaSfTnIJxwKGB1g6kr-qRIvzC",
-                "size": 2907572,
+                "size": 2954602,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Model Test Paper - 2 (Solved).pdf",
                 "type": "file",
                 "fileId": "1wu1n5mjQNon2s6bQZX6TlPkoUrt4pQoZ",
-                "size": 2863258,
+                "size": 2942172,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Model Test Paper - 3 (Solved).pdf",
                 "type": "file",
                 "fileId": "1JZDP1Y8HderTHn3-UwFQBx8MR11RTK4Y",
-                "size": 2222263,
+                "size": 2262232,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 01.pdf",
                 "type": "file",
                 "fileId": "1iDCSSgvVYP9cjRPdiS7TDuUoSaqfdpJN",
-                "size": 610652,
+                "size": 657057,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 02.pdf",
                 "type": "file",
                 "fileId": "1VyFF29KsoYIFHTCyu4_IQz8DwpMrcmB5",
-                "size": 595234,
+                "size": 642101,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 03.pdf",
                 "type": "file",
                 "fileId": "1bo3viMjrYsIYuG9y6G6iH4OZl4VgOXHv",
-                "size": 574712,
+                "size": 621582,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 04.pdf",
                 "type": "file",
                 "fileId": "1i0iUC2ss7WAZWDVYuC1chxGdIwOcWwWt",
-                "size": 555231,
+                "size": 601609,
                 "addedAt": "2026-09-23"
               },
               {
@@ -3899,105 +3899,105 @@
                 "name": "Geography - Sample Paper - 06.pdf",
                 "type": "file",
                 "fileId": "1IF_4zbVlB6wvgAfY6YeUpeThHEvGRBSo",
-                "size": 573212,
+                "size": 619757,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 07.pdf",
                 "type": "file",
                 "fileId": "14VA1znlyB8-K-_jIp8NYibMRkMhNidz2",
-                "size": 601925,
+                "size": 649027,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 08.pdf",
                 "type": "file",
                 "fileId": "13dX6RbsLs3MvYVq3IWWolsbYdYY18zxg",
-                "size": 503968,
+                "size": 568154,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 09.pdf",
                 "type": "file",
                 "fileId": "18YP7USj0C1s6xtUQ9R1h29Cpq8ubMIo5",
-                "size": 602725,
+                "size": 649043,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 10.pdf",
                 "type": "file",
                 "fileId": "1WV8ZteNLXXm0_ISEywNgq8zxhBiUngoa",
-                "size": 559389,
+                "size": 605968,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 11.pdf",
                 "type": "file",
                 "fileId": "1c-nDQws-QlwFewpn-BSBOiesP6vNftCZ",
-                "size": 639853,
+                "size": 694441,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 12.pdf",
                 "type": "file",
                 "fileId": "1AjiJt4hDBlxlg9DFmmZofHtVmFim2vg7",
-                "size": 577850,
+                "size": 632416,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 13.pdf",
                 "type": "file",
                 "fileId": "1dtcCXMJ3D4VJd8N18rqQeW3-ye5Z6dMa",
-                "size": 573682,
+                "size": 628683,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 14.pdf",
                 "type": "file",
                 "fileId": "1172147P8eA4-nW-lH2sRbNPIo-G5D7Bl",
-                "size": 554131,
+                "size": 608491,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 15.pdf",
                 "type": "file",
                 "fileId": "1EJ5xQQ8v2zaHQO6hb2ZTT0oGiRXiwBR9",
-                "size": 561067,
+                "size": 616003,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 16.pdf",
                 "type": "file",
                 "fileId": "1DYvh8J3V34BvlygJIkZgSd4jcELWFC2j",
-                "size": 522093,
+                "size": 576159,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 17.pdf",
                 "type": "file",
                 "fileId": "1xkv4m2F0GbJSx6cM4by_6ckQqTPriNyo",
-                "size": 595786,
+                "size": 649537,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 18.pdf",
                 "type": "file",
                 "fileId": "1-wUZcqO_0fcB_FOnjhBm8utetvJIZQ0o",
-                "size": 548372,
+                "size": 601693,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 19.pdf",
                 "type": "file",
                 "fileId": "12ROxBKMktWeNPm6tXmyDya2LyHRGuQkp",
-                "size": 565242,
+                "size": 618927,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Geography - Sample Paper - 20.pdf",
                 "type": "file",
                 "fileId": "1_pJQ8BvsQxCbTfJSfO2a9zVlEtJ7Tk7D",
-                "size": 600806,
+                "size": 655001,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -4008,34 +4008,34 @@
         "name": "Hindi",
         "type": "folder",
         "fileId": "",
-        "size": 50748426,
+        "size": 75970738,
         "children": [
           {
             "name": "Hindi - Notes.pdf",
             "type": "file",
             "fileId": "1yXcz_wPkHuHIhWFOxBSQYhQVuVnD8ySs",
-            "size": 9625990,
+            "size": 9613936,
             "addedAt": "2026-09-23"
           },
           {
             "name": "Hindi Workbook - Sahitya Sagar.pdf",
             "type": "file",
             "fileId": "1e1gc7dVIym99kRWD6-UXxGrFTpdL8vSg",
-            "size": 23420270,
+            "size": 47062793,
             "addedAt": "2026-09-23"
           },
           {
             "name": "Mind_Maps_ICSE_X_SQP_Hindi.pdf",
             "type": "file",
             "fileId": "1K3V4ThI5uajPYoz4WmTT_imrYmanMnzB",
-            "size": 2161543,
+            "size": 3488678,
             "addedAt": "2026-09-23"
           },
           {
             "name": "Revision_Notes__Hindi1.pdf",
             "type": "file",
             "fileId": "1P1z6UThzw9-1vhol69J64Cj-mYvBvBob",
-            "size": 15540623,
+            "size": 15805331,
             "addedAt": "2026-09-23"
           }
         ]
@@ -4044,131 +4044,131 @@
         "name": "History & Civics",
         "type": "folder",
         "fileId": "",
-        "size": 779887227,
+        "size": 795241177,
         "children": [
           {
             "name": "Chapterwise PYQs",
             "type": "folder",
             "fileId": "",
-            "size": 21606456,
+            "size": 27017048,
             "children": [
               {
                 "name": "01 - ICSE Class 10 - History and Civics - The Union Legislature - PYQ.pdf",
                 "type": "file",
                 "fileId": "1ZMQV9QVr7pVtUN7_O2hyBM5UOfGVBJ2T",
-                "size": 1422530,
+                "size": 1767790,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "02 - ICSE Class 10 - History and Civics - President And Vice President - PYQ.pdf",
                 "type": "file",
                 "fileId": "1w7KzCt6v-w1oBjZUSYeZTLvJwkGqZzXZ",
-                "size": 819686,
+                "size": 1035045,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "03 - ICSE Class 10 - History and Civics - Prime Minister And Council Of Ministers - PYQ.pdf",
                 "type": "file",
                 "fileId": "15JXIoUMnOnWbg7IjDHyQvwpIIxSiPEbr",
-                "size": 799165,
+                "size": 1013606,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "04 - ICSE Class 10 - History and Civics - The Supreme Court - PYQ.pdf",
                 "type": "file",
                 "fileId": "1p2G3iGaw2Y_9L3DJ9bPHbQxfLqBHBfus",
-                "size": 787250,
+                "size": 1001116,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "05 - ICSE Class 10 - History and Civics - High Court And Subordinate Courts - PYQ.pdf",
                 "type": "file",
                 "fileId": "1CNUi-C2-aLa83KCESfWnx9I1aA9j8gOL",
-                "size": 2166602,
+                "size": 2687840,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "06 - ICSE Class 10 - History and Civics - The First War Of Independence 1857 - PYQ.pdf",
                 "type": "file",
                 "fileId": "12GZmMVImK_ugW2-J7Kx56QMtnW6h4IVG",
-                "size": 958600,
+                "size": 1220033,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "07 - ICSE Class 10 - History and Civics - Growth Of Nationalism - PYQ.pdf",
                 "type": "file",
                 "fileId": "1z5psAiAEsvTnupDGhe9s9joXoiW9Rnbw",
-                "size": 1147106,
+                "size": 1452181,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "08 - ICSE Class 10 - History and Civics - First Phase Of The Indian National Movement - PYQ.pdf",
                 "type": "file",
                 "fileId": "1HERVERZHpcTXQ51ruRqalu3ijbayBcvu",
-                "size": 838658,
+                "size": 1054353,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "09 - ICSE Class 10 - History and Civics - Second Phase Of Indian National Movement - PYQ.pdf",
                 "type": "file",
                 "fileId": "1kvExr4Ur_dAhRtQnZU1bb6oHfLOQ0fmi",
-                "size": 1528381,
+                "size": 1917618,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "10 - ICSE Class 10 - History and Civics - Gandhian Era And The Struggle For Independence - PYQ.pdf",
                 "type": "file",
                 "fileId": "1slccPEB-sJWIjMl8R70zEalaiIBkaYw6",
-                "size": 1523665,
+                "size": 1914391,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "11 - ICSE Class 10 - History and Civics - Forward Bloc And The Ina - PYQ.pdf",
                 "type": "file",
                 "fileId": "1K_6jHEZ4-PrWTrvmyjV7dPCWbFoenPEc",
-                "size": 1446340,
+                "size": 1792899,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "12 - ICSE Class 10 - History and Civics - Independence And Partition Of India - PYQ.pdf",
                 "type": "file",
                 "fileId": "1K5qQbFAPjXoZyNBRBGJmhYneWu2JDGg-",
-                "size": 1549119,
+                "size": 1895889,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "13 - ICSE Class 10 - History and Civics - The First World War - PYQ.pdf",
                 "type": "file",
                 "fileId": "1aaDLmiudsK9OE7u1gtbhZl01gRC1I4h6",
-                "size": 1434173,
+                "size": 1780849,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "14 - ICSE Class 10 - History and Civics - Rise Of Dictatorships - PYQ.pdf",
                 "type": "file",
                 "fileId": "1b49b-qx4XRUlJ1zNJuFPt2s3k7e4q8n7",
-                "size": 628711,
+                "size": 799773,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "15 - ICSE Class 10 - History and Civics - The Second World War - PYQ.pdf",
                 "type": "file",
                 "fileId": "15gn_2ABVifUjixJnxYsWHsabJxkCu2UH",
-                "size": 2016927,
+                "size": 2495240,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "16 - ICSE Class 10 - History and Civics - The United Nation - PYQ.pdf",
                 "type": "file",
                 "fileId": "1QToj9qP8f1riZS-ndmHaDrHkAaSyb1l9",
-                "size": 1795493,
+                "size": 2230580,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "17 - ICSE Class 10 - History and Civics - Non Aligned Movement - PYQ.pdf",
                 "type": "file",
                 "fileId": "1NC2zn5JbSP9H5s47qa3GpPnE0WocOSIC",
-                "size": 744050,
+                "size": 957845,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -4298,61 +4298,61 @@
             "name": "Notes",
             "type": "folder",
             "fileId": "",
-            "size": 115367100,
+            "size": 125309867,
             "children": [
               {
                 "name": "Chapterwise notes",
                 "type": "folder",
                 "fileId": "",
-                "size": 19842541,
+                "size": 19969859,
                 "children": [
                   {
                     "name": "Growth of Nationalism Notes.pdf",
                     "type": "file",
                     "fileId": "1_YYNuefSI3Tdv6WZOy-cXgt0cEFzpz_E",
-                    "size": 1184265,
+                    "size": 1204786,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "History & Civics - Notes.pdf",
                     "type": "file",
                     "fileId": "1BHfsEYUoIJ3_-oXoAv5ZYia8xBuC9TYj",
-                    "size": 14733547,
+                    "size": 14716004,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Programmes and Acievements of the Early Nationalists Notes.pdf",
                     "type": "file",
                     "fileId": "1t7BmroBBLRbsUfR-E3DxyshZbUbS7MUq",
-                    "size": 852880,
+                    "size": 872378,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "The First War of Independence Notes.pdf",
                     "type": "file",
                     "fileId": "1_8XLd4-S7t2LvspJ1bjmWnasyo7MCpfE",
-                    "size": 1174213,
+                    "size": 1203258,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "The Muslim League Notes.pdf",
                     "type": "file",
                     "fileId": "1cV-zKtTtZZ3v3UnpMd-itQzbfkIAkVU9",
-                    "size": 517921,
+                    "size": 537411,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "The Rise of Assertive Nationsalists Notes.pdf",
                     "type": "file",
                     "fileId": "1WZ8Nhe8hgLqPyoRzFFCTBxpGpKdGFSYH",
-                    "size": 684539,
+                    "size": 705709,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "The Union Parliament Notes.pdf",
                     "type": "file",
                     "fileId": "1mQ7-3jMyKBl42RCAZB40ABBLoXYeyMaa",
-                    "size": 695176,
+                    "size": 730313,
                     "addedAt": "2026-09-23"
                   }
                 ]
@@ -4368,35 +4368,35 @@
                 "name": "History & Civics - Handwritten Notes.pdf",
                 "type": "file",
                 "fileId": "1mm0uWf48MxMT5SvEGIPjpKLwHv0WDeWP",
-                "size": 50569303,
+                "size": 50571086,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "History & Civics - Notes.pdf",
                 "type": "file",
                 "fileId": "1WMHVUqci6NkKDqXu0AJvYkqRB6ZgRXpE",
-                "size": 14733547,
+                "size": 14716005,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "History & Civics - Revision Notes.pdf",
                 "type": "file",
                 "fileId": "1WIh50IBvDeoTnMjQikiDHxpTRTSlsxPX",
-                "size": 4581204,
+                "size": 4585397,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "History & Civics - Revision.pdf",
                 "type": "file",
                 "fileId": "165F65E4kZvFKz6QMQ-aFSbLqUTa6zVzQ",
-                "size": 6662783,
+                "size": 6660258,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "History_Civics Notes and Mind maps.pdf",
                 "type": "file",
                 "fileId": "1sn-aq5QiJ3z8QfTqrFlJDXLlaBhDL_2U",
-                "size": 18580100,
+                "size": 28409640,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -4547,27 +4547,27 @@
             "name": "Sample Papers",
             "type": "folder",
             "fileId": "",
-            "size": 14062376,
+            "size": 14062967,
             "children": [
               {
                 "name": "History & CIvics - Model Test Paper - 1 (Solved).pdf",
                 "type": "file",
                 "fileId": "1lA0FzSU-Fl0j2c-AGEEV0YrKWscgjyKA",
-                "size": 1972254,
+                "size": 1972364,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "History & CIvics - Model Test Paper - 2 (Solved).pdf",
                 "type": "file",
                 "fileId": "1KlerD2s7RixEGgDUnZC-uE2e9vMAz5jn",
-                "size": 2287888,
+                "size": 2288166,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "History & CIvics - Model Test Paper - 3 (Solved).pdf",
                 "type": "file",
                 "fileId": "1u_poe_ZvKsZu6LkBoc5hwEw2MM6NkbD-",
-                "size": 1895172,
+                "size": 1895375,
                 "addedAt": "2026-09-23"
               },
               {
@@ -4704,19 +4704,19 @@
         "name": "Mathematics",
         "type": "folder",
         "fileId": "",
-        "size": 573010917,
+        "size": 591532516,
         "children": [
           {
             "name": "Chapterwise PYQs",
             "type": "folder",
             "fileId": "",
-            "size": 87434447,
+            "size": 96569991,
             "children": [
               {
                 "name": "01 - ICSE Class 10 - Mathematics - Goods And Service Tax - PYQ.pdf",
                 "type": "file",
                 "fileId": "1tRZzgfSDNMWyIzA2npRQduo6cUda0JkD",
-                "size": 678432,
+                "size": 676919,
                 "addedAt": "2026-09-23"
               },
               {
@@ -4744,14 +4744,14 @@
                 "name": "05 - ICSE Class 10 - Mathematics - Quadratic Equation In One Variable - PYQ.pdf",
                 "type": "file",
                 "fileId": "1vMDlYD9NIkzIdwo6GDoSwlfSUC1Zsz7U",
-                "size": 572168,
+                "size": 570866,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "06 - ICSE Class 10 - Mathematics - Factorization Of Polynomials - PYQ.pdf",
                 "type": "file",
                 "fileId": "1N1Hcj_Qca2q1KRMqckfDKUWVme58zLyr",
-                "size": 2737317,
+                "size": 4195314,
                 "addedAt": "2026-09-23"
               },
               {
@@ -4765,14 +4765,14 @@
                 "name": "08 - ICSE Class 10 - Mathematics - Matrices - PYQ.pdf",
                 "type": "file",
                 "fileId": "1kwM-fj0DfTxB9f-hrKuEFDRXhznaq34v",
-                "size": 1587558,
+                "size": 2437775,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "09 - ICSE Class 10 - Mathematics - Arithmetic Progression - PYQ.pdf",
                 "type": "file",
                 "fileId": "1hf5UcQrWzvgMB7fTY6Tzsxx3J4UVPPj0",
-                "size": 809262,
+                "size": 807293,
                 "addedAt": "2026-09-23"
               },
               {
@@ -4807,7 +4807,7 @@
                 "name": "14 - ICSE Class 10 - Mathematics - Similarity Of Triangles - PYQ.pdf",
                 "type": "file",
                 "fileId": "1bQMenmZDPYcHWChpsf-WOfaHhSWDoIM1",
-                "size": 870114,
+                "size": 868145,
                 "addedAt": "2026-09-23"
               },
               {
@@ -4821,77 +4821,77 @@
                 "name": "16 - ICSE Class 10 - Mathematics - Angle Properties Of Circle - PYQ.pdf",
                 "type": "file",
                 "fileId": "1LPsTquQWG-o2fxSyypmXNlnJdgIF-v_T",
-                "size": 1567752,
+                "size": 1937225,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "17 - ICSE Class 10 - Mathematics - Cyclic Properties Of Circle - PYQ.pdf",
                 "type": "file",
                 "fileId": "1WP2AMDJ8SJPp2UoKzzxR8tOzT6psKemm",
-                "size": 1740941,
+                "size": 2232338,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "18 - ICSE Class 10 - Mathematics - Tangent Of Circle - PYQ.pdf",
                 "type": "file",
                 "fileId": "19EWzzl6s8rmH2esTEmnDtTS5EPKOUVkN",
-                "size": 3888018,
+                "size": 4872782,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "19 - ICSE Class 10 - Mathematics - Constructions - PYQ.pdf",
                 "type": "file",
                 "fileId": "1XPP_MKHhDzgwc4I69Zca0rHhvU1WExIX",
-                "size": 1540065,
+                "size": 1906894,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "20 - ICSE Class 10 - Mathematics - Surface Area And Volume - PYQ.pdf",
                 "type": "file",
                 "fileId": "1krpuNQU7LUCeatTef-pZIcOCCf6czPJi",
-                "size": 3440388,
+                "size": 4542005,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "21 - ICSE Class 10 - Mathematics - Trigonometric Identities - PYQ.pdf",
                 "type": "file",
                 "fileId": "1HmGuuS4nvKrdX23gvm--014IFKb60fOA",
-                "size": 2036788,
+                "size": 2524658,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "22 - ICSE Class 10 - Mathematics - Height And Distance - PYQ.pdf",
                 "type": "file",
                 "fileId": "1VIC97aQl9ZiwzJ0XDnMrKG37O49Wx492",
-                "size": 2450765,
+                "size": 3184403,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "23 - ICSE Class 10 - Mathematics - Measure Of Central Tendency - PYQ.pdf",
                 "type": "file",
                 "fileId": "1BEDMhPocK9zrryNIQQyGekl3D7jo9JMO",
-                "size": 2181916,
+                "size": 2794177,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "24 - ICSE Class 10 - Mathematics - Histogram And Ogive - PYQ.pdf",
                 "type": "file",
                 "fileId": "1Q5Vd-xm7nphz6DUtIakdM8eqxWr5x2t3",
-                "size": 3467471,
+                "size": 4324650,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "25 - ICSE Class 10 - Mathematics - Probability - PYQ.pdf",
                 "type": "file",
                 "fileId": "1Sgc6fneN1bGotBbIcWSDvMUUQukdZ9gQ",
-                "size": 4306896,
+                "size": 5162468,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths Chapterwise PYQ.pdf",
                 "type": "file",
                 "fileId": "1KznLZW7gciSS-7Rzx428NZ-6oih4k8Cq",
-                "size": 50725023,
+                "size": 50698506,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -5021,20 +5021,20 @@
             "name": "Notes",
             "type": "folder",
             "fileId": "",
-            "size": 55221040,
+            "size": 55218435,
             "children": [
               {
                 "name": "Maths - Revision Notes.pdf",
                 "type": "file",
                 "fileId": "1rheXt9P2euqbFD6RtUNXN8tTwzoAaXRx",
-                "size": 3223580,
+                "size": 3227151,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths Class 10th Formula Sheet .pdf",
                 "type": "file",
                 "fileId": "1BffWkor88lfX4XSQ9UByxoVb18_8PWs8",
-                "size": 51649002,
+                "size": 51642826,
                 "addedAt": "2026-09-23"
               },
               {
@@ -5050,83 +5050,83 @@
             "name": "Question Banks & Books",
             "type": "folder",
             "fileId": "",
-            "size": 402312635,
+            "size": 407689217,
             "children": [
               {
                 "name": "CFQ-ICSE-Mathematics-X.pdf",
                 "type": "file",
                 "fileId": "1TZnYzT6I9gCs8GHJ-N3BULAfHmrvMl0o",
-                "size": 1622748,
+                "size": 1684905,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "Mathematics - Oswal - Top School Preboards.pdf",
                 "type": "file",
                 "fileId": "1MjmW4g3s81M2Sob_1lP6Zk0m4mDe0drk",
-                "size": 21043599,
+                "size": 21040663,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Maths - 100 MCQs Practice Set.pdf",
                 "type": "file",
                 "fileId": "1y2MRyL0fxDGUEkoWr8vKh3a4aMlamMdV",
-                "size": 9031683,
+                "size": 9035462,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Model Test Papers - Goyal.pdf",
                 "type": "file",
                 "fileId": "1I-7GiVFOWTzQxG0yvxOOxcudvsoH42wl",
-                "size": 105282631,
+                "size": 105229360,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Maths - Olympiad-Level Questions.pdf",
                 "type": "file",
                 "fileId": "1Ac0r6E55LucpCnqA-o8B9NFSzhf1OK2i",
-                "size": 3674222,
+                "size": 3672996,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Question Bank - Nodia.pdf",
                 "type": "file",
                 "fileId": "14iOX50zSMf50HC7nJpXCNKEU7l8w9Q7u",
-                "size": 20005894,
+                "size": 25241482,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Maths - Sample Papers - Arihant.pdf",
                 "type": "file",
                 "fileId": "1DSedx3Tk-cBDc4hjUoaHZ2H8G62GKFHu",
-                "size": 26438239,
+                "size": 26431832,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Maths - Selina.pdf",
                 "type": "file",
                 "fileId": "1mcgumZ-EOlQCqYMhjc__jReutB_ReHXK",
-                "size": 67810697,
+                "size": 67760840,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths Question Bank - Goyal.pdf",
                 "type": "file",
                 "fileId": "1YiREl4EykEPsrXS-h4jAokt-_JS82c2p",
-                "size": 12747410,
+                "size": 12877102,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths Question Bank - Oswal.pdf",
                 "type": "file",
                 "fileId": "1GaMY8WEoZGTEVkUOKaNZ-5bb-nK0jH2w",
-                "size": 82309124,
+                "size": 82374341,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "ML aggarwal practice ques Mathematics.pdf",
                 "type": "file",
                 "fileId": "151aRvxc5Rf7EtWk_yLTWYJ5OLAE8LZA1",
-                "size": 52346388,
+                "size": 52340234,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -5135,146 +5135,146 @@
             "name": "Sample Papers",
             "type": "folder",
             "fileId": "",
-            "size": 19583417,
+            "size": 23595495,
             "children": [
               {
                 "name": "Maths - Sample Paper - 01.pdf",
                 "type": "file",
                 "fileId": "1RW2bdUaNgxEQlmk6mj00tfayrS7b_HFk",
-                "size": 898037,
+                "size": 1018800,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 02.pdf",
                 "type": "file",
                 "fileId": "1QSJv8ZJ6UMh7_9FN3Tg1-xAuqtDtsPXj",
-                "size": 844172,
+                "size": 967917,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 03.pdf",
                 "type": "file",
                 "fileId": "1UuQipQ_mgouqu1iGBnnen1YH99qoZ_eZ",
-                "size": 861196,
+                "size": 993792,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 04.pdf",
                 "type": "file",
                 "fileId": "1D0SjSq7K3gXdinqxdtT946Hc_bj0vOcT",
-                "size": 912278,
+                "size": 1058353,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 05.pdf",
                 "type": "file",
                 "fileId": "1OfteueEan44FXAW_lFBcuUwImBJ_trWk",
-                "size": 816994,
+                "size": 915014,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 06.pdf",
                 "type": "file",
                 "fileId": "1EdBX4740KG1RmP9cQgoI9PA9SK6UQd2K",
-                "size": 737126,
+                "size": 842425,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 07.pdf",
                 "type": "file",
                 "fileId": "1up3zS1L476LL5D0RkX_UjLsRtUgVIKLl",
-                "size": 797036,
+                "size": 897662,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 08.pdf",
                 "type": "file",
                 "fileId": "1BkT5hD92wV1LjxU7hn300az9AxZcNVof",
-                "size": 1845916,
+                "size": 2162752,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 09.pdf",
                 "type": "file",
                 "fileId": "1A5LWyZF2YxUTlvSG-SoigPAQo65qt021",
-                "size": 735489,
+                "size": 822756,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 10.pdf",
                 "type": "file",
                 "fileId": "1qnhSCfn-RtL6eF_Z_sSOliPPitUQWMgP",
-                "size": 1113168,
+                "size": 1585827,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 11.pdf",
                 "type": "file",
                 "fileId": "1XphCLaiWuT6iZQ0EExoQgDtHC0nl7C47",
-                "size": 1327717,
+                "size": 1947037,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 12.pdf",
                 "type": "file",
                 "fileId": "1lwrmk9kCsreyKyKQHRo68nqdNcv7LKUQ",
-                "size": 824171,
+                "size": 943492,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 13.pdf",
                 "type": "file",
                 "fileId": "1CNU0pec4fgZfSX-LX_2P2FTJNSo-sbD5",
-                "size": 829676,
+                "size": 952740,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 14.pdf",
                 "type": "file",
                 "fileId": "1sZKk6nKc2jC7H9-cD8W9bVSGmGemr4Ct",
-                "size": 833953,
+                "size": 954305,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 15.pdf",
                 "type": "file",
                 "fileId": "1uZachLu2EEhDgCAZVLGhq96K3uhVCFaU",
-                "size": 1721601,
+                "size": 2126386,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 16.pdf",
                 "type": "file",
                 "fileId": "1f58AkxxyrOQjHfixC25i5JCHfy6WhZs4",
-                "size": 724424,
+                "size": 828547,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 17.pdf",
                 "type": "file",
                 "fileId": "1JhWsdKskbM91bO6trtZf8vgAtXU_SXDl",
-                "size": 802113,
+                "size": 902315,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 18.pdf",
                 "type": "file",
                 "fileId": "1CbySi6E5fcPpGMiTOnjexITk0vEdID-g",
-                "size": 1179929,
+                "size": 1583804,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 19.pdf",
                 "type": "file",
                 "fileId": "1pWsuvGQ_qhCOsy34MCFMJqJglkc2EV-k",
-                "size": 693625,
+                "size": 813837,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Maths - Sample Paper - 20.pdf",
                 "type": "file",
                 "fileId": "1qN-HPsHeEFBFYbFojKxsvhMjaH5plVzk",
-                "size": 1084796,
+                "size": 1277734,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -5285,55 +5285,55 @@
         "name": "Other Featured books and notes",
         "type": "folder",
         "fileId": "",
-        "size": 441656157,
+        "size": 445627478,
         "children": [
           {
             "name": "Critical Thinking Questions - Almonds.pdf",
             "type": "file",
             "fileId": "1g18Ian8-fYNRb2CeLj6FYDiuaQ49XuzZ",
-            "size": 91735951,
+            "size": 91669814,
             "addedAt": "2026-10-28"
           },
           {
             "name": "Gurukul Oswal - Solved Papers - 10 years (2011-2020).pdf",
             "type": "file",
             "fileId": "1ccqJmFcXF_hE2DT-4hHA8yhei9F3bya0",
-            "size": 34077210,
+            "size": 34389142,
             "addedAt": "2026-10-28"
           },
           {
             "name": "Gurukul Oswal 61 Sample Papers - 2026.pdf",
             "type": "file",
             "fileId": "1dlKvdDed1zgXDwIFzyVM_NxGBJGpXLv3",
-            "size": 74887359,
+            "size": 74876416,
             "addedAt": "2026-10-28"
           },
           {
             "name": "Mock Test Papers.pdf",
             "type": "file",
             "fileId": "10cmot_VYHyM8ALXW2uXZ2GPs1HoyeoHZ",
-            "size": 39390149,
+            "size": 43223283,
             "addedAt": "2026-09-23"
           },
           {
             "name": "PW Endgame Notes - 2026.pdf",
             "type": "file",
             "fileId": "1AFzX4dDQ-BUMDvn-xqaGYpk8dysRZ1FP",
-            "size": 46147251,
+            "size": 46120105,
             "addedAt": "2026-09-23"
           },
           {
             "name": "PW Toppers Handwritten Notes Full 400+Pages.pdf",
             "type": "file",
             "fileId": "1Dqcens8hzCcP__aE0kRBidoe1B80fpPg",
-            "size": 76252858,
+            "size": 76236603,
             "addedAt": "2026-10-29"
           },
           {
             "name": "Sample Papers All In One - Educart.pdf",
             "type": "file",
             "fileId": "1VFhQNW2eLciZzDgtig0ds5Lo592pn47E",
-            "size": 79165379,
+            "size": 79112115,
             "addedAt": "2026-10-28"
           }
         ]
@@ -5342,117 +5342,117 @@
         "name": "Physical Education",
         "type": "folder",
         "fileId": "",
-        "size": 34372769,
+        "size": 50485266,
         "children": [
           {
             "name": "CFQ-ICSE-Physical-Education-X.pdf",
             "type": "file",
             "fileId": "1fnduetIyUpQ2qQC0jjpLjVT1YB_O_KxR",
-            "size": 1003521,
+            "size": 1045290,
             "addedAt": "2026-09-17"
           },
           {
             "name": "Chapterwise PYQs",
             "type": "folder",
             "fileId": "",
-            "size": 33369248,
+            "size": 49439976,
             "children": [
               {
                 "name": "01 - ICSE Class 10 - Physical Education - Physical Education - PYQ.pdf",
                 "type": "file",
                 "fileId": "1HGGTyPkKZJhUmkgKEPRqUMeRHRiPuN00",
-                "size": 2097380,
+                "size": 3086313,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "02 - ICSE Class 10 - Physical Education - Human Growth And Development - PYQ.pdf",
                 "type": "file",
                 "fileId": "1lvc7rx7PpHjdNlcdIWlZnXgYaC0lBV9H",
-                "size": 2565271,
+                "size": 3799743,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "03 - ICSE Class 10 - Physical Education - Physical Fitness - PYQ.pdf",
                 "type": "file",
                 "fileId": "1vsc3n4ZLH7XdQtJ-zPeOoJWCV2XZDm1o",
-                "size": 3306110,
+                "size": 4911636,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "04 - ICSE Class 10 - Physical Education - Body Types - PYQ.pdf",
                 "type": "file",
                 "fileId": "1-TooBJZAV3kpEtX0NxAq2jBWbGAazmkH",
-                "size": 3075447,
+                "size": 4557931,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "05 - ICSE Class 10 - Physical Education - Health Education - PYQ.pdf",
                 "type": "file",
                 "fileId": "1y3a-QV8Hian7k24ycdlm0lfIC2bcKQfj",
-                "size": 2794051,
+                "size": 4154488,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "06 - ICSE Class 10 - Physical Education - Sports Training - PYQ.pdf",
                 "type": "file",
                 "fileId": "1PEK7Dmrzr_6ZKiKElxh2uSB4rKKEQvZ_",
-                "size": 3589172,
+                "size": 5321259,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "07 - ICSE Class 10 - Physical Education - Safety In Sports - PYQ.pdf",
                 "type": "file",
                 "fileId": "1prT3u59UATOEbW8PtZUBElJWu6lwSrVq",
-                "size": 2034785,
+                "size": 3022696,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "08 - ICSE Class 10 - Physical Education - Careers In Physical Education - PYQ.pdf",
                 "type": "file",
                 "fileId": "1rQ8s3WWwjHUpaiOhwVbRysVlo1F3qsp9",
-                "size": 2031879,
+                "size": 3021453,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "09 - ICSE Class 10 - Physical Education - Cricket - PYQ.pdf",
                 "type": "file",
                 "fileId": "1b2D4QpApvRDCsskMTNeEDblTLSK5isIg",
-                "size": 1827478,
+                "size": 2693680,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "10 - ICSE Class 10 - Physical Education - Football - PYQ.pdf",
                 "type": "file",
                 "fileId": "1AjGJ95BycXgVm-KLLK121XbzzsCKY9f3",
-                "size": 1733163,
+                "size": 2601867,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "11 - ICSE Class 10 - Physical Education - Hockey - PYQ.pdf",
                 "type": "file",
                 "fileId": "11jKpK0xpfW8mipu_aLQvtpnCInrE0XF0",
-                "size": 2644758,
+                "size": 3881502,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "12 - ICSE Class 10 - Physical Education - Basketball - PYQ.pdf",
                 "type": "file",
                 "fileId": "1mIebb8d0wBqPgv5H0evW17__hibyKMc6",
-                "size": 2590936,
+                "size": 3824865,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "13 - ICSE Class 10 - Physical Education - Volleyball - PYQ.pdf",
                 "type": "file",
                 "fileId": "1mPiyptz9Jx6VXynxOlHqMTWKOJRovHhA",
-                "size": 1811099,
+                "size": 2677540,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "14 - ICSE Class 10 - Physical Education - Badminton - PYQ.pdf",
                 "type": "file",
                 "fileId": "1Dpen_7JKqmD3b-LTc_DLvHDuoqHB_OKf",
-                "size": 1267719,
+                "size": 1885003,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -5463,7 +5463,7 @@
         "name": "Physics",
         "type": "folder",
         "fileId": "",
-        "size": 700504085,
+        "size": 733826300,
         "children": [
           {
             "name": "CFQ(with answers)",
@@ -5505,62 +5505,62 @@
             "name": "Chapterwise PYQs",
             "type": "folder",
             "fileId": "",
-            "size": 32457632,
+            "size": 32821854,
             "children": [
               {
                 "name": "01 - ICSE Class 10 - Physics - Mechanics - PYQ.pdf",
                 "type": "file",
                 "fileId": "1MpVfJZ4vFBhwiz78QdkPf_AHgqe5fa4m",
-                "size": 1831510,
+                "size": 1853712,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "02 - ICSE Class 10 - Physics - Force Turning Forces And Uniform Circular Motion - PYQ.pdf",
                 "type": "file",
                 "fileId": "1y7YDtjESiL7V9KkaBmbaKOuA-ZWVjMAR",
-                "size": 2852774,
+                "size": 2884068,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "03 - ICSE Class 10 - Physics - Work Power And Energy - PYQ.pdf",
                 "type": "file",
                 "fileId": "1lat-eB9vsu-bmojTPBBvFpBQGk3wIWwX",
-                "size": 3715326,
+                "size": 3760398,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "04 - ICSE Class 10 - Physics - Light - PYQ.pdf",
                 "type": "file",
                 "fileId": "1mNSZ34gSvcvs3A_MNzXvFG1K95b1RnUH",
-                "size": 7708937,
+                "size": 7791423,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "05 - ICSE Class 10 - Physics - Sound - PYQ.pdf",
                 "type": "file",
                 "fileId": "1RGaq77KM4ivPevVyHWptt0Oc6CPhyiFZ",
-                "size": 3084501,
+                "size": 3124903,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "06 - ICSE Class 10 - Physics - Electricity And Magnetism - PYQ.pdf",
                 "type": "file",
                 "fileId": "1Twj_2OAip9AbD2umtrheX_dG-2fT0H9Q",
-                "size": 8740360,
+                "size": 8825400,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "07 - ICSE Class 10 - Physics - Heat - PYQ.pdf",
                 "type": "file",
                 "fileId": "1KuK9i5Ch7mbEdJvaRW51pUVvQaaUXjt0",
-                "size": 2285456,
+                "size": 2316272,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "08 - ICSE Class 10 - Physics - Modern Physics - PYQ.pdf",
                 "type": "file",
                 "fileId": "1Gj7J0gxTuEsh_K5hf7UoXdVr8lOIueFV",
-                "size": 2238768,
+                "size": 2265678,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -5569,48 +5569,48 @@
             "name": "Notes",
             "type": "folder",
             "fileId": "",
-            "size": 54160213,
+            "size": 63321967,
             "children": [
               {
                 "name": "Physics - Factors affecting Quantities.pdf",
                 "type": "file",
                 "fileId": "1njMiyrdInng2v_AZoLwwd3HkbAfxBOyy",
-                "size": 4115601,
+                "size": 4114876,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics - Formula Sheet.pdf",
                 "type": "file",
                 "fileId": "1qgcBW-vLFh67hmRL7k2pWl39lZf5nGBM",
-                "size": 1734050,
+                "size": 1732714,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics - Notes.pdf",
                 "type": "file",
                 "fileId": "16WrmmK8O9dwJZQMH-tojalfTr_LkJSIZ",
-                "size": 27256537,
+                "size": 27218881,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics - Revision Notes.pdf",
                 "type": "file",
                 "fileId": "15rHnMEmRLqI3r92Tj6v9_YfT5C0ElcMr",
-                "size": 1996493,
+                "size": 1998518,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics Formulas Masterkey.pdf",
                 "type": "file",
                 "fileId": "1lBcTEfzKbbnUfKv9rNy-_AjEraPGZT3h",
-                "size": 607472,
+                "size": 606036,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics Revision Notes and Mind maps.pdf",
                 "type": "file",
                 "fileId": "1K3o9XnIWFwcyezSsiaCHLxm64t-3PvVn",
-                "size": 18450060,
+                "size": 27650942,
                 "addedAt": "2026-09-23"
               }
             ]
@@ -5619,7 +5619,7 @@
             "name": "Practice Tests",
             "type": "folder",
             "fileId": "",
-            "size": 20952290,
+            "size": 29242296,
             "children": [
               {
                 "name": "FullPaper01_Complete_Syllabus.pdf",
@@ -5646,153 +5646,153 @@
                 "name": "Sample Papers",
                 "type": "folder",
                 "fileId": "",
-                "size": 18246312,
+                "size": 26536318,
                 "children": [
                   {
                     "name": "Physics - Model Test Paper - 1.pdf",
                     "type": "file",
                     "fileId": "15CBumjBk7ZoBmwpFPkYYJJfoty4tOH_l",
-                    "size": 3167176,
+                    "size": 6050573,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Model Test Paper - 2.pdf",
                     "type": "file",
                     "fileId": "1xSuBXjBeuiBWFdaVOESKF_dmZAbPGlBZ",
-                    "size": 3336323,
+                    "size": 6448516,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 01.pdf",
                     "type": "file",
                     "fileId": "1w2CnNjyJZfah4IXn_E0U-TkB67Gl1qsN",
-                    "size": 570721,
+                    "size": 720288,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 02.pdf",
                     "type": "file",
                     "fileId": "1x6YFWTUyL3LG8RIwvKvGk3gY_ngSEnb1",
-                    "size": 632971,
+                    "size": 723845,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 03.pdf",
                     "type": "file",
                     "fileId": "1KzMBrf6ZHnwYBpg16urP0LQHjnRq8d49",
-                    "size": 656815,
+                    "size": 796628,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 04.pdf",
                     "type": "file",
                     "fileId": "1Jkdnz2bk8HwBofoVdHcNxJvbAwkYlbZO",
-                    "size": 606103,
+                    "size": 725965,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 05.pdf",
                     "type": "file",
                     "fileId": "14M7ARfiZR6hVOizw3B0dnszstrQ7Ea_X",
-                    "size": 566008,
+                    "size": 683907,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 06.pdf",
                     "type": "file",
                     "fileId": "1xsWTbbC-wOWdUaTAbLXYHZvLN14KTaKp",
-                    "size": 624870,
+                    "size": 728134,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 07.pdf",
                     "type": "file",
                     "fileId": "1SGQ2S2lesLLtJqHK7syjPxt1zAT_T-uB",
-                    "size": 547076,
+                    "size": 657045,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 08.pdf",
                     "type": "file",
                     "fileId": "1NQep0PJDHfSania0O9t9oW2GVxY06H4g",
-                    "size": 581026,
+                    "size": 670908,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 10.pdf",
                     "type": "file",
                     "fileId": "1ilghvlRaUi2inekodmf5DQD0A4pl3My8",
-                    "size": 616515,
+                    "size": 705912,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 11.pdf",
                     "type": "file",
                     "fileId": "1NcmHFDzLMdYylYCeCbxp05iNAQUd2o8p",
-                    "size": 630849,
+                    "size": 753239,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 12.pdf",
                     "type": "file",
                     "fileId": "1XcYFJGpkOeNmW7nV1Mp-IrQMXU8RdE4N",
-                    "size": 634643,
+                    "size": 767293,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 13.pdf",
                     "type": "file",
                     "fileId": "1Zk5IL9kKiC-8PMqZ75tfpZj89Nb4S5_r",
-                    "size": 544522,
+                    "size": 634144,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 14.pdf",
                     "type": "file",
                     "fileId": "13RcgVu7kuLzzDyX3lfCG2k6pxHD8QMrD",
-                    "size": 702923,
+                    "size": 854914,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 15.pdf",
                     "type": "file",
                     "fileId": "1qVMn6E8agbq6jjwFhn3mU1Kb7oDHOtKM",
-                    "size": 744711,
+                    "size": 913538,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 16.pdf",
                     "type": "file",
                     "fileId": "1aiIWzzyFG4xyleNfcdP7Q3xsU3I1e48i",
-                    "size": 613192,
+                    "size": 756588,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 17.pdf",
                     "type": "file",
                     "fileId": "1CEy-YfQQLuLtraRXrMWIQ1uCVRdmNz9a",
-                    "size": 633943,
+                    "size": 745868,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 18.pdf",
                     "type": "file",
                     "fileId": "1YVE6nwOWubFx52plTkm8Tpy6EdK8isry",
-                    "size": 617947,
+                    "size": 715948,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 19.pdf",
                     "type": "file",
                     "fileId": "1gNbPfM0ZvqbULJJWZAXutdJvdXJAl0ca",
-                    "size": 591439,
+                    "size": 742195,
                     "addedAt": "2026-09-23"
                   },
                   {
                     "name": "Physics - Sample Paper - 20.pdf",
                     "type": "file",
                     "fileId": "1aMZ3TthMBY7HOIEznPyqoH5a_rV2S0Yy",
-                    "size": 626539,
+                    "size": 740870,
                     "addedAt": "2026-09-23"
                   }
                 ]
@@ -5958,20 +5958,20 @@
             "name": "Question Banks",
             "type": "folder",
             "fileId": "",
-            "size": 589214401,
+            "size": 604720634,
             "children": [
               {
                 "name": "CFQ-ICSE-Physics-X-1.pdf",
                 "type": "file",
                 "fileId": "1ShHcQgWzhgSp8iNPSF0xNAqP__tCo1-K",
-                "size": 2248411,
+                "size": 2346974,
                 "addedAt": "2026-09-17"
               },
               {
                 "name": "Physics - All-in-One - Arihant.pdf",
                 "type": "file",
                 "fileId": "13YrPHN2hDM-cMKYIN0UKQjmlI8F5mHNa",
-                "size": 10693587,
+                "size": 18165395,
                 "addedAt": "2026-10-28"
               },
               {
@@ -5985,84 +5985,84 @@
                 "name": "Physics - Model Test Papers - Goyal.pdf",
                 "type": "file",
                 "fileId": "1R0_DhbiGaMqR1-bTgBpLRQ6nXk8WhVz7",
-                "size": 143845632,
+                "size": 143762217,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Physics - Oswal - Top School Preboards.pdf",
                 "type": "file",
                 "fileId": "18AuXYlfhkYqNVMb9X4O6NZjp_Ck7L-QE",
-                "size": 18348072,
+                "size": 18346361,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Physics - Question Bank - Educart.pdf",
                 "type": "file",
                 "fileId": "18e0G39OLZT0G2Md9zPuvcV_UmiF7Z61O",
-                "size": 79093156,
+                "size": 79063186,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Physics - Question Bank - Nodia.pdf",
                 "type": "file",
                 "fileId": "1hiVIHrbnG7ci1O8vnm1XaK5XylzQTIYE",
-                "size": 13368626,
+                "size": 21107629,
                 "addedAt": "2026-10-28"
               },
               {
                 "name": "Physics - Vatsal Handbook.pdf",
                 "type": "file",
                 "fileId": "13zSvYdA8p6lR_dqpImJ6QVYuIdCTyd5m",
-                "size": 66744901,
+                "size": 66791876,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics Chapterwise PYQs.pdf",
                 "type": "file",
                 "fileId": "19CsIMUfHGmS2sLHp4NJQiWTtpVDEP7Ki",
-                "size": 4550374,
+                "size": 4631999,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics Most Likely Question Bank.pdf",
                 "type": "file",
                 "fileId": "1wDUKYHndrLv4_SZLYW6G0Gi7ZINyBpG3",
-                "size": 58311792,
+                "size": 58347520,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics Question Bank - Arun Deep.pdf",
                 "type": "file",
                 "fileId": "18b2Mf9E1nTP1lugpD8kRe3Ql_cKXMn-y",
-                "size": 19066747,
+                "size": 19048333,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics Question Bank - Goyal.pdf",
                 "type": "file",
                 "fileId": "1teSuDrIWfpQmDT2mSrZPYCsoqKCVyRcu",
-                "size": 14492383,
+                "size": 14618589,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics Question Bank - Oswal.pdf",
                 "type": "file",
                 "fileId": "1TAPhWGrjCMQB_PcTfsBBuPmxmjOO-QKh",
-                "size": 58311792,
+                "size": 58347520,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics Sample Papers - Arihant.pdf",
                 "type": "file",
                 "fileId": "1FhEBqkp0hnaNLKC3JOgLQAOQkrT3HNcl",
-                "size": 67199223,
+                "size": 67221166,
                 "addedAt": "2026-09-23"
               },
               {
                 "name": "Physics Solved PYQ - Arihant.pdf",
                 "type": "file",
                 "fileId": "1SdefKo7rVEQduQObGC-K3XuzKhi8kMR7",
-                "size": 31753369,
+                "size": 31735533,
                 "addedAt": "2026-09-23"
               }
             ]
