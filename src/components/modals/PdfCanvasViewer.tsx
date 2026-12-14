@@ -396,7 +396,7 @@ export default function PdfCanvasViewer({
           const rangeTransport = new pdfjsLib.PDFDataRangeTransport(
             totalBytes,
             initialBytes,
-            true
+            false
           );
 
           const pumpQueue = () => {
