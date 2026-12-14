@@ -16,10 +16,10 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 const PDFJS_CDN_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}`;
 const MAX_CANVAS_AREA = 16_000_000; // ~16 MP safe limit across desktop & mobile browsers
 const INITIAL_PROBE_BYTES = 65_536; // 64 KB initial 206 probe for header + Content-Range size
-const RANGE_CHUNK_SIZE = 262_144; // 256 KB chunk size hint for PDF.js
+const RANGE_CHUNK_SIZE = 524_288; // 512 KB chunk size hint for PDF.js
 const MAX_CONCURRENT_RANGE_FETCHES = 6; // Cap parallel 206 requests over HTTP/2 & HTTP/3
-const WINDOW_RADIUS = 5; // Render 5 pages backward and 5 pages forward
-const EVICT_AFTER_MS = 2 * 60 * 1000; // 2 minutes outside the ±5 window
+const WINDOW_RADIUS = 10; // Render 10 pages backward and 10 pages forward
+const EVICT_AFTER_MS = 2 * 60 * 1000; // 2 minutes outside the ±10 window
 const EVICT_CHECK_INTERVAL_MS = 15 * 1000; // Check every 15 seconds
 
 export interface PdfControlState {
