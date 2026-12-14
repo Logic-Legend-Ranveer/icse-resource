@@ -225,7 +225,7 @@ function mergeLineRects(rects: NormalizedRect[]): NormalizedRect[] {
   return merged;
 }
 
-/** Extract total byte size from HTTP 206 Content-Range header (e.g. "bytes 0-262143/99509862") */
+/** Extract total byte size from HTTP 206 Content-Range header (e.g. "bytes 0-262143/148268646") */
 function parseTotalBytesFromContentRange(contentRange: string | null): number {
   if (!contentRange) return 0;
   const match = /\/(\d+)\s*$/i.exec(contentRange.trim());
@@ -234,8 +234,8 @@ function parseTotalBytesFromContentRange(contentRange: string | null): number {
 
 /**
  * Inspect the first 1,024 bytes of a qpdf-linearized PDF:
- * 1. Locate the exact byte offset of the first-page XRef stream/table right after `1 0 obj ... endobj`
- *    (required because qpdf writes `startxref 0` at EOF on linearized PDFs).
+ * 1. Locate the exact byte offset of the first-page `xref` table or XRef stream immediately
+ *    following `1 0 obj ... endobj` (with `/T` main-XRef offset fallback).
  * 2. Neutralize `/Linearized` -> `/Linearize0` (same 11 bytes, zero offset shift) so PDF.js skips
  *    the HintStream parser and loads directly from the first-page XRef + `/Prev` main XRef.
  */
@@ -254,10 +254,16 @@ function prepareLinearizedHeader(bytes: Uint8Array<ArrayBuffer>): {
   const endObjIndex = headerStr.indexOf("endobj", linIndex);
   if (endObjIndex !== -1) {
     const afterEndObj = headerStr.slice(endObjIndex + 6);
-    const nextObjMatch = /\s*(\d+\s+\d+\s+obj\b)/.exec(afterEndObj);
-    if (nextObjMatch) {
-      const leadingWsLen = nextObjMatch[0].length - nextObjMatch[1].length;
+    const nextXRefMatch = /^\s*(xref\b|\d+\s+\d+\s+obj\b)/.exec(afterEndObj);
+    if (nextXRefMatch) {
+      const leadingWsLen = nextXRefMatch[0].length - nextXRefMatch[1].length;
       firstPageXRefOffset = endObjIndex + 6 + leadingWsLen;
+    } else {
+      const linDict = headerStr.slice(linIndex, endObjIndex);
+      const tMatch = /\/T\s+(\d+)/.exec(linDict);
+      if (tMatch) {
+        firstPageXRefOffset = Number(tMatch[1]);
+      }
     }
   }
 
@@ -291,12 +297,13 @@ function patchLinearizedTailStartXref(
   // `"startxref "` (10) + digits + `"%%EOF"` (5)
   const replacement = `startxref ${firstPageXRefOffset}%%EOF`;
 
-  // If 1 extra byte is needed (e.g. 17-byte tail without trailing newline), absorb a duplicate newline before startxref
-  if (
-    replacement.length === availableLen + 1 &&
-    patchStart >= 2 &&
-    (tailBytes[patchStart - 1] === 10 || tailBytes[patchStart - 1] === 13) &&
-    (tailBytes[patchStart - 2] === 10 || tailBytes[patchStart - 2] === 13)
+  // Absorb preceding whitespace (e.g. `\r\n` after `>>`, which is a PDF delimiter) if extra bytes are needed
+  while (
+    replacement.length > availableLen &&
+    patchStart >= 1 &&
+    (tailBytes[patchStart - 1] === 10 ||
+      tailBytes[patchStart - 1] === 13 ||
+      tailBytes[patchStart - 1] === 32)
   ) {
     patchStart -= 1;
     availableLen += 1;
