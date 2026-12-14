@@ -239,8 +239,8 @@ function parseTotalBytesFromContentRange(contentRange: string | null): number {
  * 2. Neutralize `/Linearized` -> `/Linearize0` (same 11 bytes, zero offset shift) so PDF.js skips
  *    the HintStream parser and loads directly from the first-page XRef + `/Prev` main XRef.
  */
-function prepareLinearizedHeader(bytes: Uint8Array): {
-  bytes: Uint8Array;
+function prepareLinearizedHeader(bytes: Uint8Array<ArrayBuffer>): {
+  bytes: Uint8Array<ArrayBuffer>;
   firstPageXRefOffset: number | null;
 } {
   const limit = Math.min(bytes.byteLength, 1024);
@@ -271,9 +271,9 @@ function prepareLinearizedHeader(bytes: Uint8Array): {
  * to point to `firstPageXRefOffset`, preventing PDF.js from entering full-file `XRef.indexObjects()` recovery.
  */
 function patchLinearizedTailStartXref(
-  tailBytes: Uint8Array,
+  tailBytes: Uint8Array<ArrayBuffer>,
   firstPageXRefOffset: number | null
-): Uint8Array {
+): Uint8Array<ArrayBuffer> {
   if (!firstPageXRefOffset || firstPageXRefOffset <= 0) return tailBytes;
 
   const scanLen = Math.min(tailBytes.byteLength, 256);
