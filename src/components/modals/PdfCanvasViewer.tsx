@@ -15,7 +15,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 const PDFJS_CDN_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}`;
 const MAX_CANVAS_AREA = 16_000_000; // ~16 MP safe limit across desktop & mobile browsers
-const RANGE_BLOCK_SIZE = 131_072; // 128 KB aligned HTTP 206 byte-range blocks (fast random-access seeks)
+const RANGE_BLOCK_SIZE = 262_144; // 256 KB aligned HTTP 206 byte-range blocks
 const MAX_CONCURRENT_RANGE_FETCHES = 6; // Parallel HTTP/3 range fetches
 const WINDOW_RADIUS = 5; // Render 5 pages backward and 5 pages forward
 const EVICT_AFTER_MS = 2 * 60 * 1000; // 2 minutes outside the ±5 window
@@ -225,11 +225,36 @@ function mergeLineRects(rects: NormalizedRect[]): NormalizedRect[] {
   return merged;
 }
 
-/** Extract total byte size from HTTP 206 Content-Range header (e.g. "bytes 0-131071/38587596") */
+/** Extract total byte size from HTTP 206 Content-Range header (e.g. "bytes 0-262143/99509862") */
 function parseTotalBytesFromContentRange(contentRange: string | null): number {
   if (!contentRange) return 0;
   const match = /\/(\d+)\s*$/i.exec(contentRange.trim());
   return match ? Number(match[1]) : 0;
+}
+
+/**
+ * Neutralize "/Linearized" (11 bytes -> "/Linearize0", 11 bytes, zero offset shift) in the
+ * first 1,024 bytes so PDF.js skips the linearized HintStream parser (which triggers a
+ * full-file XRef.indexObjects() scan on qpdf-linearized PDFs) and instead reads the clean
+ * Main XRef table at EOF + Page 1 objects already placed at the front of the file.
+ */
+function bypassLinearizedHintScan(bytes: Uint8Array): Uint8Array {
+  const limit = Math.min(bytes.byteLength, 1024);
+  const target = [47, 76, 105, 110, 101, 97, 114, 105, 122, 101, 100]; // "/Linearized"
+  for (let i = 0; i <= limit - target.length; i++) {
+    let match = true;
+    for (let j = 0; j < target.length; j++) {
+      if (bytes[i + j] !== target[j]) {
+        match = false;
+        break;
+      }
+    }
+    if (match) {
+      bytes[i + 10] = 48; // 'd' -> '0' ("/Linearize0")
+      break;
+    }
+  }
+  return bytes;
 }
 
 export default function PdfCanvasViewer({
@@ -328,7 +353,7 @@ export default function PdfCanvasViewer({
     });
   };
 
-  // 1. On-demand HTTP 206 loader with 128 KB aligned block coalescing & bounded concurrency queue
+  // 1. On-demand HTTP 206 loader with 256 KB aligned block coalescing & bounded concurrency queue
   useEffect(() => {
     let cancelled = false;
     const abortController = new AbortController();
@@ -356,7 +381,7 @@ export default function PdfCanvasViewer({
 
     (async () => {
       try {
-        // Fetch initial 128 KB 206 slice (bytes=0-131071)
+        // Fetch initial 256 KB 206 slice (bytes=0-262143)
         const probeRes = await fetch(url, {
           headers: { Range: `bytes=0-${RANGE_BLOCK_SIZE - 1}` },
           signal: abortController.signal,
@@ -376,20 +401,21 @@ export default function PdfCanvasViewer({
           const initialBuffer = await probeRes.arrayBuffer();
           if (cancelled) return;
 
-          const initialBytes = new Uint8Array(initialBuffer);
+          const initialBytes = bypassLinearizedHintScan(
+            new Uint8Array(initialBuffer)
+          );
           let loadedBytes = initialBytes.byteLength;
           const totalMb = (totalBytes / (1024 * 1024)).toFixed(1);
           setLoadProgress(
             `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
           );
 
-          // Track fetched, in-flight, and queued 128 KB aligned blocks
+          // Track fetched, in-flight, and queued 256 KB aligned blocks
           const fetchedBlocks = new Set<number>([0]);
           const inFlightBlocks = new Map<number, Promise<void>>();
           const queuedBlocks: number[] = [];
           const queuedSet = new Set<number>();
           let activeFetches = 0;
-          let fullScanLogged = false;
 
           const rangeTransport = new pdfjsLib.PDFDataRangeTransport(
             totalBytes,
@@ -478,13 +504,6 @@ export default function PdfCanvasViewer({
                 queuedBlocks.push(b);
                 queuedSet.add(b);
               }
-            }
-
-            if (queuedBlocks.length > 40 && !fullScanLogged) {
-              fullScanLogged = true;
-              console.warn(
-                `[PdfCanvasViewer] "${fileName}" queued ${queuedBlocks.length} blocks (large XRef scan).`
-              );
             }
 
             pumpQueue();
