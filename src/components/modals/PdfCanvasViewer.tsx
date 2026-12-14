@@ -232,93 +232,6 @@ function parseTotalBytesFromContentRange(contentRange: string | null): number {
   return match ? Number(match[1]) : 0;
 }
 
-/**
- * Inspect the first 1,024 bytes of a qpdf-linearized PDF:
- * 1. Locate the exact byte offset of the first-page `xref` table or XRef stream immediately
- *    following `1 0 obj ... endobj` (with `/T` main-XRef offset fallback).
- * 2. Neutralize `/Linearized` -> `/Linearize0` (same 11 bytes, zero offset shift) so PDF.js skips
- *    the HintStream parser and loads directly from the first-page XRef + `/Prev` main XRef.
- */
-function prepareLinearizedHeader(bytes: Uint8Array<ArrayBuffer>): {
-  bytes: Uint8Array<ArrayBuffer>;
-  firstPageXRefOffset: number | null;
-} {
-  const limit = Math.min(bytes.byteLength, 1024);
-  const headerStr = new TextDecoder("latin1").decode(bytes.subarray(0, limit));
-  const linIndex = headerStr.indexOf("/Linearized");
-  if (linIndex === -1) {
-    return { bytes, firstPageXRefOffset: null };
-  }
-
-  let firstPageXRefOffset: number | null = null;
-  const endObjIndex = headerStr.indexOf("endobj", linIndex);
-  if (endObjIndex !== -1) {
-    const afterEndObj = headerStr.slice(endObjIndex + 6);
-    const nextXRefMatch = /^\s*(xref\b|\d+\s+\d+\s+obj\b)/.exec(afterEndObj);
-    if (nextXRefMatch) {
-      const leadingWsLen = nextXRefMatch[0].length - nextXRefMatch[1].length;
-      firstPageXRefOffset = endObjIndex + 6 + leadingWsLen;
-    } else {
-      const linDict = headerStr.slice(linIndex, endObjIndex);
-      const tMatch = /\/T\s+(\d+)/.exec(linDict);
-      if (tMatch) {
-        firstPageXRefOffset = Number(tMatch[1]);
-      }
-    }
-  }
-
-  // Replace "/Linearized" (11 bytes) with "/Linearize0" (11 bytes)
-  bytes[linIndex + 10] = 48; // 'd' -> '0'
-  return { bytes, firstPageXRefOffset };
-}
-
-/**
- * Patch qpdf's `startxref 0 %%EOF` at the end of a linearized PDF in-place (preserving exact byteLength)
- * to point to `firstPageXRefOffset`, preventing PDF.js from entering full-file `XRef.indexObjects()` recovery.
- */
-function patchLinearizedTailStartXref(
-  tailBytes: Uint8Array<ArrayBuffer>,
-  firstPageXRefOffset: number | null
-): Uint8Array<ArrayBuffer> {
-  if (!firstPageXRefOffset || firstPageXRefOffset <= 0) return tailBytes;
-
-  const scanLen = Math.min(tailBytes.byteLength, 256);
-  const startOffset = tailBytes.byteLength - scanLen;
-  const tailStr = new TextDecoder("latin1").decode(
-    tailBytes.subarray(startOffset)
-  );
-
-  const match = /startxref\s+0\s*%%EOF\s*$/.exec(tailStr);
-  if (!match) return tailBytes;
-
-  let patchStart = startOffset + match.index;
-  let availableLen = tailBytes.byteLength - patchStart;
-
-  // `"startxref "` (10) + digits + `"%%EOF"` (5)
-  const replacement = `startxref ${firstPageXRefOffset}%%EOF`;
-
-  // Absorb preceding whitespace (e.g. `\r\n` after `>>`, which is a PDF delimiter) if extra bytes are needed
-  while (
-    replacement.length > availableLen &&
-    patchStart >= 1 &&
-    (tailBytes[patchStart - 1] === 10 ||
-      tailBytes[patchStart - 1] === 13 ||
-      tailBytes[patchStart - 1] === 32)
-  ) {
-    patchStart -= 1;
-    availableLen += 1;
-  }
-
-  if (replacement.length <= availableLen) {
-    const padded = replacement.padEnd(availableLen, "\n");
-    for (let i = 0; i < availableLen; i++) {
-      tailBytes[patchStart + i] = padded.charCodeAt(i);
-    }
-  }
-
-  return tailBytes;
-}
-
 export default function PdfCanvasViewer({
   url,
   fileName,
@@ -415,7 +328,7 @@ export default function PdfCanvasViewer({
     });
   };
 
-  // 1. On-demand HTTP 206 loader with 256 KB aligned block coalescing & bounded concurrency queue
+  // 1. On-demand HTTP 206 loader with 256 KB aligned block cache & exact-slice range delivery
   useEffect(() => {
     let cancelled = false;
     const abortController = new AbortController();
@@ -463,28 +376,23 @@ export default function PdfCanvasViewer({
           const initialBuffer = await probeRes.arrayBuffer();
           if (cancelled) return;
 
-          const { bytes: initialBytes, firstPageXRefOffset } =
-            prepareLinearizedHeader(new Uint8Array(initialBuffer));
-
-          // If the entire file fit into the initial 256 KB slice, also patch its tail if linearized
-          if (initialBytes.byteLength === totalBytes && firstPageXRefOffset) {
-            patchLinearizedTailStartXref(initialBytes, firstPageXRefOffset);
-          }
-
+          const initialBytes = new Uint8Array(initialBuffer);
           let loadedBytes = initialBytes.byteLength;
           const totalMb = (totalBytes / (1024 * 1024)).toFixed(1);
           setLoadProgress(
             `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
           );
 
-          // Track fetched, in-flight, and queued 256 KB aligned blocks
-          const fetchedBlocks = new Set<number>([0]);
-          const inFlightBlocks = new Map<number, Promise<void>>();
-          const queuedBlocks: number[] = [];
-          const queuedSet = new Set<number>();
+          // Cache of 256 KB aligned blocks so Worker edge caching stays 100% aligned
+          const blockCache = new Map<number, Uint8Array>([[0, initialBytes]]);
+          const inFlightBlocks = new Map<number, Promise<Uint8Array>>();
+          const queuedBlocks: {
+            blockIndex: number;
+            resolve: (data: Uint8Array) => void;
+            reject: (err: unknown) => void;
+          }[] = [];
           let activeFetches = 0;
 
-          // progressiveDone = true enforces pure on-demand range requests without progressive full-file streaming
           const rangeTransport = new pdfjsLib.PDFDataRangeTransport(
             totalBytes,
             initialBytes,
@@ -497,20 +405,27 @@ export default function PdfCanvasViewer({
               activeFetches < MAX_CONCURRENT_RANGE_FETCHES &&
               queuedBlocks.length > 0
             ) {
-              const blockIndex = queuedBlocks.shift()!;
-              queuedSet.delete(blockIndex);
+              const item = queuedBlocks.shift()!;
+              const { blockIndex, resolve, reject } = item;
 
-              if (fetchedBlocks.has(blockIndex)) continue;
+              const cached = blockCache.get(blockIndex);
+              if (cached) {
+                resolve(cached);
+                continue;
+              }
 
               const blockStart = blockIndex * RANGE_BLOCK_SIZE;
-              if (blockStart >= totalBytes) continue;
+              if (blockStart >= totalBytes) {
+                resolve(new Uint8Array(0));
+                continue;
+              }
               const blockEnd = Math.min(
                 totalBytes - 1,
                 blockStart + RANGE_BLOCK_SIZE - 1
               );
 
               activeFetches++;
-              const promise = (async () => {
+              (async () => {
                 try {
                   const chunkRes = await fetch(url, {
                     headers: { Range: `bytes=${blockStart}-${blockEnd}` },
@@ -527,64 +442,96 @@ export default function PdfCanvasViewer({
                   const chunkBuffer = await chunkRes.arrayBuffer();
                   if (cancelled) return;
 
-                  let chunkBytes = new Uint8Array(chunkBuffer);
-                  if (
-                    firstPageXRefOffset &&
-                    blockStart + chunkBytes.byteLength === totalBytes
-                  ) {
-                    chunkBytes = patchLinearizedTailStartXref(
-                      chunkBytes,
-                      firstPageXRefOffset
-                    );
-                  }
-
-                  fetchedBlocks.add(blockIndex);
+                  const chunkBytes = new Uint8Array(chunkBuffer);
+                  blockCache.set(blockIndex, chunkBytes);
                   loadedBytes += chunkBytes.byteLength;
                   setLoadProgress(
                     `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
                   );
 
-                  rangeTransport.onDataRange(blockStart, chunkBytes);
+                  resolve(chunkBytes);
                 } catch (err: unknown) {
-                  if (
-                    !cancelled &&
-                    (err as { name?: string })?.name !== "AbortError"
-                  ) {
-                    setError(
-                      (err as { message?: string })?.message ||
-                        "Failed to stream PDF byte range."
-                    );
-                  }
+                  reject(err);
                 } finally {
                   activeFetches--;
                   inFlightBlocks.delete(blockIndex);
                   pumpQueue();
                 }
               })();
-
-              inFlightBlocks.set(blockIndex, promise);
             }
           };
 
+          const getBlock = (blockIndex: number): Promise<Uint8Array> => {
+            const cached = blockCache.get(blockIndex);
+            if (cached) return Promise.resolve(cached);
+
+            const existing = inFlightBlocks.get(blockIndex);
+            if (existing) return existing;
+
+            const promise = new Promise<Uint8Array>((resolve, reject) => {
+              queuedBlocks.push({ blockIndex, resolve, reject });
+              pumpQueue();
+            });
+            inFlightBlocks.set(blockIndex, promise);
+            return promise;
+          };
+
+          // PDF.js requires onDataRange(begin, slice) to match the exact `begin` passed here
           rangeTransport.requestDataRange = (begin: number, end: number) => {
             const clampedEnd = Math.min(end, totalBytes);
-            if (begin >= clampedEnd) return;
+            const length = clampedEnd - begin;
+            if (length <= 0) return;
 
             const startBlock = Math.floor(begin / RANGE_BLOCK_SIZE);
             const endBlock = Math.floor((clampedEnd - 1) / RANGE_BLOCK_SIZE);
+            const blockPromises: Promise<Uint8Array>[] = [];
 
             for (let b = startBlock; b <= endBlock; b++) {
-              if (
-                !fetchedBlocks.has(b) &&
-                !inFlightBlocks.has(b) &&
-                !queuedSet.has(b)
-              ) {
-                queuedBlocks.push(b);
-                queuedSet.add(b);
-              }
+              blockPromises.push(getBlock(b));
             }
 
-            pumpQueue();
+            Promise.all(blockPromises)
+              .then(() => {
+                if (cancelled) return;
+
+                const exactSlice = new Uint8Array(length);
+                let destOffset = 0;
+                let cursor = begin;
+
+                while (cursor < clampedEnd) {
+                  const bIdx = Math.floor(cursor / RANGE_BLOCK_SIZE);
+                  const blockStart = bIdx * RANGE_BLOCK_SIZE;
+                  const blockData = blockCache.get(bIdx)!;
+                  const offsetInBlock = cursor - blockStart;
+                  const bytesToCopy = Math.min(
+                    blockData.byteLength - offsetInBlock,
+                    clampedEnd - cursor
+                  );
+
+                  exactSlice.set(
+                    blockData.subarray(
+                      offsetInBlock,
+                      offsetInBlock + bytesToCopy
+                    ),
+                    destOffset
+                  );
+                  destOffset += bytesToCopy;
+                  cursor += bytesToCopy;
+                }
+
+                rangeTransport.onDataRange(begin, exactSlice);
+              })
+              .catch((err: unknown) => {
+                if (
+                  !cancelled &&
+                  (err as { name?: string })?.name !== "AbortError"
+                ) {
+                  setError(
+                    (err as { message?: string })?.message ||
+                      "Failed to stream PDF byte range."
+                  );
+                }
+              });
           };
 
           loadingTask = pdfjsLib.getDocument({
