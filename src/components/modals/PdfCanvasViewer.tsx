@@ -442,14 +442,14 @@ export default function PdfCanvasViewer({
 
         const doc = await loadingTask.promise;
         if (cancelled) {
-          void doc.destroy();
+          void loadingTask.destroy();
           return;
         }
 
         const firstPage = await doc.getPage(1);
         if (cancelled) {
           firstPage.cleanup();
-          void doc.destroy();
+          void loadingTask.destroy();
           return;
         }
 
