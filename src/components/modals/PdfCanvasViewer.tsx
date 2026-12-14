@@ -15,8 +15,8 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 const PDFJS_CDN_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}`;
 const MAX_CANVAS_AREA = 16_000_000; // ~16 MP safe limit across desktop & mobile browsers
-const RANGE_BLOCK_SIZE = 1_048_576; // 1 MB aligned HTTP 206 byte-range blocks
-const MAX_CONCURRENT_RANGE_FETCHES = 3; // Prevent 100+ simultaneous requests if a PDF triggers XRef recovery
+const RANGE_BLOCK_SIZE = 131_072; // 128 KB aligned HTTP 206 byte-range blocks (fast random-access seeks)
+const MAX_CONCURRENT_RANGE_FETCHES = 6; // Parallel HTTP/3 range fetches
 const WINDOW_RADIUS = 5; // Render 5 pages backward and 5 pages forward
 const EVICT_AFTER_MS = 2 * 60 * 1000; // 2 minutes outside the ±5 window
 const EVICT_CHECK_INTERVAL_MS = 15 * 1000; // Check every 15 seconds
@@ -225,7 +225,7 @@ function mergeLineRects(rects: NormalizedRect[]): NormalizedRect[] {
   return merged;
 }
 
-/** Extract total byte size from HTTP 206 Content-Range header (e.g. "bytes 0-1048575/79063186") */
+/** Extract total byte size from HTTP 206 Content-Range header (e.g. "bytes 0-131071/38587596") */
 function parseTotalBytesFromContentRange(contentRange: string | null): number {
   if (!contentRange) return 0;
   const match = /\/(\d+)\s*$/i.exec(contentRange.trim());
@@ -328,7 +328,7 @@ export default function PdfCanvasViewer({
     });
   };
 
-  // 1. On-demand HTTP 206 loader with 1 MB aligned block coalescing & bounded concurrency queue
+  // 1. On-demand HTTP 206 loader with 128 KB aligned block coalescing & bounded concurrency queue
   useEffect(() => {
     let cancelled = false;
     const abortController = new AbortController();
@@ -356,7 +356,7 @@ export default function PdfCanvasViewer({
 
     (async () => {
       try {
-        // Fetch initial 1 MB 206 slice (bytes=0-1048575)
+        // Fetch initial 128 KB 206 slice (bytes=0-131071)
         const probeRes = await fetch(url, {
           headers: { Range: `bytes=0-${RANGE_BLOCK_SIZE - 1}` },
           signal: abortController.signal,
@@ -383,7 +383,7 @@ export default function PdfCanvasViewer({
             `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
           );
 
-          // Track fetched, in-flight, and queued 1 MB aligned blocks
+          // Track fetched, in-flight, and queued 128 KB aligned blocks
           const fetchedBlocks = new Set<number>([0]);
           const inFlightBlocks = new Map<number, Promise<void>>();
           const queuedBlocks: number[] = [];
@@ -480,10 +480,10 @@ export default function PdfCanvasViewer({
               }
             }
 
-            if (queuedBlocks.length > 8 && !fullScanLogged) {
+            if (queuedBlocks.length > 40 && !fullScanLogged) {
               fullScanLogged = true;
               console.warn(
-                `[PdfCanvasViewer] "${fileName}" queued ${queuedBlocks.length} blocks (XRef scan or stale edge-cached range).`
+                `[PdfCanvasViewer] "${fileName}" queued ${queuedBlocks.length} blocks (large XRef scan).`
               );
             }
 
