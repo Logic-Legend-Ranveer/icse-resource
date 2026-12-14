@@ -233,28 +233,83 @@ function parseTotalBytesFromContentRange(contentRange: string | null): number {
 }
 
 /**
- * Neutralize "/Linearized" (11 bytes -> "/Linearize0", 11 bytes, zero offset shift) in the
- * first 1,024 bytes so PDF.js skips the linearized HintStream parser (which triggers a
- * full-file XRef.indexObjects() scan on qpdf-linearized PDFs) and instead reads the clean
- * Main XRef table at EOF + Page 1 objects already placed at the front of the file.
+ * Inspect the first 1,024 bytes of a qpdf-linearized PDF:
+ * 1. Locate the exact byte offset of the first-page XRef stream/table right after `1 0 obj ... endobj`
+ *    (required because qpdf writes `startxref 0` at EOF on linearized PDFs).
+ * 2. Neutralize `/Linearized` -> `/Linearize0` (same 11 bytes, zero offset shift) so PDF.js skips
+ *    the HintStream parser and loads directly from the first-page XRef + `/Prev` main XRef.
  */
-function bypassLinearizedHintScan(bytes: Uint8Array): Uint8Array {
+function prepareLinearizedHeader(bytes: Uint8Array): {
+  bytes: Uint8Array;
+  firstPageXRefOffset: number | null;
+} {
   const limit = Math.min(bytes.byteLength, 1024);
-  const target = [47, 76, 105, 110, 101, 97, 114, 105, 122, 101, 100]; // "/Linearized"
-  for (let i = 0; i <= limit - target.length; i++) {
-    let match = true;
-    for (let j = 0; j < target.length; j++) {
-      if (bytes[i + j] !== target[j]) {
-        match = false;
-        break;
-      }
-    }
-    if (match) {
-      bytes[i + 10] = 48; // 'd' -> '0' ("/Linearize0")
-      break;
+  const headerStr = new TextDecoder("latin1").decode(bytes.subarray(0, limit));
+  const linIndex = headerStr.indexOf("/Linearized");
+  if (linIndex === -1) {
+    return { bytes, firstPageXRefOffset: null };
+  }
+
+  let firstPageXRefOffset: number | null = null;
+  const endObjIndex = headerStr.indexOf("endobj", linIndex);
+  if (endObjIndex !== -1) {
+    const afterEndObj = headerStr.slice(endObjIndex + 6);
+    const nextObjMatch = /\s*(\d+\s+\d+\s+obj\b)/.exec(afterEndObj);
+    if (nextObjMatch) {
+      const leadingWsLen = nextObjMatch[0].length - nextObjMatch[1].length;
+      firstPageXRefOffset = endObjIndex + 6 + leadingWsLen;
     }
   }
-  return bytes;
+
+  // Replace "/Linearized" (11 bytes) with "/Linearize0" (11 bytes)
+  bytes[linIndex + 10] = 48; // 'd' -> '0'
+  return { bytes, firstPageXRefOffset };
+}
+
+/**
+ * Patch qpdf's `startxref 0 %%EOF` at the end of a linearized PDF in-place (preserving exact byteLength)
+ * to point to `firstPageXRefOffset`, preventing PDF.js from entering full-file `XRef.indexObjects()` recovery.
+ */
+function patchLinearizedTailStartXref(
+  tailBytes: Uint8Array,
+  firstPageXRefOffset: number | null
+): Uint8Array {
+  if (!firstPageXRefOffset || firstPageXRefOffset <= 0) return tailBytes;
+
+  const scanLen = Math.min(tailBytes.byteLength, 256);
+  const startOffset = tailBytes.byteLength - scanLen;
+  const tailStr = new TextDecoder("latin1").decode(
+    tailBytes.subarray(startOffset)
+  );
+
+  const match = /startxref\s+0\s*%%EOF\s*$/.exec(tailStr);
+  if (!match) return tailBytes;
+
+  let patchStart = startOffset + match.index;
+  let availableLen = tailBytes.byteLength - patchStart;
+
+  // `"startxref "` (10) + digits + `"%%EOF"` (5)
+  const replacement = `startxref ${firstPageXRefOffset}%%EOF`;
+
+  // If 1 extra byte is needed (e.g. 17-byte tail without trailing newline), absorb a duplicate newline before startxref
+  if (
+    replacement.length === availableLen + 1 &&
+    patchStart >= 2 &&
+    (tailBytes[patchStart - 1] === 10 || tailBytes[patchStart - 1] === 13) &&
+    (tailBytes[patchStart - 2] === 10 || tailBytes[patchStart - 2] === 13)
+  ) {
+    patchStart -= 1;
+    availableLen += 1;
+  }
+
+  if (replacement.length <= availableLen) {
+    const padded = replacement.padEnd(availableLen, "\n");
+    for (let i = 0; i < availableLen; i++) {
+      tailBytes[patchStart + i] = padded.charCodeAt(i);
+    }
+  }
+
+  return tailBytes;
 }
 
 export default function PdfCanvasViewer({
@@ -401,9 +456,14 @@ export default function PdfCanvasViewer({
           const initialBuffer = await probeRes.arrayBuffer();
           if (cancelled) return;
 
-          const initialBytes = bypassLinearizedHintScan(
-            new Uint8Array(initialBuffer)
-          );
+          const { bytes: initialBytes, firstPageXRefOffset } =
+            prepareLinearizedHeader(new Uint8Array(initialBuffer));
+
+          // If the entire file fit into the initial 256 KB slice, also patch its tail if linearized
+          if (initialBytes.byteLength === totalBytes && firstPageXRefOffset) {
+            patchLinearizedTailStartXref(initialBytes, firstPageXRefOffset);
+          }
+
           let loadedBytes = initialBytes.byteLength;
           const totalMb = (totalBytes / (1024 * 1024)).toFixed(1);
           setLoadProgress(
@@ -417,10 +477,11 @@ export default function PdfCanvasViewer({
           const queuedSet = new Set<number>();
           let activeFetches = 0;
 
+          // progressiveDone = true enforces pure on-demand range requests without progressive full-file streaming
           const rangeTransport = new pdfjsLib.PDFDataRangeTransport(
             totalBytes,
             initialBytes,
-            false
+            true
           );
 
           const pumpQueue = () => {
@@ -459,7 +520,17 @@ export default function PdfCanvasViewer({
                   const chunkBuffer = await chunkRes.arrayBuffer();
                   if (cancelled) return;
 
-                  const chunkBytes = new Uint8Array(chunkBuffer);
+                  let chunkBytes = new Uint8Array(chunkBuffer);
+                  if (
+                    firstPageXRefOffset &&
+                    blockStart + chunkBytes.byteLength === totalBytes
+                  ) {
+                    chunkBytes = patchLinearizedTailStartXref(
+                      chunkBytes,
+                      firstPageXRefOffset
+                    );
+                  }
+
                   fetchedBlocks.add(blockIndex);
                   loadedBytes += chunkBytes.byteLength;
                   setLoadProgress(
