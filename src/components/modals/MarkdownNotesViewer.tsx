@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Loader2 } from "lucide-react";
 
 const MARKDOWN_PROXY_BASE = "https://icse-file-proxy2.bybro.workers.dev/file";
+const MERMAID_CDN_URL =
+  "https://cdnjs.cloudflare.com/ajax/libs/mermaid/12.4.1/mermaid.min.js";
 
 export type MarkdownViewerStatus = "loading" | "ready" | "error";
 
@@ -22,7 +24,7 @@ function escapeHtml(value: string): string {
 
 /**
  * Protects LaTeX math blocks from Markdown emphasis/underscore parsing while
- * leaving fenced code blocks and inline code spans untouched.
+ * leaving fenced code blocks (including ```mermaid) and inline code untouched.
  */
 function prepareMarkdownForRender(raw: string): {
   markdown: string;
@@ -139,7 +141,10 @@ export default function MarkdownNotesViewer({
     if (markdownContent === null) return undefined;
 
     const prepared = prepareMarkdownForRender(markdownContent);
-    const safePayloadJson = JSON.stringify(prepared)
+    const safePayloadJson = JSON.stringify({
+      ...prepared,
+      mermaidCdnUrl: MERMAID_CDN_URL,
+    })
       .replace(/</g, "\\u003c")
       .replace(/>/g, "\\u003e")
       .replace(/\u2028/g, "\\u2028")
@@ -165,22 +170,26 @@ export default function MarkdownNotesViewer({
   }
 
   html {
+    width: 100%;
     background: #05070d !important;
     color: #f1f5f9;
   }
 
   body {
     box-sizing: border-box;
-    max-width: 980px;
+    width: 100%;
+    max-width: none;
     min-width: 200px;
-    margin: 0 auto;
-    padding: 24px;
+    margin: 0;
+    padding: clamp(12px, 2vw, 28px) clamp(14px, 3vw, 48px);
     background: #05070d !important;
     color: #f1f5f9 !important;
     font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   }
 
   .markdown-body {
+    width: 100%;
+    max-width: none;
     background: #05070d !important;
     color: #f1f5f9 !important;
     line-height: 1.65;
@@ -200,11 +209,31 @@ export default function MarkdownNotesViewer({
     color: #818cf8 !important;
   }
 
-  .markdown-body table {
-    display: block;
-    width: max-content;
-    max-width: 100%;
+  /* Dynamic full-width tables with clean horizontal scroll on narrow screens */
+  .table-wrap {
+    width: 100%;
     overflow-x: auto;
+    margin: 1em 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .markdown-body .table-wrap > table {
+    display: table;
+    width: 100%;
+    max-width: none !important;
+    margin: 0;
+    border-collapse: collapse;
+    table-layout: auto;
+  }
+
+  .markdown-body th,
+  .markdown-body td {
+    padding: 8px 12px;
+    vertical-align: top;
+  }
+
+  .markdown-body th {
+    white-space: nowrap;
   }
 
   table, th, td, hr {
@@ -289,6 +318,7 @@ export default function MarkdownNotesViewer({
     border: 1px solid #1e293b !important;
   }
 
+  /* Keep KaTeX symbols transparent */
   .katex svg,
   .katex-display svg,
   .katex * svg {
@@ -297,6 +327,51 @@ export default function MarkdownNotesViewer({
     padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
+  }
+
+  /* Mermaid dark-mode container & transparent SVG override */
+  .mermaid-diagram {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    margin: 1em 0;
+    padding: 16px;
+    background: #080c16;
+    border: 1px solid #161d30;
+    border-radius: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mermaid-diagram svg,
+  .mermaid svg {
+    background: transparent !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .mermaid-loading {
+    color: #94a3b8;
+    font-size: 0.875rem;
+  }
+
+  .mermaid-diagram.mermaid-error {
+    display: block;
+  }
+
+  .mermaid-error-note {
+    color: #fca5a5;
+    font-size: 0.825rem;
+    margin-bottom: 8px;
+  }
+
+  .mermaid-diagram.mermaid-error pre {
+    margin: 0;
   }
 
   .katex,
@@ -311,6 +386,10 @@ export default function MarkdownNotesViewer({
 
   @media (max-width: 600px) {
     body {
+      padding: 12px;
+    }
+
+    .mermaid-diagram {
       padding: 12px;
     }
   }
@@ -351,6 +430,47 @@ export default function MarkdownNotesViewer({
       main.style.whiteSpace = "pre-wrap";
       main.textContent = payload.markdown;
     }
+
+    // Wrap tables so they stretch dynamically across desktop & scroll on mobile
+    main.querySelectorAll("table").forEach(function (table) {
+      if (table.parentElement && table.parentElement.classList.contains("table-wrap")) {
+        return;
+      }
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+
+    // Collect fenced mermaid code blocks and raw <div class="mermaid"> nodes
+    const mermaidItems = [];
+    const mermaidClassRe = /\\b(?:language|lang)-mermaid\\b/i;
+
+    main.querySelectorAll("pre > code").forEach(function (codeBlock) {
+      if (!mermaidClassRe.test(codeBlock.className || "")) return;
+      const pre = codeBlock.parentElement;
+      if (!pre || !pre.parentNode) return;
+      const source = (codeBlock.textContent || "").trim();
+      const container = document.createElement("div");
+      container.className = "mermaid-diagram";
+      const loading = document.createElement("span");
+      loading.className = "mermaid-loading";
+      loading.textContent = "Loading diagram…";
+      container.appendChild(loading);
+      pre.parentNode.replaceChild(container, pre);
+      mermaidItems.push({ container: container, source: source });
+    });
+
+    main.querySelectorAll(".mermaid").forEach(function (el) {
+      const source = (el.textContent || "").trim();
+      el.classList.add("mermaid-diagram");
+      el.innerHTML = "";
+      const loading = document.createElement("span");
+      loading.className = "mermaid-loading";
+      loading.textContent = "Loading diagram…";
+      el.appendChild(loading);
+      mermaidItems.push({ container: el, source: source });
+    });
 
     // Restore protected LaTeX math directly into text nodes
     if (payload.mathItems.length > 0) {
@@ -395,9 +515,10 @@ export default function MarkdownNotesViewer({
       }
     });
 
-    // Syntax highlight fenced code blocks
+    // Syntax highlight remaining fenced code blocks (Mermaid blocks are already replaced)
     if (window.hljs) {
       main.querySelectorAll("pre code").forEach(function (block) {
+        if (mermaidClassRe.test(block.className || "")) return;
         window.hljs.highlightElement(block);
       });
     }
@@ -413,6 +534,89 @@ export default function MarkdownNotesViewer({
         ],
         throwOnError: false
       });
+    }
+
+    // Lazy-load Mermaid only when at least one Mermaid diagram is present
+    function showMermaidFallback(container, source, message) {
+      container.classList.add("mermaid-error");
+      container.innerHTML = "";
+      const note = document.createElement("div");
+      note.className = "mermaid-error-note";
+      note.textContent = message;
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      code.textContent = source;
+      pre.appendChild(code);
+      container.appendChild(note);
+      container.appendChild(pre);
+    }
+
+    if (mermaidItems.length > 0) {
+      const script = document.createElement("script");
+      script.src = payload.mermaidCdnUrl;
+      script.async = true;
+
+      script.onload = async function () {
+        if (!window.mermaid) {
+          mermaidItems.forEach(function (item) {
+            showMermaidFallback(
+              item.container,
+              item.source,
+              "Mermaid library failed to initialize."
+            );
+          });
+          return;
+        }
+
+        window.mermaid.initialize({
+          startOnLoad: false,
+          theme: "dark",
+          securityLevel: "strict",
+          flowchart: { useMaxWidth: true, htmlLabels: true },
+          themeVariables: {
+            darkMode: true,
+            background: "#080c16",
+            primaryColor: "#131c31",
+            primaryTextColor: "#f1f5f9",
+            primaryBorderColor: "#6366f1",
+            lineColor: "#818cf8",
+            secondaryColor: "#0f172a",
+            tertiaryColor: "#1e293b"
+          }
+        });
+
+        for (let i = 0; i < mermaidItems.length; i++) {
+          const item = mermaidItems[i];
+          const renderId = "md-mermaid-" + i + "-" + Date.now();
+          try {
+            const result = await window.mermaid.render(renderId, item.source);
+            item.container.innerHTML = result.svg;
+            if (typeof result.bindFunctions === "function") {
+              result.bindFunctions(item.container);
+            }
+          } catch (err) {
+            const orphan = document.getElementById("d" + renderId);
+            if (orphan) orphan.remove();
+            showMermaidFallback(
+              item.container,
+              item.source,
+              "Mermaid diagram error: " + (err && err.message ? err.message : String(err))
+            );
+          }
+        }
+      };
+
+      script.onerror = function () {
+        mermaidItems.forEach(function (item) {
+          showMermaidFallback(
+            item.container,
+            item.source,
+            "Could not load Mermaid renderer from CDN."
+          );
+        });
+      };
+
+      document.body.appendChild(script);
     }
   })();
   </script>
