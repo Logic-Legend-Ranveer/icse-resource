@@ -153,11 +153,11 @@ export default function MarkdownNotesViewer({
   <title>${escapeHtml(fileName)}</title>
 
   <link rel="stylesheet"
-    href="[https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown-light.min.css](https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown-light.min.css)">
+    href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown-light.min.css">
   <link rel="stylesheet"
-    href="[https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/github-dark.min.css](https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/github-dark.min.css)">
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/github-dark.min.css">
   <link rel="stylesheet"
-    href="[https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css](https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css)">
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
 
   <style>
   :root {
@@ -319,11 +319,11 @@ export default function MarkdownNotesViewer({
 <body>
   <main id="md-content" class="markdown-body"></main>
 
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/marked/18.4.2/lib/marked.umd.min.js](https://cdnjs.cloudflare.com/ajax/libs/marked/18.4.2/lib/marked.umd.min.js)"></script>
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.1/purify.min.js](https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.1/purify.min.js)"></script>
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js](https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js)"></script>
-  <script src="[https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js](https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js)"></script>
-  <script src="[https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js](https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js)"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.4.2/lib/marked.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.1/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
 
   <script>
   (function () {
