@@ -200,6 +200,13 @@ export default function MarkdownNotesViewer({
     color: #818cf8 !important;
   }
 
+  .markdown-body table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
   table, th, td, hr {
     border-color: #131826 !important;
   }
@@ -323,14 +330,25 @@ export default function MarkdownNotesViewer({
     const payload = ${safePayloadJson};
     const main = document.getElementById("md-content");
 
-    if (window.marked && window.DOMPurify) {
-      const rendered = window.marked.parse(payload.markdown, {
-        gfm: true,
-        breaks: false,
-        async: false
-      });
-      main.innerHTML = window.DOMPurify.sanitize(rendered);
+    if (window.marked && typeof window.marked.parse === "function" && window.DOMPurify) {
+      try {
+        const rendered = window.marked.parse(payload.markdown, {
+          gfm: true,
+          breaks: false,
+          async: false
+        });
+        main.innerHTML = window.DOMPurify.sanitize(rendered);
+      } catch (err) {
+        console.error("Markdown render failed:", err);
+        main.style.whiteSpace = "pre-wrap";
+        main.textContent = payload.markdown;
+      }
     } else {
+      console.warn("Markdown libraries failed to load:", {
+        marked: Boolean(window.marked),
+        DOMPurify: Boolean(window.DOMPurify)
+      });
+      main.style.whiteSpace = "pre-wrap";
       main.textContent = payload.markdown;
     }
 
