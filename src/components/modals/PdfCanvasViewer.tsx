@@ -15,9 +15,11 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 const PDFJS_CDN_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}`;
 const MAX_CANVAS_AREA = 16_000_000; // ~16 MP safe limit across desktop & mobile browsers
-const RANGE_CHUNK_SIZE = 1048576; // 1 MB 206 byte-range chunks
-const WINDOW_RADIUS = 5; // Render 5 pages backward and 5 pages forward
-const EVICT_AFTER_MS = 2 * 60 * 1000; // 2 minutes outside the ±5 window
+const INITIAL_PROBE_BYTES = 65_536; // 64 KB initial 206 probe for header + Content-Range size
+const RANGE_CHUNK_SIZE = 524_288; // 512 KB chunk size hint for PDF.js
+const MAX_CONCURRENT_RANGE_FETCHES = 6; // Cap parallel 206 requests over HTTP/2 & HTTP/3
+const WINDOW_RADIUS = 10; // Render 10 pages backward and 10 pages forward
+const EVICT_AFTER_MS = 2 * 60 * 1000; // 2 minutes outside the ±10 window
 const EVICT_CHECK_INTERVAL_MS = 15 * 1000; // Check every 15 seconds
 
 export interface PdfControlState {
@@ -139,65 +141,11 @@ function getCaretPoint(
   return null;
 }
 
-/** Convert a rect from current totalRotation (0/90/180/270) into canonical 0° normalized coordinates */
-function toCanonicalRect(
-  rx: number,
-  ry: number,
-  rw: number,
-  rh: number,
-  totalRotation: number
-): NormalizedRect {
-  const rot = ((totalRotation % 360) + 360) % 360;
-  if (rot === 90) {
-    return { x: ry, y: 1 - rx - rw, w: rh, h: rw };
-  }
-  if (rot === 180) {
-    return { x: 1 - rx - rw, y: 1 - ry - rh, w: rw, h: rh };
-  }
-  if (rot === 270) {
-    return { x: 1 - ry - rh, y: rx, w: rh, h: rw };
-  }
-  return { x: rx, y: ry, w: rw, h: rh };
-}
-
-/** Convert canonical 0° normalized coordinates into current totalRotation (0/90/180/270) */
-function fromCanonicalRect(
-  rect: NormalizedRect,
-  totalRotation: number
-): NormalizedRect {
-  const rot = ((totalRotation % 360) + 360) % 360;
-  if (rot === 90) {
-    return {
-      x: 1 - rect.y - rect.h,
-      y: rect.x,
-      w: rect.h,
-      h: rect.w,
-    };
-  }
-  if (rot === 180) {
-    return {
-      x: 1 - rect.x - rect.w,
-      y: 1 - rect.y - rect.h,
-      w: rect.w,
-      h: rect.h,
-    };
-  }
-  if (rot === 270) {
-    return {
-      x: rect.y,
-      y: 1 - rect.x - rect.w,
-      w: rect.h,
-      h: rect.w,
-    };
-  }
-  return rect;
-}
-
-/** Merge overlapping/adjacent highlight rectangles on the same line to avoid dark seams */
+/** Merge adjacent client rects on the same line into clean highlight strips */
 function mergeLineRects(rects: NormalizedRect[]): NormalizedRect[] {
   if (rects.length <= 1) return rects;
   const sorted = [...rects].sort((a, b) =>
-    Math.abs(a.y - b.y) < 0.008 ? a.x - b.x : a.y - b.y
+    Math.abs(a.y - b.y) < 0.005 ? a.x - b.x : a.y - b.y
   );
 
   const merged: NormalizedRect[] = [sorted[0]];
@@ -222,6 +170,13 @@ function mergeLineRects(rects: NormalizedRect[]): NormalizedRect[] {
     }
   }
   return merged;
+}
+
+/** Extract total byte size from HTTP 206 Content-Range header (e.g. "bytes 0-65535/148291584") */
+function parseTotalBytesFromContentRange(contentRange: string | null): number {
+  if (!contentRange) return 0;
+  const match = /\/(\d+)\s*$/i.exec(contentRange.trim());
+  return match ? Number(match[1]) : 0;
 }
 
 export default function PdfCanvasViewer({
@@ -320,9 +275,11 @@ export default function PdfCanvasViewer({
     });
   };
 
-  // 1. Load linearized PDF via native PDF.js Range loader (honors Linearized hint tables & 206 ranges)
+  // 1. Strict HTTP 206 Partial Content loader with exact byte-range delivery
   useEffect(() => {
     let cancelled = false;
+    const abortController = new AbortController();
+    let loadingTask: pdfjsLib.PDFDocumentLoadingTask | null = null;
 
     setLoading(true);
     setLoadProgress("");
@@ -344,44 +301,155 @@ export default function PdfCanvasViewer({
     pendingAnchorRef.current = null;
     emptySpaceDragRef.current = null;
 
-    const loadingTask = pdfjsLib.getDocument({
-      url,
-      withCredentials: false,
-      disableStream: true,
-      disableRange: false,
-      disableAutoFetch: true,
-      rangeChunkSize: RANGE_CHUNK_SIZE,
-      wasmUrl: `${PDFJS_CDN_BASE}/wasm/`,
-      cMapUrl: `${PDFJS_CDN_BASE}/cmaps/`,
-      cMapPacked: true,
-      standardFontDataUrl: `${PDFJS_CDN_BASE}/standard_fonts/`,
-      maxImageSize: -1,
-    });
+    (async () => {
+      try {
+        const probeEnd = INITIAL_PROBE_BYTES - 1;
+        const probeRes = await fetch(url, {
+          method: "GET",
+          headers: { Range: `bytes=0-${probeEnd}` },
+          signal: abortController.signal,
+        });
 
-    loadingTask.onProgress = ({
-      loaded,
-      total,
-    }: {
-      loaded: number;
-      total: number;
-    }) => {
-      if (cancelled) return;
-      const loadedMb = (loaded / (1024 * 1024)).toFixed(1);
-      if (total > 0) {
-        const totalMb = (total / (1024 * 1024)).toFixed(1);
-        setLoadProgress(`${loadedMb} MB / ${totalMb} MB`);
-      } else {
-        setLoadProgress(`${loadedMb} MB loaded`);
-      }
-    };
-
-    loadingTask.promise
-      .then(async (doc) => {
         if (cancelled) return;
+
+        if (!probeRes.ok && probeRes.status !== 206) {
+          throw new Error(`Failed to load PDF (HTTP ${probeRes.status}).`);
+        }
+
+        const totalBytes = parseTotalBytesFromContentRange(
+          probeRes.headers.get("Content-Range")
+        );
+
+        // Fallback only if upstream explicitly refused 206 and returned the full 200 stream
+        if (probeRes.status !== 206 || totalBytes <= 0) {
+          const fullBuf = await probeRes.arrayBuffer();
+          if (cancelled) return;
+
+          loadingTask = pdfjsLib.getDocument({
+            data: new Uint8Array(fullBuf),
+            wasmUrl: `${PDFJS_CDN_BASE}/wasm/`,
+            cMapUrl: `${PDFJS_CDN_BASE}/cmaps/`,
+            cMapPacked: true,
+            standardFontDataUrl: `${PDFJS_CDN_BASE}/standard_fonts/`,
+            maxImageSize: -1,
+          });
+        } else {
+          const initialBuf = await probeRes.arrayBuffer();
+          if (cancelled) return;
+
+          let loadedBytes = initialBuf.byteLength;
+          const totalMb = (totalBytes / (1024 * 1024)).toFixed(1);
+          setLoadProgress(
+            `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
+          );
+
+          // `progressiveDone = false` stops PDF.js from calling requestAllChunks() on linearized PDFs
+          const rangeTransport = new pdfjsLib.PDFDataRangeTransport(
+            totalBytes,
+            new Uint8Array(initialBuf),
+            false
+          );
+
+          type RangeJob = { begin: number; end: number };
+          const queue: RangeJob[] = [];
+          const inFlightKeys = new Set<string>();
+          let activeFetches = 0;
+
+          const pumpQueue = () => {
+            while (
+              !cancelled &&
+              activeFetches < MAX_CONCURRENT_RANGE_FETCHES &&
+              queue.length > 0
+            ) {
+              const job = queue.shift()!;
+              const key = `${job.begin}-${job.end}`;
+              activeFetches++;
+
+              const safeEnd = Math.min(job.end, totalBytes);
+              fetch(url, {
+                method: "GET",
+                headers: { Range: `bytes=${job.begin}-${safeEnd - 1}` },
+                signal: abortController.signal,
+              })
+                .then(async (res) => {
+                  if (cancelled) {
+                    res.body?.cancel().catch(() => {});
+                    return;
+                  }
+                  if (res.status !== 206) {
+                    res.body?.cancel().catch(() => {});
+                    throw new Error(
+                      `Expected HTTP 206 Partial Content, got ${res.status}`
+                    );
+                  }
+                  const buf = await res.arrayBuffer();
+                  if (cancelled) return;
+
+                  loadedBytes = Math.min(
+                    totalBytes,
+                    loadedBytes + buf.byteLength
+                  );
+                  setLoadProgress(
+                    `${(loadedBytes / (1024 * 1024)).toFixed(1)} MB / ${totalMb} MB`
+                  );
+
+                  // Deliver exact [begin, end) bytes untouched to PDF.js
+                  rangeTransport.onDataRange(job.begin, new Uint8Array(buf));
+                })
+                .catch((err: unknown) => {
+                  if (
+                    cancelled ||
+                    (err as { name?: string })?.name === "AbortError"
+                  ) {
+                    return;
+                  }
+                  setError(
+                    (err as { message?: string })?.message ||
+                      "Failed to stream PDF byte range."
+                  );
+                  setLoading(false);
+                })
+                .finally(() => {
+                  activeFetches--;
+                  inFlightKeys.delete(key);
+                  pumpQueue();
+                });
+            }
+          };
+
+          rangeTransport.requestDataRange = (begin: number, end: number) => {
+            if (cancelled || begin >= end || begin >= totalBytes) return;
+            const key = `${begin}-${end}`;
+            if (inFlightKeys.has(key)) return;
+            inFlightKeys.add(key);
+            queue.push({ begin, end });
+            pumpQueue();
+          };
+
+          loadingTask = pdfjsLib.getDocument({
+            range: rangeTransport,
+            disableStream: true,
+            disableRange: false,
+            disableAutoFetch: true,
+            rangeChunkSize: RANGE_CHUNK_SIZE,
+            wasmUrl: `${PDFJS_CDN_BASE}/wasm/`,
+            cMapUrl: `${PDFJS_CDN_BASE}/cmaps/`,
+            cMapPacked: true,
+            standardFontDataUrl: `${PDFJS_CDN_BASE}/standard_fonts/`,
+            maxImageSize: -1,
+          });
+        }
+
+        const doc = await loadingTask.promise;
+        if (cancelled) {
+          void loadingTask.destroy();
+          return;
+        }
 
         const firstPage = await doc.getPage(1);
         if (cancelled) {
           firstPage.cleanup();
+          void loadingTask.destroy();
           return;
         }
 
@@ -399,419 +467,90 @@ export default function PdfCanvasViewer({
         setPdfDoc(doc);
         setNumPages(doc.numPages);
         setLoading(false);
-      })
-      .catch((err: unknown) => {
-        if (cancelled) return;
+      } catch (err: unknown) {
+        if (cancelled || (err as { name?: string })?.name === "AbortError") {
+          return;
+        }
         setError(
           (err as { message?: string })?.message ||
             "Failed to load PDF document."
         );
         setLoading(false);
-      });
+      }
+    })();
 
     return () => {
       cancelled = true;
+      abortController.abort();
       activeRenderTasksRef.current.forEach((task) => task.cancel());
       activeRenderTasksRef.current.clear();
       activeTextLayersRef.current.forEach((tl) => tl.cancel());
       activeTextLayersRef.current.clear();
-      loadingTask.destroy();
+      if (loadingTask) {
+        void loadingTask.destroy();
+      }
     };
   }, [url]);
 
-  // 2. Measure exact container width via ResizeObserver
-  useEffect(() => {
+  // 2. Measure scroll container width responsively
+  useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
     const updateWidth = () => {
-      if (el.clientWidth > 0) {
-        setContainerWidth(el.clientWidth);
-      }
+      setContainerWidth(el.clientWidth);
     };
 
     updateWidth();
     const observer = new ResizeObserver(updateWidth);
     observer.observe(el);
-
     return () => observer.disconnect();
-  }, [loading]);
+  }, [pdfDoc]);
 
-  // 3. Auto fit-to-width on initial load or rotation change
+  // 3. Auto-fit scale to container width unless user zoomed manually
   useEffect(() => {
     if (!pdfDoc || containerWidth <= 0 || userZoomed) return;
-
     const base = getPageBaseSize(1);
-    const isQuarterTurn = (((rotation % 360) + 360) % 360) % 180 !== 0;
-    const unscaledWidth = isQuarterTurn ? base.height : base.width;
+    const isSwapped = rotation % 180 !== 0;
+    const targetWidth = isSwapped ? base.height : base.width;
+    const horizontalPadding = containerWidth < 640 ? 16 : 32;
+    const availableWidth = Math.max(240, containerWidth - horizontalPadding);
+    const fitScale = Math.min(2.0, Math.max(0.35, availableWidth / targetWidth));
+    setScale(Number(fitScale.toFixed(3)));
+  }, [pdfDoc, containerWidth, rotation, userZoomed]);
 
-    const horizontalPadding = window.innerWidth < 768 ? 16 : 32;
-    const availableWidth = Math.max(200, containerWidth - horizontalPadding);
-    const fitScale = availableWidth / unscaledWidth;
-
-    const initialScale =
-      window.innerWidth < 768
-        ? Math.max(0.25, Math.min(fitScale, 1.5))
-        : Math.max(0.4, Math.min(fitScale, 1.15));
-
-    setScale(Number(initialScale.toFixed(3)));
-  }, [pdfDoc, rotation, containerWidth, userZoomed]);
-
-  // Helper: capture exact focal point relative to contentRef
-  const captureFocalAnchor = (
-    viewportX: number,
-    viewportY: number,
-    prevScale: number,
-    overrideScrollLeft?: number,
-    overrideScrollTop?: number
-  ): PendingFocalAnchor | null => {
-    const container = containerRef.current;
-    const content = contentRef.current;
-    if (!container || !content) return null;
-
-    const containerRect = container.getBoundingClientRect();
-    const contentRect = content.getBoundingClientRect();
-
-    const currentScrollLeft = overrideScrollLeft ?? container.scrollLeft;
-    const currentScrollTop = overrideScrollTop ?? container.scrollTop;
-
-    const contentOffsetLeft =
-      contentRect.left - containerRect.left + container.scrollLeft;
-    const contentOffsetTop =
-      contentRect.top - containerRect.top + container.scrollTop;
-
-    return {
-      contentX: currentScrollLeft + viewportX - contentOffsetLeft,
-      contentY: currentScrollTop + viewportY - contentOffsetTop,
-      viewportX,
-      viewportY,
-      prevScale,
-    };
-  };
-
-  // 4. Focal-point pinch zoom (touch & trackpad), Ctrl+Wheel cursor zoom, & double-tap zoom
-  useEffect(() => {
-    const container = containerRef.current;
-    const content = contentRef.current;
-    if (!container || !content) return;
-
-    let isPinching = false;
-    let startDist = 0;
-    let startScrollLeft = 0;
-    let startScrollTop = 0;
-    let startMidX = 0;
-    let startMidY = 0;
-    let lastMidX = 0;
-    let lastMidY = 0;
-    let liveRatio = 1;
-
-    let wheelTimer: number | undefined;
-    let wheelAccumRatio = 1;
-    let wheelOriginX = 0;
-    let wheelOriginY = 0;
-    let wheelStartScrollLeft = 0;
-    let wheelStartScrollTop = 0;
-    let wheelStartContentOffsetLeft = 0;
-    let wheelStartContentOffsetTop = 0;
-
-    let lastTapTime = 0;
-
-    const getDistance = (t1: Touch, t2: Touch) =>
-      Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-
-    const applyLiveTransform = (
-      ratio: number,
-      anchorContentX: number,
-      anchorContentY: number,
-      targetViewportX: number,
-      targetViewportY: number,
-      baseScrollLeft: number,
-      baseScrollTop: number,
-      baseContentOffsetLeft: number,
-      baseContentOffsetTop: number
-    ) => {
-      const contentViewportLeft = baseContentOffsetLeft - baseScrollLeft;
-      const contentViewportTop = baseContentOffsetTop - baseScrollTop;
-
-      const translateX =
-        targetViewportX - contentViewportLeft - anchorContentX * ratio;
-      const translateY =
-        targetViewportY - contentViewportTop - anchorContentY * ratio;
-
-      content.style.transformOrigin = "0 0";
-      content.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) scale(${ratio})`;
-    };
-
-    const commitZoom = (
-      ratio: number,
-      anchorContentX: number,
-      anchorContentY: number,
-      targetViewportX: number,
-      targetViewportY: number
-    ) => {
-      const currentScale = scaleRef.current;
-      const nextScale = Math.max(
-        0.3,
-        Math.min(Number((currentScale * ratio).toFixed(3)), 4)
-      );
-
-      pendingAnchorRef.current = {
-        contentX: anchorContentX,
-        contentY: anchorContentY,
-        viewportX: targetViewportX,
-        viewportY: targetViewportY,
-        prevScale: currentScale,
-      };
-
-      content.style.transform = "";
-      content.style.transformOrigin = "";
-      setUserZoomed(true);
-      setScale(nextScale);
-    };
-
-    let pinchContentOffsetLeft = 0;
-    let pinchContentOffsetTop = 0;
-    let pinchAnchorContentX = 0;
-    let pinchAnchorContentY = 0;
-
-    const onTouchStart = (e: TouchEvent) => {
-      if (e.touches.length === 2) {
-        isPinching = true;
-        liveRatio = 1;
-        startDist = getDistance(e.touches[0], e.touches[1]);
-
-        const rect = container.getBoundingClientRect();
-        const contentRect = content.getBoundingClientRect();
-
-        startMidX =
-          (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
-        startMidY =
-          (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
-        lastMidX = startMidX;
-        lastMidY = startMidY;
-
-        startScrollLeft = container.scrollLeft;
-        startScrollTop = container.scrollTop;
-
-        pinchContentOffsetLeft =
-          contentRect.left - rect.left + startScrollLeft;
-        pinchContentOffsetTop =
-          contentRect.top - rect.top + startScrollTop;
-
-        pinchAnchorContentX =
-          startScrollLeft + startMidX - pinchContentOffsetLeft;
-        pinchAnchorContentY =
-          startScrollTop + startMidY - pinchContentOffsetTop;
-      } else if (e.touches.length === 1) {
-        const now = Date.now();
-        const sel = window.getSelection();
-        const hasSelection = Boolean(sel && sel.toString().trim().length > 0);
-        if (!hasSelection && now - lastTapTime < 280) {
-          const rect = container.getBoundingClientRect();
-          const tapX = e.touches[0].clientX - rect.left;
-          const tapY = e.touches[0].clientY - rect.top;
-          const anchor = captureFocalAnchor(tapX, tapY, scaleRef.current);
-          if (anchor) {
-            const targetRatio = scaleRef.current > 1.2 ? 0.65 : 1.75;
-            commitZoom(
-              targetRatio,
-              anchor.contentX,
-              anchor.contentY,
-              tapX,
-              tapY
-            );
-          }
-          lastTapTime = 0;
-        } else {
-          lastTapTime = now;
-        }
-      }
-    };
-
-    const onTouchMove = (e: TouchEvent) => {
-      if (!isPinching || e.touches.length !== 2 || startDist <= 0) return;
-      e.preventDefault();
-
-      const currentDist = getDistance(e.touches[0], e.touches[1]);
-      const rect = container.getBoundingClientRect();
-      lastMidX =
-        (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
-      lastMidY =
-        (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
-
-      const minRatio = 0.3 / scaleRef.current;
-      const maxRatio = 4 / scaleRef.current;
-      liveRatio = Math.max(minRatio, Math.min(currentDist / startDist, maxRatio));
-
-      applyLiveTransform(
-        liveRatio,
-        pinchAnchorContentX,
-        pinchAnchorContentY,
-        lastMidX,
-        lastMidY,
-        startScrollLeft,
-        startScrollTop,
-        pinchContentOffsetLeft,
-        pinchContentOffsetTop
-      );
-    };
-
-    const onTouchEnd = () => {
-      if (!isPinching) return;
-      isPinching = false;
-
-      if (Math.abs(liveRatio - 1) > 0.01) {
-        commitZoom(
-          liveRatio,
-          pinchAnchorContentX,
-          pinchAnchorContentY,
-          lastMidX,
-          lastMidY
-        );
-      } else {
-        content.style.transform = "";
-        content.style.transformOrigin = "";
-      }
-      liveRatio = 1;
-    };
-
-    let wheelAnchorContentX = 0;
-    let wheelAnchorContentY = 0;
-
-    const onWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey) return;
-      e.preventDefault();
-
-      const rect = container.getBoundingClientRect();
-      const cursorX = e.clientX - rect.left;
-      const cursorY = e.clientY - rect.top;
-
-      if (wheelTimer === undefined) {
-        const contentRect = content.getBoundingClientRect();
-        wheelAccumRatio = 1;
-        wheelOriginX = cursorX;
-        wheelOriginY = cursorY;
-        wheelStartScrollLeft = container.scrollLeft;
-        wheelStartScrollTop = container.scrollTop;
-        wheelStartContentOffsetLeft =
-          contentRect.left - rect.left + wheelStartScrollLeft;
-        wheelStartContentOffsetTop =
-          contentRect.top - rect.top + wheelStartScrollTop;
-        wheelAnchorContentX =
-          wheelStartScrollLeft + wheelOriginX - wheelStartContentOffsetLeft;
-        wheelAnchorContentY =
-          wheelStartScrollTop + wheelOriginY - wheelStartContentOffsetTop;
-      } else {
-        wheelOriginX = cursorX;
-        wheelOriginY = cursorY;
-      }
-
-      const step = Math.exp(-e.deltaY * 0.008);
-      const minRatio = 0.3 / scaleRef.current;
-      const maxRatio = 4 / scaleRef.current;
-      wheelAccumRatio = Math.max(
-        minRatio,
-        Math.min(wheelAccumRatio * step, maxRatio)
-      );
-
-      applyLiveTransform(
-        wheelAccumRatio,
-        wheelAnchorContentX,
-        wheelAnchorContentY,
-        wheelOriginX,
-        wheelOriginY,
-        wheelStartScrollLeft,
-        wheelStartScrollTop,
-        wheelStartContentOffsetLeft,
-        wheelStartContentOffsetTop
-      );
-
-      window.clearTimeout(wheelTimer);
-      wheelTimer = window.setTimeout(() => {
-        wheelTimer = undefined;
-        commitZoom(
-          wheelAccumRatio,
-          wheelAnchorContentX,
-          wheelAnchorContentY,
-          wheelOriginX,
-          wheelOriginY
-        );
-        wheelAccumRatio = 1;
-      }, 120);
-    };
-
-    container.addEventListener("touchstart", onTouchStart, { passive: true });
-    container.addEventListener("touchmove", onTouchMove, { passive: false });
-    container.addEventListener("touchend", onTouchEnd);
-    container.addEventListener("touchcancel", onTouchEnd);
-    container.addEventListener("wheel", onWheel, { passive: false });
-
-    return () => {
-      window.clearTimeout(wheelTimer);
-      container.removeEventListener("touchstart", onTouchStart);
-      container.removeEventListener("touchmove", onTouchMove);
-      container.removeEventListener("touchend", onTouchEnd);
-      container.removeEventListener("touchcancel", onTouchEnd);
-      container.removeEventListener("wheel", onWheel);
-    };
-  }, [loading]);
-
-  // 5A. Synchronously resize ALL page wrappers, canvases, & text layers BEFORE paint
+  // 4. Restore scroll anchor right after zoom scale updates DOM dimensions
   useLayoutEffect(() => {
-    if (!pdfDoc || scale === null) return;
+    const anchor = pendingAnchorRef.current;
     const container = containerRef.current;
     const content = contentRef.current;
+    if (!anchor || !container || !content || scale === null) return;
 
-    const isQuarterTurn = (((rotation % 360) + 360) % 360) % 180 !== 0;
+    const ratio = scale / anchor.prevScale;
+    const nextScrollLeft =
+      content.offsetLeft + anchor.contentX * ratio - anchor.viewportX;
+    const nextScrollTop =
+      content.offsetTop + anchor.contentY * ratio - anchor.viewportY;
 
-    for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
-      const wrapper = pageWrapperRefs.current[pageNum - 1];
-      const canvas = canvasRefs.current[pageNum - 1];
-      const textLayerDiv = textLayerRefs.current[pageNum - 1];
+    container.scrollTo({
+      left: Math.max(0, nextScrollLeft),
+      top: Math.max(0, nextScrollTop),
+      behavior: "auto",
+    });
 
-      const base = getPageBaseSize(pageNum);
-      const w = Math.floor((isQuarterTurn ? base.height : base.width) * scale);
-      const h = Math.floor((isQuarterTurn ? base.width : base.height) * scale);
+    pendingAnchorRef.current = null;
+  }, [scale]);
 
-      if (wrapper) {
-        wrapper.style.width = `${w}px`;
-        wrapper.style.height = `${h}px`;
-      }
-      if (canvas) {
-        canvas.style.width = `${w}px`;
-        canvas.style.height = `${h}px`;
-      }
-      if (textLayerDiv) {
-        textLayerDiv.style.width = `${w}px`;
-        textLayerDiv.style.height = `${h}px`;
-        textLayerDiv.style.setProperty("--scale-factor", String(scale));
-        textLayerDiv.style.setProperty("--total-scale-factor", String(scale));
-      }
-    }
-
-    const anchor = pendingAnchorRef.current;
-    if (anchor && container && content) {
-      const ratio = scale / anchor.prevScale;
-      const containerRect = container.getBoundingClientRect();
-      const contentRect = content.getBoundingClientRect();
-
-      const newContentOffsetLeft =
-        contentRect.left - containerRect.left + container.scrollLeft;
-      const newContentOffsetTop =
-        contentRect.top - containerRect.top + container.scrollTop;
-
-      const targetScrollLeft =
-        newContentOffsetLeft + anchor.contentX * ratio - anchor.viewportX;
-      const targetScrollTop =
-        newContentOffsetTop + anchor.contentY * ratio - anchor.viewportY;
-
-      container.scrollLeft = Math.max(0, targetScrollLeft);
-      container.scrollTop = Math.max(0, targetScrollTop);
-      pendingAnchorRef.current = null;
-    }
+  // 5A. Cancel in-flight renders when scale/rotation changes so active window re-renders cleanly
+  useEffect(() => {
+    activeRenderTasksRef.current.forEach((task) => task.cancel());
+    activeRenderTasksRef.current.clear();
+    activeTextLayersRef.current.forEach((tl) => tl.cancel());
+    activeTextLayersRef.current.clear();
+    inFlightPagesRef.current.clear();
   }, [pdfDoc, scale, rotation]);
 
-  // 5B. Windowed Rendering: Render Canvas + Selectable TextLayer for [currentPage - 5 .. currentPage + 5]
+  // 5B. Windowed Rendering: strictly render ONLY [currentPage - 5 .. currentPage + 5]
   useEffect(() => {
     if (!pdfDoc || scale === null) return;
     let cancelled = false;
@@ -820,161 +559,163 @@ export default function PdfCanvasViewer({
     const maxPage = Math.min(pdfDoc.numPages, currentPage + WINDOW_RADIUS);
     const now = Date.now();
 
+    const pagesToRender: number[] = [];
     for (let p = minPage; p <= maxPage; p++) {
-      const existing = renderedMetaRef.current.get(p);
-      if (existing) {
-        existing.lastInWindowAt = now;
-      }
+      pagesToRender.push(p);
     }
-
-    // Cancel any in-flight render tasks outside the ±5 window
-    activeRenderTasksRef.current.forEach((task, pageNum) => {
-      if (pageNum < minPage || pageNum > maxPage) {
-        task.cancel();
-        activeRenderTasksRef.current.delete(pageNum);
-        activeTextLayersRef.current.get(pageNum)?.cancel();
-        activeTextLayersRef.current.delete(pageNum);
-        inFlightPagesRef.current.delete(pageNum);
-      }
-    });
-
-    const orderedPages: number[] = [currentPage];
-    for (let offset = 1; offset <= WINDOW_RADIUS; offset++) {
-      if (currentPage + offset <= maxPage) orderedPages.push(currentPage + offset);
-      if (currentPage - offset >= minPage) orderedPages.push(currentPage - offset);
-    }
+    pagesToRender.sort(
+      (a, b) => Math.abs(a - currentPage) - Math.abs(b - currentPage)
+    );
 
     const renderPage = async (pageNum: number) => {
-      const existing = renderedMetaRef.current.get(pageNum);
+      if (cancelled) return;
+
+      const existingMeta = renderedMetaRef.current.get(pageNum);
       if (
-        existing &&
-        existing.scale === scale &&
-        existing.rotation === rotation
+        existingMeta &&
+        existingMeta.scale === scale &&
+        existingMeta.rotation === rotation
       ) {
-        existing.lastInWindowAt = Date.now();
+        existingMeta.lastInWindowAt = Date.now();
         return;
       }
 
-      const prevTask = activeRenderTasksRef.current.get(pageNum);
-      if (prevTask) {
-        prevTask.cancel();
-        activeRenderTasksRef.current.delete(pageNum);
-      }
-      const prevTextLayer = activeTextLayersRef.current.get(pageNum);
-      if (prevTextLayer) {
-        prevTextLayer.cancel();
-        activeTextLayersRef.current.delete(pageNum);
-      }
-
+      if (inFlightPagesRef.current.has(pageNum)) return;
       inFlightPagesRef.current.add(pageNum);
 
       try {
-        const wrapper = pageWrapperRefs.current[pageNum - 1];
-        const canvas = canvasRefs.current[pageNum - 1];
-        const textLayerDiv = textLayerRefs.current[pageNum - 1];
-        if (!canvas || cancelled) return;
-
         const page = await pdfDoc.getPage(pageNum);
-        if (cancelled) return;
-
-        const normalizedRotate = ((page.rotate % 360) + 360) % 360;
-        pageIntrinsicRotateRef.current.set(pageNum, normalizedRotate);
-
-        const unscaledVp = page.getViewport({
-          scale: 1,
-          rotation: normalizedRotate,
-        });
-        pageSizesRef.current.set(pageNum, {
-          width: unscaledVp.width,
-          height: unscaledVp.height,
-        });
-
-        const totalRotation = (((page.rotate + rotation) % 360) + 360) % 360;
-        const viewport = page.getViewport({ scale, rotation: totalRotation });
-
-        const rawDpr = window.devicePixelRatio || 1;
-        const unscaledPixels = viewport.width * viewport.height;
-        const outputScale = Math.min(
-          rawDpr,
-          Math.sqrt(MAX_CANVAS_AREA / Math.max(1, unscaledPixels))
-        );
-
-        const context = canvas.getContext("2d");
-        if (!context) return;
-
-        const cssWidth = Math.floor(viewport.width);
-        const cssHeight = Math.floor(viewport.height);
-
-        if (wrapper) {
-          wrapper.style.width = `${cssWidth}px`;
-          wrapper.style.height = `${cssHeight}px`;
+        if (cancelled) {
+          page.cleanup();
+          return;
         }
 
-        canvas.width = Math.floor(viewport.width * outputScale);
-        canvas.height = Math.floor(viewport.height * outputScale);
-        canvas.style.width = `${cssWidth}px`;
-        canvas.style.height = `${cssHeight}px`;
+        const intrinsicRotate = ((page.rotate % 360) + 360) % 360;
+        const effectiveRotate = (intrinsicRotate + rotation) % 360;
+
+        if (!pageSizesRef.current.has(pageNum)) {
+          const baseVp = page.getViewport({
+            scale: 1,
+            rotation: intrinsicRotate,
+          });
+          pageSizesRef.current.set(pageNum, {
+            width: baseVp.width,
+            height: baseVp.height,
+          });
+          pageIntrinsicRotateRef.current.set(pageNum, intrinsicRotate);
+        }
+
+        const canvas = canvasRefs.current[pageNum - 1];
+        const textLayerDiv = textLayerRefs.current[pageNum - 1];
+        if (!canvas) {
+          page.cleanup();
+          return;
+        }
+
+        const viewport = page.getViewport({
+          scale,
+          rotation: effectiveRotate,
+        });
+
+        const rawDpr = window.devicePixelRatio || 1;
+        const totalCssPixels = viewport.width * viewport.height;
+        const maxSafeDpr = Math.sqrt(
+          MAX_CANVAS_AREA / Math.max(1, totalCssPixels)
+        );
+        const outputScale = Math.max(1, Math.min(rawDpr, maxSafeDpr, 2.5));
+
+        const targetW = Math.floor(viewport.width * outputScale);
+        const targetH = Math.floor(viewport.height * outputScale);
+
+        const offscreen = document.createElement("canvas");
+        offscreen.width = targetW;
+        offscreen.height = targetH;
+        const offCtx = offscreen.getContext("2d", { alpha: false });
+        if (!offCtx) {
+          page.cleanup();
+          return;
+        }
+
+        offCtx.fillStyle = "#ffffff";
+        offCtx.fillRect(0, 0, targetW, targetH);
 
         const transform =
           outputScale !== 1
             ? [outputScale, 0, 0, outputScale, 0, 0]
             : undefined;
 
-        const task = page.render({
-          canvas,
-          canvasContext: context,
-          transform,
+        const renderTask = page.render({
+          canvasContext: offCtx,
+          canvas: offscreen,
           viewport,
+          transform,
         });
-        activeRenderTasksRef.current.set(pageNum, task);
+        activeRenderTasksRef.current.set(pageNum, renderTask);
 
-        await task.promise;
-        if (cancelled) return;
+        await renderTask.promise;
+        activeRenderTasksRef.current.delete(pageNum);
 
-        // Render selectable/copyable DOM TextLayer over the canvas
-        if (textLayerDiv) {
+        if (cancelled) {
+          offscreen.width = 0;
+          offscreen.height = 0;
+          page.cleanup();
+          return;
+        }
+
+        canvas.width = targetW;
+        canvas.height = targetH;
+        canvas.style.width = `${Math.floor(viewport.width)}px`;
+        canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+        const visibleCtx = canvas.getContext("2d", { alpha: false });
+        if (visibleCtx) {
+          visibleCtx.drawImage(offscreen, 0, 0);
+        }
+
+        offscreen.width = 0;
+        offscreen.height = 0;
+
+        if (textLayerDiv && !cancelled) {
+          activeTextLayersRef.current.get(pageNum)?.cancel();
           textLayerDiv.innerHTML = "";
-          textLayerDiv.style.width = `${cssWidth}px`;
-          textLayerDiv.style.height = `${cssHeight}px`;
+          textLayerDiv.style.width = `${Math.floor(viewport.width)}px`;
+          textLayerDiv.style.height = `${Math.floor(viewport.height)}px`;
           textLayerDiv.style.setProperty("--scale-factor", String(scale));
-          textLayerDiv.style.setProperty("--total-scale-factor", String(scale));
 
           const textContent = await page.getTextContent();
-          if (cancelled) return;
-
-          const textLayer = new pdfjsLib.TextLayer({
-            textContentSource: textContent,
-            container: textLayerDiv,
-            viewport,
-          });
-          activeTextLayersRef.current.set(pageNum, textLayer);
-          await textLayer.render();
-          activeTextLayersRef.current.delete(pageNum);
+          if (!cancelled) {
+            const textLayer = new pdfjsLib.TextLayer({
+              textContentSource: textContent,
+              container: textLayerDiv,
+              viewport,
+            });
+            activeTextLayersRef.current.set(pageNum, textLayer);
+            await textLayer.render();
+            activeTextLayersRef.current.delete(pageNum);
+          }
         }
 
-        if (!cancelled) {
-          renderedMetaRef.current.set(pageNum, {
-            scale,
-            rotation,
-            lastInWindowAt: Date.now(),
-          });
-        }
+        renderedMetaRef.current.set(pageNum, {
+          scale,
+          rotation,
+          lastInWindowAt: now,
+        });
+
+        page.cleanup();
       } catch (err: unknown) {
         if (
           (err as { name?: string })?.name !== "RenderingCancelledException"
         ) {
-          console.error(`Error rendering page ${pageNum}:`, err);
+          // Ignore transient cancellation during rapid scrolling
         }
       } finally {
-        activeRenderTasksRef.current.delete(pageNum);
-        activeTextLayersRef.current.delete(pageNum);
         inFlightPagesRef.current.delete(pageNum);
       }
     };
 
-    (async () => {
-      for (const pageNum of orderedPages) {
-        if (cancelled) return;
+    void (async () => {
+      for (const pageNum of pagesToRender) {
+        if (cancelled) break;
         await renderPage(pageNum);
       }
     })();
@@ -1038,204 +779,359 @@ export default function PdfCanvasViewer({
     const container = containerRef.current;
     if (!container) return;
 
-    let selectionTimer: number | undefined;
+    const handlePointerDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      const target = e.target as HTMLElement | null;
 
-    const handlePointerMove = (e: PointerEvent) => {
-      const drag = emptySpaceDragRef.current;
-      if (!drag || !drag.active) return;
-
-      const hitEl = document.elementFromPoint(
-        e.clientX,
-        e.clientY
-      ) as HTMLElement | null;
-      const isOverTextSpan = Boolean(
-        hitEl &&
-          hitEl !== drag.textLayerEl &&
-          !hitEl.classList.contains("endOfContent") &&
-          drag.textLayerEl.contains(hitEl)
-      );
-
-      if (!isOverTextSpan) return;
-
-      const caret = getCaretPoint(e.clientX, e.clientY);
-      if (!caret || !drag.textLayerEl.contains(caret.node)) return;
-
-      const sel = window.getSelection();
-      if (!sel) return;
-
-      if (!drag.hasAnchor) {
-        const range = document.createRange();
-        range.setStart(caret.node, caret.offset);
-        range.collapse(true);
-        sel.removeAllRanges();
-        sel.addRange(range);
-        drag.hasAnchor = true;
-      } else if (sel.rangeCount > 0) {
-        sel.extend(caret.node, caret.offset);
-      }
-    };
-
-    const handlePointerUp = () => {
-      emptySpaceDragRef.current = null;
-      textLayerRefs.current.forEach((layer) => {
-        layer?.classList.remove("selecting");
-      });
-    };
-
-    const evaluateSelection = () => {
-      const selection = window.getSelection();
-      if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
-        setSelectionPopover(null);
+      if (target?.closest("[data-highlight-ui]")) {
         return;
       }
-
-      const rawText = selection.toString().trim();
-      if (!rawText) {
-        setSelectionPopover(null);
-        return;
-      }
-
-      const range = selection.getRangeAt(0);
-      const ancestor = range.commonAncestorContainer;
-      const ancestorEl =
-        ancestor.nodeType === Node.ELEMENT_NODE
-          ? (ancestor as Element)
-          : ancestor.parentElement;
-
-      if (!ancestorEl || !container.contains(ancestorEl)) {
-        setSelectionPopover(null);
-        return;
-      }
-
-      // Find which page wrapper owns this selection
-      let matchedPage = -1;
-      let pageEl: HTMLDivElement | null = null;
-      for (let i = 0; i < pageWrapperRefs.current.length; i++) {
-        const candidate = pageWrapperRefs.current[i];
-        if (candidate && candidate.contains(ancestorEl)) {
-          matchedPage = i + 1;
-          pageEl = candidate;
-          break;
-        }
-      }
-
-      if (matchedPage === -1 || !pageEl) {
-        setSelectionPopover(null);
-        return;
-      }
-
-      const pageRect = pageEl.getBoundingClientRect();
-      if (pageRect.width <= 0 || pageRect.height <= 0) return;
-
-      const intrinsicRotate =
-        pageIntrinsicRotateRef.current.get(matchedPage) ?? 0;
-      const totalRotation =
-        (((intrinsicRotate + rotationRef.current) % 360) + 360) % 360;
-
-      const clientRects = Array.from(range.getClientRects()).filter(
-        (r) => r.width >= 2 && r.height >= 2
-      );
-      if (clientRects.length === 0) {
-        setSelectionPopover(null);
-        return;
-      }
-
-      const canonicalRects = mergeLineRects(
-        clientRects.map((r) => {
-          const rx = Math.max(0, (r.left - pageRect.left) / pageRect.width);
-          const ry = Math.max(0, (r.top - pageRect.top) / pageRect.height);
-          const rw = Math.min(1 - rx, r.width / pageRect.width);
-          const rh = Math.min(1 - ry, r.height / pageRect.height);
-          return toCanonicalRect(rx, ry, rw, rh, totalRotation);
-        })
-      );
-
-      const rangeRect = range.getBoundingClientRect();
-      const containerRect = container.getBoundingClientRect();
-
-      // Position floating popover safely inside container bounds
-      const popoverHalfWidth = 108;
-      const rawCenterX =
-        rangeRect.left - containerRect.left + rangeRect.width / 2;
-      const clampedX = Math.max(
-        popoverHalfWidth + 8,
-        Math.min(rawCenterX, containerRect.width - popoverHalfWidth - 8)
-      );
-
-      const spaceAbove = rangeRect.top - containerRect.top;
-      const posY =
-        spaceAbove > 52
-          ? rangeRect.top - containerRect.top - 44
-          : rangeRect.bottom - containerRect.top + 8;
 
       setActiveHighlightPopover(null);
       setCopiedFeedback(false);
+
+      const textLayerEl = target?.closest(
+        ".textLayer"
+      ) as HTMLDivElement | null;
+      if (!textLayerEl) {
+        emptySpaceDragRef.current = null;
+        return;
+      }
+
+      const isTextSpan =
+        target?.tagName === "SPAN" &&
+        Boolean(target.textContent && target.textContent.trim().length > 0);
+
+      if (isTextSpan) {
+        emptySpaceDragRef.current = null;
+        return;
+      }
+
+      e.preventDefault();
+      window.getSelection()?.removeAllRanges();
+      setSelectionPopover(null);
+
+      emptySpaceDragRef.current = {
+        active: true,
+        textLayerEl,
+        hasAnchor: false,
+      };
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const drag = emptySpaceDragRef.current;
+      if (!drag?.active) return;
+
+      const target = document.elementFromPoint(
+        e.clientX,
+        e.clientY
+      ) as HTMLElement | null;
+      const overTextSpan =
+        target?.tagName === "SPAN" &&
+        Boolean(target.closest(".textLayer")) &&
+        Boolean(target.textContent && target.textContent.trim().length > 0);
+
+      if (!overTextSpan) return;
+
+      const caret = getCaretPoint(e.clientX, e.clientY);
+      const sel = window.getSelection();
+      if (!caret || !sel) return;
+
+      if (!drag.hasAnchor) {
+        sel.removeAllRanges();
+        const range = document.createRange();
+        range.setStart(caret.node, caret.offset);
+        range.setEnd(caret.node, caret.offset);
+        sel.addRange(range);
+        drag.hasAnchor = true;
+      } else if (typeof sel.extend === "function") {
+        try {
+          sel.extend(caret.node, caret.offset);
+        } catch {
+          // Ignore cross-node boundary errors
+        }
+      }
+    };
+
+    const resolveTextSelection = () => {
+      const wasEmptyDrag = emptySpaceDragRef.current?.active;
+      emptySpaceDragRef.current = null;
+
+      if (wasEmptyDrag && !window.getSelection()?.toString().trim()) {
+        return;
+      }
+
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+        setSelectionPopover(null);
+        return;
+      }
+
+      const selectedText = sel.toString().trim();
+      if (!selectedText) {
+        setSelectionPopover(null);
+        return;
+      }
+
+      const range = sel.getRangeAt(0);
+      const commonNode =
+        range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE
+          ? (range.commonAncestorContainer as HTMLElement)
+          : range.commonAncestorContainer.parentElement;
+
+      const wrapper = commonNode?.closest(
+        "[data-page-number]"
+      ) as HTMLElement | null;
+      if (!wrapper) {
+        setSelectionPopover(null);
+        return;
+      }
+
+      const pageNum = Number(wrapper.dataset.pageNumber || 0);
+      if (!pageNum) return;
+
+      const wrapperRect = wrapper.getBoundingClientRect();
+      if (wrapperRect.width <= 0 || wrapperRect.height <= 0) return;
+
+      const rawRects = Array.from(range.getClientRects()).filter(
+        (r) => r.width > 1 && r.height > 1
+      );
+      if (rawRects.length === 0) {
+        setSelectionPopover(null);
+        return;
+      }
+
+      const normalized: NormalizedRect[] = rawRects.map((r) => ({
+        x: Math.max(0, Math.min(1, (r.left - wrapperRect.left) / wrapperRect.width)),
+        y: Math.max(0, Math.min(1, (r.top - wrapperRect.top) / wrapperRect.height)),
+        w: Math.max(0, Math.min(1, r.width / wrapperRect.width)),
+        h: Math.max(0, Math.min(1, r.height / wrapperRect.height)),
+      }));
+
+      const merged = mergeLineRects(normalized);
+      const firstRect = rawRects[0];
+      const containerRect = container.getBoundingClientRect();
+
+      const popoverX = Math.max(
+        containerRect.left + 90,
+        Math.min(
+          containerRect.right - 90,
+          firstRect.left + firstRect.width / 2
+        )
+      );
+      const popoverY = Math.max(containerRect.top + 48, firstRect.top - 10);
+
       setSelectionPopover({
-        page: matchedPage,
-        text: rawText,
-        rects: canonicalRects,
-        x: clampedX,
-        y: Math.max(8, Math.min(posY, containerRect.height - 48)),
+        page: pageNum,
+        text: selectedText,
+        rects: merged,
+        x: popoverX,
+        y: popoverY,
       });
     };
 
-    const scheduleEvaluation = () => {
-      window.clearTimeout(selectionTimer);
-      selectionTimer = window.setTimeout(evaluateSelection, 80);
+    const handlePointerUp = () => {
+      window.setTimeout(resolveTextSelection, 10);
     };
 
+    container.addEventListener("pointerdown", handlePointerDown);
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("pointerup", handlePointerUp);
-    window.addEventListener("pointercancel", handlePointerUp);
-    document.addEventListener("selectionchange", scheduleEvaluation);
-    container.addEventListener("mouseup", scheduleEvaluation);
-    container.addEventListener("touchend", scheduleEvaluation);
 
     return () => {
-      window.clearTimeout(selectionTimer);
+      container.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", handlePointerUp);
-      window.removeEventListener("pointercancel", handlePointerUp);
-      document.removeEventListener("selectionchange", scheduleEvaluation);
-      container.removeEventListener("mouseup", scheduleEvaluation);
-      container.removeEventListener("touchend", scheduleEvaluation);
     };
-  }, [loading]);
+  }, [pdfDoc]);
 
-  // 7. Push control handlers up to ViewerModal
+  // 7. Focal-point zoom (Ctrl/Cmd+Wheel & 2-finger touch pinch)
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || !pdfDoc) return;
+
+    const applyZoomAtClientPoint = (
+      nextScaleRaw: number,
+      clientX: number,
+      clientY: number
+    ) => {
+      const content = contentRef.current;
+      const prevScale = scaleRef.current;
+      if (!content || prevScale <= 0) return;
+
+      const clamped = Number(
+        Math.min(3.5, Math.max(0.35, nextScaleRaw)).toFixed(3)
+      );
+      if (Math.abs(clamped - prevScale) < 0.001) return;
+
+      const containerRect = container.getBoundingClientRect();
+      const viewportX = clientX - containerRect.left;
+      const viewportY = clientY - containerRect.top;
+
+      const contentX = container.scrollLeft + viewportX - content.offsetLeft;
+      const contentY = container.scrollTop + viewportY - content.offsetTop;
+
+      pendingAnchorRef.current = {
+        contentX,
+        contentY,
+        viewportX,
+        viewportY,
+        prevScale,
+      };
+
+      setUserZoomed(true);
+      setScale(clamped);
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const factor = Math.exp(-e.deltaY * 0.0025);
+      applyZoomAtClientPoint(scaleRef.current * factor, e.clientX, e.clientY);
+    };
+
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+
+    const getTouchDistance = (t1: Touch, t2: Touch) =>
+      Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        pinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
+        pinchStartScale = scaleRef.current;
+      }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length !== 2 || pinchStartDist <= 0) return;
+      e.preventDefault();
+      const dist = getTouchDistance(e.touches[0], e.touches[1]);
+      const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+      const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+      applyZoomAtClientPoint(
+        pinchStartScale * (dist / pinchStartDist),
+        midX,
+        midY
+      );
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) {
+        pinchStartDist = 0;
+      }
+    };
+
+    container.addEventListener("wheel", handleWheel, { passive: false });
+    container.addEventListener("touchstart", handleTouchStart, {
+      passive: true,
+    });
+    container.addEventListener("touchmove", handleTouchMove, {
+      passive: false,
+    });
+    container.addEventListener("touchend", handleTouchEnd, { passive: true });
+    container.addEventListener("touchcancel", handleTouchEnd, {
+      passive: true,
+    });
+
+    return () => {
+      container.removeEventListener("wheel", handleWheel);
+      container.removeEventListener("touchstart", handleTouchStart);
+      container.removeEventListener("touchmove", handleTouchMove);
+      container.removeEventListener("touchend", handleTouchEnd);
+      container.removeEventListener("touchcancel", handleTouchEnd);
+    };
+  }, [pdfDoc]);
+
+  // 8. Track active page on scroll
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || !pdfDoc || numPages <= 0) return;
+
+    let rafId = 0;
+    const updateActivePage = () => {
+      setSelectionPopover(null);
+      setActiveHighlightPopover(null);
+
+      const containerRect = container.getBoundingClientRect();
+      const midY = containerRect.top + containerRect.height * 0.45;
+
+      let closestPage = 1;
+      let smallestDistance = Infinity;
+
+      for (let i = 0; i < numPages; i++) {
+        const el = pageWrapperRefs.current[i];
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= midY && rect.bottom >= midY) {
+          closestPage = i + 1;
+          break;
+        }
+        const center = (rect.top + rect.bottom) / 2;
+        const dist = Math.abs(center - midY);
+        if (dist < smallestDistance) {
+          smallestDistance = dist;
+          closestPage = i + 1;
+        }
+      }
+
+      setCurrentPage(closestPage);
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateActivePage);
+    };
+
+    container.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      container.removeEventListener("scroll", onScroll);
+    };
+  }, [pdfDoc, numPages]);
+
+  const scrollToPage = (targetPage: number) => {
+    const clamped = Math.max(1, Math.min(numPages, targetPage));
+    setCurrentPage(clamped);
+    const el = pageWrapperRefs.current[clamped - 1];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  // 9. Expose controls to ViewerModal header
   useEffect(() => {
     if (!onControlsChange) return;
 
-    if (loading || error || !pdfDoc || scale === null) {
+    if (!pdfDoc || scale === null || numPages <= 0) {
       onControlsChange(null);
       return;
     }
 
-    const scrollToPage = (targetPage: number) => {
-      const clamped = Math.max(1, Math.min(targetPage, numPages));
-      setCurrentPage(clamped);
-      const targetWrapper = pageWrapperRefs.current[clamped - 1];
-      targetWrapper?.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-
-    const stepZoom = (factor: number) => {
+    const zoomFromCenter = (nextScaleRaw: number) => {
       const container = containerRef.current;
-      const currentScale = scaleRef.current;
-      const nextScale = Math.max(
-        0.3,
-        Math.min(Number((currentScale * factor).toFixed(3)), 4)
+      const content = contentRef.current;
+      const prevScale = scaleRef.current;
+      const clamped = Number(
+        Math.min(3.5, Math.max(0.35, nextScaleRaw)).toFixed(3)
       );
-      if (container) {
-        const midX = container.clientWidth / 2;
-        const midY = container.clientHeight / 2;
-        pendingAnchorRef.current = captureFocalAnchor(
-          midX,
-          midY,
-          currentScale
-        );
+
+      if (container && content && prevScale > 0) {
+        const viewportX = container.clientWidth / 2;
+        const viewportY = container.clientHeight / 2;
+        pendingAnchorRef.current = {
+          contentX: container.scrollLeft + viewportX - content.offsetLeft,
+          contentY: container.scrollTop + viewportY - content.offsetTop,
+          viewportX,
+          viewportY,
+          prevScale,
+        };
       }
+
       setUserZoomed(true);
-      setScale(nextScale);
+      setScale(clamped);
     };
 
     onControlsChange({
@@ -1244,41 +1140,28 @@ export default function PdfCanvasViewer({
       numPages,
       scale,
       rotation,
-      prevPage: () => scrollToPage(currentPage - 1),
-      nextPage: () => scrollToPage(currentPage + 1),
-      rotate: () => {
-        pendingAnchorRef.current = null;
-        setSelectionPopover(null);
-        setActiveHighlightPopover(null);
-        setUserZoomed(false);
-        setRotation((prev) => (prev + 90) % 360);
-      },
-      zoomIn: () => stepZoom(1.2),
-      zoomOut: () => stepZoom(0.83),
+      prevPage: () => scrollToPage(currentPageRef.current - 1),
+      nextPage: () => scrollToPage(currentPageRef.current + 1),
+      rotate: () => setRotation((prev) => (prev + 90) % 360),
+      zoomIn: () => zoomFromCenter(scaleRef.current + 0.2),
+      zoomOut: () => zoomFromCenter(scaleRef.current - 0.2),
     });
-  }, [
-    loading,
-    error,
-    pdfDoc,
-    scale,
-    rotation,
-    currentPage,
-    numPages,
-    onControlsChange,
-  ]);
+  }, [pdfDoc, currentPage, numPages, scale, rotation, onControlsChange]);
 
   useEffect(() => {
-    return () => onControlsChange?.(null);
+    return () => {
+      onControlsChange?.(null);
+    };
   }, [onControlsChange]);
 
   const handleApplyHighlight = (color: HighlightColor) => {
     if (!selectionPopover) return;
     const newHighlight: PdfHighlight = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       page: selectionPopover.page,
       text: selectionPopover.text,
-      color,
       rects: selectionPopover.rects,
+      color,
       createdAt: Date.now(),
     };
 
@@ -1291,88 +1174,161 @@ export default function PdfCanvasViewer({
     if (!selectionPopover) return;
     try {
       await navigator.clipboard.writeText(selectionPopover.text);
+      setCopiedFeedback(true);
+      window.setTimeout(() => {
+        setCopiedFeedback(false);
+        window.getSelection()?.removeAllRanges();
+        setSelectionPopover(null);
+      }, 650);
     } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = selectionPopover.text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-    }
-    setCopiedFeedback(true);
-    window.setTimeout(() => {
-      setCopiedFeedback(false);
-      window.getSelection()?.removeAllRanges();
       setSelectionPopover(null);
-    }, 650);
+    }
   };
 
-  const handleDeleteHighlight = (highlightId: string) => {
+  const handleDeleteHighlight = (id: string) => {
+    updateAndPersistHighlights((prev) => prev.filter((h) => h.id !== id));
+    setActiveHighlightPopover(null);
+  };
+
+  const handleRecolorHighlight = (id: string, color: HighlightColor) => {
     updateAndPersistHighlights((prev) =>
-      prev.filter((item) => item.id !== highlightId)
+      prev.map((h) => (h.id === id ? { ...h, color } : h))
     );
     setActiveHighlightPopover(null);
   };
 
   if (loading) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-500">
-        <Loader2 className="h-6 w-6 animate-spin text-accent-indigo-soft" />
-        <p className="text-sm">Rendering {fileName}…</p>
+      <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-4 text-center">
+        <Loader2 className="h-7 w-7 animate-spin text-sky-400" />
+        <p className="text-sm font-medium text-slate-200">
+          Rendering {fileName}...
+        </p>
         {loadProgress && (
-          <p className="text-xs text-slate-400">{loadProgress}</p>
+          <p className="font-mono text-xs text-slate-400">{loadProgress}</p>
         )}
       </div>
     );
   }
 
-  if (error) {
+  if (error || !pdfDoc) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-slate-500">
-        <AlertTriangle className="h-6 w-6 text-danger" />
-        <p className="text-sm">{error}</p>
+      <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-4 text-center">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-rose-500/15 text-rose-400">
+          <AlertTriangle className="h-5 w-5" />
+        </div>
+        <p className="text-sm font-medium text-slate-200">
+          Unable to render PDF
+        </p>
+        <p className="max-w-md text-xs text-slate-400">
+          {error || "The PDF stream could not be decoded."}
+        </p>
       </div>
     );
   }
 
-  return (
-    <div className="relative h-full w-full min-w-0 max-w-full">
-      {/* Override PDF.js .textLayer defaults so selection highlight renders cleanly over canvas */}
-      <style>{`
-        .textLayer {
-          position: absolute;
-          inset: 0;
-          overflow: hidden;
-          opacity: 1;
-          line-height: 1;
-          user-select: text;
-          -webkit-user-select: text;
-        }
-        .textLayer span,
-        .textLayer br {
-          cursor: text;
-        }
-        .textLayer .endOfContent {
-          user-select: none;
-          -webkit-user-select: none;
-        }
-        .textLayer ::selection {
-          background: rgba(99, 102, 241, 0.32);
-        }
-      `}</style>
+  const effectiveScale = scale ?? 1;
 
-      {/* Floating Selection Toolbar: Highlight Swatches + Copy */}
+  return (
+    <div
+      ref={containerRef}
+      className="relative h-full w-full overflow-auto bg-[#0b0f19] select-text"
+    >
+      <div
+        ref={contentRef}
+        className="mx-auto flex w-fit min-w-full flex-col items-center gap-3 px-2 py-3 sm:gap-4 sm:px-4 sm:py-4"
+      >
+        {Array.from({ length: numPages }, (_, idx) => {
+          const pageNum = idx + 1;
+          const base = getPageBaseSize(pageNum);
+          const isSwapped = rotation % 180 !== 0;
+          const placeholderW = Math.floor(
+            (isSwapped ? base.height : base.width) * effectiveScale
+          );
+          const placeholderH = Math.floor(
+            (isSwapped ? base.width : base.height) * effectiveScale
+          );
+          const pageHighlights = highlights.filter((h) => h.page === pageNum);
+
+          return (
+            <div
+              key={pageNum}
+              data-page-number={pageNum}
+              ref={(el) => {
+                pageWrapperRefs.current[idx] = el;
+              }}
+              style={{
+                width: `${placeholderW}px`,
+                height: `${placeholderH}px`,
+              }}
+              className="relative shrink-0 overflow-hidden bg-white shadow-[0_10px_30px_rgba(0,0,0,0.65)] ring-1 ring-white/10"
+            >
+              {/* Rendered PDF bitmap */}
+              <canvas
+                ref={(el) => {
+                  canvasRefs.current[idx] = el;
+                }}
+                className="block"
+              />
+
+              {/* Persistent highlight overlays (stored for last 4 opened files) */}
+              <div className="pointer-events-none absolute inset-0 z-10">
+                {pageHighlights.map((hl) =>
+                  hl.rects.map((r, rIdx) => (
+                    <button
+                      key={`${hl.id}-${rIdx}`}
+                      type="button"
+                      data-highlight-ui="true"
+                      title="Click to edit or remove highlight"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        setSelectionPopover(null);
+                        setActiveHighlightPopover({
+                          id: hl.id,
+                          x: rect.left + rect.width / 2,
+                          y: rect.top - 8,
+                        });
+                      }}
+                      style={{
+                        left: `${r.x * 100}%`,
+                        top: `${r.y * 100}%`,
+                        width: `${r.w * 100}%`,
+                        height: `${r.h * 100}%`,
+                      }}
+                      className={`pointer-events-auto absolute cursor-pointer rounded-[2px] mix-blend-multiply transition-colors ${getOverlayClass(
+                        hl.color
+                      )}`}
+                    />
+                  ))
+                )}
+              </div>
+
+              {/* Selectable PDF.js text layer */}
+              <div
+                ref={(el) => {
+                  textLayerRefs.current[idx] = el;
+                }}
+                className="textLayer absolute inset-0 z-20"
+              />
+
+              <span className="pointer-events-none absolute right-2 bottom-1.5 z-30 rounded bg-black/55 px-1.5 py-0.5 font-mono text-[10px] text-slate-200">
+                {pageNum}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Floating Highlight / Copy Popover on text selection */}
       {selectionPopover && (
         <div
+          data-highlight-ui="true"
           style={{
             left: `${selectionPopover.x}px`,
             top: `${selectionPopover.y}px`,
-            transform: "translateX(-50%)",
           }}
-          onMouseDown={(e) => e.preventDefault()}
-          className="absolute z-30 flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/95 px-2.5 py-1.5 text-xs text-slate-100 shadow-xl backdrop-blur"
+          className="fixed z-50 flex -translate-x-1/2 -translate-y-full items-center gap-1.5 rounded-lg border border-slate-700/90 bg-[#0d1322]/95 px-2 py-1.5 shadow-xl backdrop-blur-md"
         >
           {HIGHLIGHT_SWATCHES.map((swatch) => (
             <button
@@ -1380,23 +1336,24 @@ export default function PdfCanvasViewer({
               type="button"
               onClick={() => handleApplyHighlight(swatch.color)}
               title={`Highlight ${swatch.label}`}
-              className={`h-4 w-4 rounded-full ring-1 transition-transform hover:scale-115 ${swatch.dotClass}`}
+              className={`h-5 w-5 cursor-pointer rounded-full ring-1 transition-transform hover:scale-110 ${swatch.dotClass}`}
             />
           ))}
-          <span className="mx-0.5 h-3.5 w-px bg-slate-700" />
+          <div className="mx-0.5 h-4 w-px bg-slate-700" />
           <button
             type="button"
             onClick={handleCopySelection}
-            className="flex items-center gap-1 rounded-full px-2 py-0.5 font-medium text-slate-100 transition-colors hover:bg-slate-800"
+            title="Copy selected text"
+            className="flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-slate-200 hover:bg-slate-800"
           >
             {copiedFeedback ? (
               <>
                 <Check className="h-3.5 w-3.5 text-emerald-400" />
-                <span>Copied</span>
+                <span className="text-emerald-300">Copied</span>
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5 text-accent-indigo-soft" />
+                <Copy className="h-3.5 w-3.5 text-slate-300" />
                 <span>Copy</span>
               </>
             )}
@@ -1404,174 +1361,39 @@ export default function PdfCanvasViewer({
         </div>
       )}
 
-      {/* Floating Delete Popover when clicking an existing highlight */}
+      {/* Floating Popover to recolor or delete an existing highlight */}
       {activeHighlightPopover && (
         <div
+          data-highlight-ui="true"
           style={{
             left: `${activeHighlightPopover.x}px`,
             top: `${activeHighlightPopover.y}px`,
-            transform: "translateX(-50%)",
           }}
-          className="absolute z-30 flex items-center gap-1 rounded-full border border-slate-700 bg-slate-900/95 px-2.5 py-1 text-xs text-slate-100 shadow-xl backdrop-blur"
+          className="fixed z-50 flex -translate-x-1/2 -translate-y-full items-center gap-1.5 rounded-lg border border-slate-700/90 bg-[#0d1322]/95 px-2 py-1.5 shadow-xl backdrop-blur-md"
         >
+          {HIGHLIGHT_SWATCHES.map((swatch) => (
+            <button
+              key={swatch.color}
+              type="button"
+              onClick={() =>
+                handleRecolorHighlight(activeHighlightPopover.id, swatch.color)
+              }
+              title={`Switch to ${swatch.label}`}
+              className={`h-5 w-5 cursor-pointer rounded-full ring-1 transition-transform hover:scale-110 ${swatch.dotClass}`}
+            />
+          ))}
+          <div className="mx-0.5 h-4 w-px bg-slate-700" />
           <button
             type="button"
             onClick={() => handleDeleteHighlight(activeHighlightPopover.id)}
-            className="flex items-center gap-1 font-medium text-rose-300 hover:text-rose-200"
+            title="Remove highlight"
+            className="flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-rose-300 hover:bg-rose-500/20"
           >
             <Trash2 className="h-3.5 w-3.5" />
-            <span>Remove highlight</span>
+            <span>Remove</span>
           </button>
         </div>
       )}
-
-      <div
-        ref={containerRef}
-        style={{ touchAction: "pan-x pan-y" }}
-        className="h-full w-full min-w-0 max-w-full overflow-auto bg-midnight p-2 md:p-4"
-        onClick={(e) => {
-          if (e.target === e.currentTarget || e.target === contentRef.current) {
-            setActiveHighlightPopover(null);
-          }
-        }}
-        onScroll={() => {
-          setSelectionPopover(null);
-          setActiveHighlightPopover(null);
-
-          if (!containerRef.current) return;
-          const containerTop = containerRef.current.getBoundingClientRect().top;
-          let closestPage = 1;
-          let minDistance = Infinity;
-
-          pageWrapperRefs.current.forEach((wrapper, idx) => {
-            if (!wrapper) return;
-            const dist = Math.abs(
-              wrapper.getBoundingClientRect().top - containerTop - 16
-            );
-            if (dist < minDistance) {
-              minDistance = dist;
-              closestPage = idx + 1;
-            }
-          });
-          setCurrentPage(closestPage);
-        }}
-      >
-        <div
-          ref={contentRef}
-          className="mx-auto flex w-max flex-col items-center gap-3 will-change-transform md:gap-4"
-        >
-          {Array.from({ length: numPages }, (_, index) => {
-            const pageNum = index + 1;
-            const pageHighlights = highlights.filter((h) => h.page === pageNum);
-            const intrinsicRotate =
-              pageIntrinsicRotateRef.current.get(pageNum) ?? 0;
-            const totalRotation =
-              (((intrinsicRotate + rotation) % 360) + 360) % 360;
-
-            return (
-              <div
-                key={index}
-                ref={(el) => {
-                  pageWrapperRefs.current[index] = el;
-                }}
-                className="relative select-none overflow-hidden rounded bg-white shadow-lg"
-              >
-                {/* 1. Rendered PDF Page Bitmap */}
-                <canvas
-                  ref={(el) => {
-                    canvasRefs.current[index] = el;
-                  }}
-                  className="block"
-                />
-
-                {/* 2. Saved Highlights Overlay (mix-blend-multiply keeps underlying text crisp) */}
-                {pageHighlights.length > 0 && (
-                  <div className="pointer-events-none absolute inset-0 z-10 mix-blend-multiply">
-                    {pageHighlights.map((hl) =>
-                      hl.rects.map((canonicalRect, rIdx) => {
-                        const rect = fromCanonicalRect(
-                          canonicalRect,
-                          totalRotation
-                        );
-                        return (
-                          <div
-                            key={`${hl.id}-${rIdx}`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              const container = containerRef.current;
-                              if (!container) return;
-                              const containerRect =
-                                container.getBoundingClientRect();
-                              const targetRect =
-                                e.currentTarget.getBoundingClientRect();
-                              const rawX =
-                                targetRect.left -
-                                containerRect.left +
-                                targetRect.width / 2;
-                              const rawY =
-                                targetRect.top - containerRect.top - 36;
-                              setSelectionPopover(null);
-                              setActiveHighlightPopover({
-                                id: hl.id,
-                                x: Math.max(
-                                  80,
-                                  Math.min(rawX, containerRect.width - 80)
-                                ),
-                                y: Math.max(8, rawY),
-                              });
-                            }}
-                            style={{
-                              left: `${rect.x * 100}%`,
-                              top: `${rect.y * 100}%`,
-                              width: `${rect.w * 100}%`,
-                              height: `${rect.h * 100}%`,
-                            }}
-                            className={`pointer-events-auto absolute cursor-pointer rounded-[2px] transition-colors ${getOverlayClass(
-                              hl.color
-                            )}`}
-                          />
-                        );
-                      })
-                    )}
-                  </div>
-                )}
-
-                {/* 3. Transparent Selectable & Copyable PDF.js TextLayer */}
-                <div
-                  ref={(el) => {
-                    textLayerRefs.current[index] = el;
-                  }}
-                  onPointerDown={(e) => {
-                    const textLayerDiv = e.currentTarget;
-                    const target = e.target as HTMLElement | null;
-                    const isDirectTextSpan = Boolean(
-                      target &&
-                        target !== textLayerDiv &&
-                        !target.classList.contains("endOfContent") &&
-                        textLayerDiv.contains(target)
-                    );
-
-                    textLayerDiv.classList.add("selecting");
-
-                    if (!isDirectTextSpan && e.pointerType === "mouse") {
-                      e.preventDefault();
-                      window.getSelection()?.removeAllRanges();
-                      emptySpaceDragRef.current = {
-                        active: true,
-                        textLayerEl: textLayerDiv,
-                        hasAnchor: false,
-                      };
-                    } else {
-                      emptySpaceDragRef.current = null;
-                    }
-                  }}
-                  className="textLayer z-20"
-                />
-              </div>
-            );
-          })}
-        </div>
-      </div>
     </div>
   );
 }

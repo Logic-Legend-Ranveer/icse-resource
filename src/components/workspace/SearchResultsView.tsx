@@ -56,16 +56,18 @@ export default function SearchResultsView({ query, results, onSelect, isQuizSear
                 }`}
               >
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                    isFolder
-                      ? "bg-accent-indigo/10 text-accent-indigo-soft"
-                      : isBook
-                        ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-inset ring-emerald-400/25"
-                        : badge?.kind === "quiz"
-                          ? "bg-accent-violet/15 text-accent-violet-soft ring-1 ring-inset ring-accent-violet/25"
-                          : "bg-white/5 text-slate-400"
-                  }`}
-                >
+  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+    isFolder
+      ? "bg-accent-indigo/10 text-accent-indigo-soft"
+      : isBook
+        ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-inset ring-emerald-400/25"
+        : badge?.kind === "quiz"
+          ? "bg-accent-violet/15 text-accent-violet-soft ring-1 ring-inset ring-accent-violet/25"
+          : badge?.label === "MD"
+            ? "bg-cyan-500/15 text-cyan-300 ring-1 ring-inset ring-cyan-400/25"
+            : "bg-white/5 text-slate-400"
+  }`}
+>
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">

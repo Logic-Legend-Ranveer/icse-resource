@@ -1,11 +1,13 @@
 import type { FileItem, RawFileItem, RawQuizManifestEntry } from "../types";
-import { TAB_SOURCE_FOLDER_NAME } from "../data/tabs";
 
 const IMAGE_EXTENSIONS = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"];
+const MARKDOWN_EXTENSIONS = [".md", ".markdown"];
 const STRIPPABLE_EXTENSIONS = [
   ".pdf",
   ".html",
   ".htm",
+  ".md",
+  ".markdown",
   ".png",
   ".jpg",
   ".jpeg",
@@ -32,9 +34,9 @@ export function isImageFile(name: string): boolean {
   return IMAGE_EXTENSIONS.some((ext) => lower.endsWith(ext));
 }
 
-export function isHtmlFile(name: string): boolean {
-  const lower = name.trim().toLowerCase();
-  return lower.endsWith(".html") || lower.endsWith(".htm");
+export function isMarkdownFile(name: string): boolean {
+  const lower = name.toLowerCase();
+  return MARKDOWN_EXTENSIONS.some((ext) => lower.endsWith(ext));
 }
 
 export function stripFileExtension(name: string): string {
@@ -74,10 +76,18 @@ export function getFileBadge(item: FileItem, tabId?: string): FileBadge | null {
     };
   }
 
-  if (isHtmlFile(lower)) {
+  if (lower.endsWith(".html") || lower.endsWith(".htm")) {
     return {
       label: "HTML",
       className: "bg-amber-500/12 text-amber-400 ring-amber-400/25",
+      kind: "document",
+    };
+  }
+
+  if (isMarkdownFile(lower)) {
+    return {
+      label: "MD",
+      className: "bg-cyan-500/12 text-cyan-400 ring-cyan-400/25",
       kind: "document",
     };
   }
@@ -149,12 +159,10 @@ function sortChaptersNaturally(items: FileItem[]): FileItem[] {
   );
 }
 
-const BOOK_SOLUTIONS_ROOT = TAB_SOURCE_FOLDER_NAME["book-solutions"].trim().toLowerCase();
-
 /**
  * Converts the raw files.json tree into the internal FileItem shape.
- * Any folder inside "ICSE Book Solutions" whose children are all `.html`/`.htm`
- * files is normalized as a virtual `book` with naturally sorted chapters.
+ * Any leaf folder inside "Book Solutions" (containing only chapter files) or
+ * any node explicitly tagged `type: "book"` is normalized as a virtual `book`.
  */
 export function normalizeFileTree(
   raw: RawFileItem[],
@@ -162,8 +170,7 @@ export function normalizeFileTree(
   inBookSolutions = false
 ): FileItem[] {
   return raw.map((entry) => {
-    const isBookRoot =
-      entry.type === "folder" && entry.name.trim().toLowerCase() === BOOK_SOLUTIONS_ROOT;
+    const isBookRoot = entry.name.trim().toLowerCase() === "book solutions";
     const nextInBookSolutions = inBookSolutions || isBookRoot;
     const hasContainerType = entry.type === "folder" || entry.type === "book";
     const id = hasContainerType
@@ -174,14 +181,14 @@ export function normalizeFileTree(
       ? normalizeFileTree(entry.children ?? [], id, nextInBookSolutions)
       : undefined;
 
-    const hasOnlyHtmlFiles =
+    const isLeafChapterFolder =
+      entry.type === "folder" &&
+      nextInBookSolutions &&
+      !isBookRoot &&
       Boolean(normalizedChildren && normalizedChildren.length > 0) &&
-      normalizedChildren!.every((child) => child.type === "file" && isHtmlFile(child.name));
+      normalizedChildren!.every((child) => child.type === "file");
 
-    const isHtmlBookFolder =
-      entry.type === "folder" && nextInBookSolutions && !isBookRoot && hasOnlyHtmlFiles;
-
-    const isBook = entry.type === "book" || isHtmlBookFolder;
+    const isBook = entry.type === "book" || isLeafChapterFolder;
 
     return {
       id,
