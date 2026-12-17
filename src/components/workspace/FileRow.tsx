@@ -121,6 +121,12 @@ export default function FileRow({
         icon: "bg-emerald-500/15 text-emerald-300",
       };
     }
+    if (badge?.label === "MD") {
+      return {
+       border: "border-cyan-400/25 hover:border-cyan-400/55",
+       icon: "bg-cyan-500/15 text-cyan-300",
+     };
+    }
     if (badge?.kind === "quiz") {
       return {
         border: "border-violet-400/25 hover:border-violet-400/55",

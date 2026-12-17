@@ -15,15 +15,18 @@ import {
 } from "lucide-react";
 import { applySeoMetadata } from "../../App";
 import { fetchFileEmbed } from "../../lib/api";
-import { isImageFile, stripFileExtension } from "../../lib/fileTree";
+import { isImageFile, isMarkdownFile, stripFileExtension } from "../../lib/fileTree";
 import { getSavedBookChapterId, saveBookChapterId } from "../../lib/recentHistory";
 import { triggerSecureDownload } from "../../lib/secureDownload";
 import { useUI } from "../../context/UIContext";
 import PdfCanvasViewer, { type PdfControlState } from "./PdfCanvasViewer";
 import HtmlNotesViewer, { type HtmlViewerStatus } from "./HtmlNotesViewer";
+import MarkdownNotesViewer, {
+  type MarkdownViewerStatus,
+} from "./MarkdownNotesViewer";
 
 const PDF_STREAM_BASE = "/api/pdf";
-const SITE_ORIGIN = "https://icse-resource.pages.dev";
+const SITE_ORIGIN = "[https://icse-resource.pages.dev](https://icse-resource.pages.dev)";
 
 type Status = "loading" | "ready" | "error";
 
@@ -59,6 +62,8 @@ export default function ViewerModal() {
   const [errorMessage, setErrorMessage] = useState("");
   const [pdfControls, setPdfControls] = useState<PdfControlState | null>(null);
   const [htmlStatus, setHtmlStatus] = useState<HtmlViewerStatus>("loading");
+  const [markdownStatus, setMarkdownStatus] =
+    useState<MarkdownViewerStatus>("loading");
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
 
@@ -174,7 +179,7 @@ export default function ViewerModal() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [viewerId, isMobileChaptersOpen, closeModal]);
 
-  // Load non-HTML/non-PDF assets (images / Drive embeds) only when the active file identity changes
+  // Load non-HTML/non-Markdown/non-PDF assets (images / Drive embeds) only when the active file identity changes
   useEffect(() => {
     if (!viewerId) return;
 
@@ -189,11 +194,14 @@ export default function ViewerModal() {
     let cancelled = false;
     const lower = activeFileName.toLowerCase();
     const isHtmlFile = lower.endsWith(".html") || lower.endsWith(".htm");
+    const isMdFile = isMarkdownFile(activeFileName);
     const isPdfFile = lower.endsWith(".pdf");
 
     setImageUrl(null);
     setErrorMessage("");
     setPdfControls(null);
+    setHtmlStatus("loading");
+    setMarkdownStatus("loading");
 
     if (!activeDriveId) {
       setErrorMessage("This file has no linked Drive document yet.");
@@ -201,7 +209,7 @@ export default function ViewerModal() {
       return;
     }
 
-    if (isHtmlFile || isPdfFile) {
+    if (isHtmlFile || isMdFile || isPdfFile) {
       setStatus("ready");
       return;
     }
@@ -239,6 +247,7 @@ export default function ViewerModal() {
   const lowerName = activeName.toLowerCase();
 
   const isHtml = lowerName.endsWith(".html") || lowerName.endsWith(".htm");
+  const isMarkdown = isMarkdownFile(activeName);
   const isPdf = lowerName.endsWith(".pdf");
   const isImage = isImageFile(activeName);
 
@@ -247,16 +256,19 @@ export default function ViewerModal() {
     : "#";
 
   const driveViewUrl = driveId
-    ? `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/view`
+    ? `[https://drive.google.com/file/d/$](https://drive.google.com/file/d/$){encodeURIComponent(driveId)}/view`
     : "#";
 
   const htmlDownloadHref =
     isHtml && driveId
-      ? `https://icse-file-proxy2.bybro.workers.dev/file?id=${encodeURIComponent(driveId)}&download=true`
+      ? `[https://icse-file-proxy2.bybro.workers.dev/file?id=$](https://icse-file-proxy2.bybro.workers.dev/file?id=$){encodeURIComponent(driveId)}&download=true`
       : "#";
 
   const actionsDisabled =
-    !driveId || status !== "ready" || (isHtml && htmlStatus !== "ready");
+    !driveId ||
+    status !== "ready" ||
+    (isHtml && htmlStatus !== "ready") ||
+    (isMarkdown && markdownStatus !== "ready");
 
   const downloadDisabled = actionsDisabled || isDownloading;
 
@@ -325,7 +337,7 @@ export default function ViewerModal() {
           <div className="flex min-w-0 flex-1 items-center gap-2">
             {isBook && (
               <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-300 ring-1 ring-inset ring-emerald-400/30">
-                <BookOpen className="h-3 w-3" />
+                <BookOpen className="h-3 w-3"/>
                 <span>
                   CH {activeChapterIndex + 1}/{chapters.length}
                 </span>
@@ -345,7 +357,7 @@ export default function ViewerModal() {
             title="Close (Esc)"
             className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-[#0e1424] hover:text-slate-100"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4"/>
           </button>
         </header>
 
@@ -356,7 +368,7 @@ export default function ViewerModal() {
             <aside className="absolute inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[#131826] bg-[#070a12] md:flex">
               <div className="flex shrink-0 items-center justify-between border-b border-[#131826] px-3 py-2.5">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
-                  <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
+                  <BookOpen className="h-3.5 w-3.5 text-emerald-400"/>
                   <span>Chapters ({chapters.length})</span>
                 </div>
 
@@ -368,7 +380,7 @@ export default function ViewerModal() {
                     title="Previous chapter"
                     className="rounded p-1 text-slate-400 transition-colors hover:bg-[#0e1424] hover:text-slate-100 disabled:opacity-35"
                   >
-                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <ChevronLeft className="h-3.5 w-3.5"/>
                   </button>
                   <button
                     type="button"
@@ -379,7 +391,7 @@ export default function ViewerModal() {
                     title="Next chapter"
                     className="rounded p-1 text-slate-400 transition-colors hover:bg-[#0e1424] hover:text-slate-100 disabled:opacity-35"
                   >
-                    <ChevronRight className="h-3.5 w-3.5" />
+                    <ChevronRight className="h-3.5 w-3.5"/>
                   </button>
                 </div>
               </div>
@@ -438,14 +450,14 @@ export default function ViewerModal() {
           >
             {status === "loading" && (
               <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-400">
-                <Loader2 className="h-6 w-6 animate-spin text-accent-indigo-soft" />
+                <Loader2 className="h-6 w-6 animate-spin text-accent-indigo-soft"/>
                 <p className="text-sm">Loading preview…</p>
               </div>
             )}
 
             {status === "error" && (
               <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-slate-400">
-                <AlertTriangle className="h-6 w-6 text-danger" />
+                <AlertTriangle className="h-6 w-6 text-danger"/>
                 <p className="text-sm">{errorMessage}</p>
               </div>
             )}
@@ -458,6 +470,13 @@ export default function ViewerModal() {
                     driveId={driveId}
                     fileName={activeFile.name}
                     onStatusChange={setHtmlStatus}
+                  />
+                ) : isMarkdown && driveId ? (
+                  <MarkdownNotesViewer
+                    key={`${activeFile.id}-${driveId}`}
+                    driveId={driveId}
+                    fileName={activeFile.name}
+                    onStatusChange={setMarkdownStatus}
                   />
                 ) : isImage && imageUrl ? (
                   <div className="flex h-full items-center justify-center overflow-auto p-4">
@@ -477,7 +496,7 @@ export default function ViewerModal() {
                 ) : (
                   <iframe
                     key={`${activeFile.id}-${driveId}`}
-                    src={`https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`}
+                    src={`[https://drive.google.com/file/d/$](https://drive.google.com/file/d/$){encodeURIComponent(driveId)}/preview`}
                     title={activeFile.name}
                     className="h-full w-full border-0 bg-[#05070d]"
                   />
@@ -489,7 +508,7 @@ export default function ViewerModal() {
             {downloadError && (
               <div className="absolute inset-x-0 top-3 z-30 flex justify-center px-3 md:pr-32">
                 <div className="flex max-w-md items-center gap-2 rounded-lg border border-red-500/40 bg-[#140a10]/95 px-3 py-2 text-xs text-red-200 shadow-lg backdrop-blur-md">
-                  <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-red-400" />
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-red-400"/>
                   <span className="flex-1">{downloadError}</span>
                   <button
                     type="button"
@@ -497,7 +516,7 @@ export default function ViewerModal() {
                     aria-label="Dismiss download error"
                     className="rounded p-0.5 text-red-300/80 hover:text-white"
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <X className="h-3.5 w-3.5"/>
                   </button>
                 </div>
               </div>
@@ -514,7 +533,7 @@ export default function ViewerModal() {
                   <span className="truncate">
                     Next: {stripFileExtension(nextChapter.name)}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft"/>
                 </button>
               </div>
             )}
@@ -533,9 +552,9 @@ export default function ViewerModal() {
               }`}
             >
               {isDownloading ? (
-                <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
+                <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin"/>
               ) : (
-                <Download className="h-3.5 w-3.5 shrink-0" />
+                <Download className="h-3.5 w-3.5 shrink-0"/>
               )}
               <span>{isDownloading ? "Preparing…" : "Download"}</span>
             </a>
@@ -552,7 +571,7 @@ export default function ViewerModal() {
                 actionsDisabled ? "pointer-events-none opacity-40" : ""
               }`}
             >
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+              <ExternalLink className="h-3.5 w-3.5 shrink-0"/>
               <span>Drive</span>
             </a>
 
@@ -566,7 +585,7 @@ export default function ViewerModal() {
                   title={`Rotate 90° (Currently ${pdfControls.rotation}°)`}
                   className="flex items-center justify-center gap-1.5 rounded-lg border border-[#161d30] bg-[#090d18] px-2.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-accent-indigo/45 hover:bg-[#0e1424]"
                 >
-                  <RotateCw className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft" />
+                  <RotateCw className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft"/>
                   <span>Rotate</span>
                 </button>
 
@@ -578,7 +597,7 @@ export default function ViewerModal() {
                     title="Zoom out"
                     className="rounded p-1 transition-colors hover:bg-[#0e1424] disabled:opacity-40"
                   >
-                    <ZoomOut className="h-3.5 w-3.5" />
+                    <ZoomOut className="h-3.5 w-3.5"/>
                   </button>
                   <span className="text-[11px] font-semibold tabular-nums">
                     {Math.round(pdfControls.scale * 100)}%
@@ -590,7 +609,7 @@ export default function ViewerModal() {
                     title="Zoom in"
                     className="rounded p-1 transition-colors hover:bg-[#0e1424] disabled:opacity-40"
                   >
-                    <ZoomIn className="h-3.5 w-3.5" />
+                    <ZoomIn className="h-3.5 w-3.5"/>
                   </button>
                 </div>
 
@@ -602,7 +621,7 @@ export default function ViewerModal() {
                     title="Previous page"
                     className="rounded p-1 transition-colors hover:bg-[#0e1424] disabled:opacity-40"
                   >
-                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <ChevronLeft className="h-3.5 w-3.5"/>
                   </button>
                   <span className="text-[11px] font-semibold tabular-nums">
                     {pdfControls.currentPage}/{pdfControls.numPages}
@@ -614,7 +633,7 @@ export default function ViewerModal() {
                     title="Next page"
                     className="rounded p-1 transition-colors hover:bg-[#0e1424] disabled:opacity-40"
                   >
-                    <ChevronRight className="h-3.5 w-3.5" />
+                    <ChevronRight className="h-3.5 w-3.5"/>
                   </button>
                 </div>
               </>
@@ -636,7 +655,7 @@ export default function ViewerModal() {
                       : "border-[#161d30] bg-[#090d18] text-slate-200 active:bg-[#0e1424]"
                   }`}
                 >
-                  <BookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                  <BookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-400"/>
                   <span>Chapters</span>
                 </button>
               )}
@@ -651,7 +670,7 @@ export default function ViewerModal() {
                       className="p-1 disabled:opacity-40"
                       aria-label="Previous page"
                     >
-                      <ChevronLeft className="h-3.5 w-3.5" />
+                      <ChevronLeft className="h-3.5 w-3.5"/>
                     </button>
                     <span className="px-0.5 font-medium tabular-nums">
                       {pdfControls.currentPage}/{pdfControls.numPages}
@@ -663,7 +682,7 @@ export default function ViewerModal() {
                       className="p-1 disabled:opacity-40"
                       aria-label="Next page"
                     >
-                      <ChevronRight className="h-3.5 w-3.5" />
+                      <ChevronRight className="h-3.5 w-3.5"/>
                     </button>
                   </div>
 
@@ -674,7 +693,7 @@ export default function ViewerModal() {
                     aria-label="Rotate"
                     className="flex items-center gap-1 rounded-lg border border-[#161d30] bg-[#090d18] px-1.5 py-1.5 text-xs font-medium text-slate-200 active:bg-[#0e1424] sm:px-2"
                   >
-                    <RotateCw className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft" />
+                    <RotateCw className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft"/>
                     {!isBook && <span>Rotate</span>}
                   </button>
                 </>
@@ -696,7 +715,7 @@ export default function ViewerModal() {
                   actionsDisabled ? "pointer-events-none opacity-40" : ""
                 }`}
               >
-                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-accent-indigo-soft"/>
                 <span className="whitespace-nowrap">Google Drive</span>
               </a>
 
@@ -713,9 +732,9 @@ export default function ViewerModal() {
                 }`}
               >
                 {isDownloading ? (
-                  <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
+                  <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin"/>
                 ) : (
-                  <Download className="h-3.5 w-3.5 shrink-0" />
+                  <Download className="h-3.5 w-3.5 shrink-0"/>
                 )}
                 <span className="whitespace-nowrap">
                   {isDownloading ? "Preparing…" : "Download"}
@@ -749,7 +768,7 @@ export default function ViewerModal() {
               >
                 <div className="flex shrink-0 items-center justify-between border-b border-[#131826] px-3.5 py-2.5">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-100">
-                    <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
+                    <BookOpen className="h-3.5 w-3.5 text-emerald-400"/>
                     <span>
                       Chapters ({activeChapterIndex + 1}/{chapters.length})
                     </span>
@@ -761,7 +780,7 @@ export default function ViewerModal() {
                     aria-label="Close chapters drawer"
                     className="rounded-lg p-1 text-slate-400 hover:bg-[#0e1424] hover:text-slate-100"
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-4 w-4"/>
                   </button>
                 </div>
 
