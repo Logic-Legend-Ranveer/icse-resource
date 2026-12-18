@@ -3,13 +3,13 @@
     "name": "Study Assets",
     "type": "folder",
     "fileId": "",
-    "size": 6564021792,
+    "size": 6563985380,
     "children": [
       {
         "name": "Biology",
         "type": "folder",
         "fileId": "",
-        "size": 702263834,
+        "size": 702227422,
         "children": [
           {
             "name": "Biology solved CFQ",
@@ -305,7 +305,7 @@
             "name": "Notes and Mind maps",
             "type": "folder",
             "fileId": "",
-            "size": 109282146,
+            "size": 109245734,
             "children": [
               {
                 "name": "Biology - Important Diagrams.pdf",
@@ -362,13 +362,6 @@
                 "fileId": "1SMekNOGnJvO3jwnsabauZQqb3fCf9Q3f",
                 "size": 6719077,
                 "addedAt": "2026-12-01"
-              },
-              {
-                "name": "ICSE Biology Exam Analysis (2023–2027) & 2027 Main Prediction.md",
-                "type": "file",
-                "fileId": "1TZOTYRnddGEsxB1yci8ffIE_A0yx9cyZ",
-                "size": 36412,
-                "addedAt": "2026-12-17"
               },
               {
                 "name": "ICSE Biology Most Important Diagrams.pdf",
