@@ -38,6 +38,13 @@ export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
 
+  // Redirect old/alternate *.pages.dev subdomains to the primary domain
+  const LEGACY_HOSTS = ["icse-resources1.pages.dev", "icseresources.pages.dev"];
+  if (LEGACY_HOSTS.includes(url.hostname)) {
+    const targetUrl = `https://icse-resource.pages.dev${url.pathname}${url.search}`;
+    return Response.redirect(targetUrl, 301);
+  }
+
   // Only intercept root requests containing ?file=
   if (url.pathname !== "/" || !url.searchParams.has("file")) {
     return next();
