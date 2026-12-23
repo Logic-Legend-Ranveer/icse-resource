@@ -218,7 +218,7 @@ export default function PdfCanvasViewer({
     height: 842,
   });
 
-  // Tracks which pages currently have live pixels in RAM/GPU and when they were last in the ±5 window
+  // Tracks which pages currently have live pixels in RAM/GPU and when they were last in the ±10 window
   const renderedMetaRef = useRef<PageMetaMap>(new Map());
   const inFlightPagesRef = useRef<Set<number>>(new Set());
   const activeRenderTasksRef = useRef<RenderTaskMap>(new Map());
@@ -519,12 +519,29 @@ export default function PdfCanvasViewer({
     setScale(Number(fitScale.toFixed(3)));
   }, [pdfDoc, containerWidth, rotation, userZoomed]);
 
-  // 4. Restore scroll anchor right after zoom scale updates DOM dimensions
+  // 4. Synchronously sync text layer dimensions & scale CSS vars, and restore scroll anchor on zoom
   useLayoutEffect(() => {
+    if (!pdfDoc || scale === null) return;
+
+    const isSwapped = rotation % 180 !== 0;
+    for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+      const textLayerDiv = textLayerRefs.current[pageNum - 1];
+      if (!textLayerDiv) continue;
+
+      const base = getPageBaseSize(pageNum);
+      const w = Math.floor((isSwapped ? base.height : base.width) * scale);
+      const h = Math.floor((isSwapped ? base.width : base.height) * scale);
+
+      textLayerDiv.style.width = `${w}px`;
+      textLayerDiv.style.height = `${h}px`;
+      textLayerDiv.style.setProperty("--scale-factor", String(scale));
+      textLayerDiv.style.setProperty("--total-scale-factor", String(scale));
+    }
+
     const anchor = pendingAnchorRef.current;
     const container = containerRef.current;
     const content = contentRef.current;
-    if (!anchor || !container || !content || scale === null) return;
+    if (!anchor || !container || !content) return;
 
     const ratio = scale / anchor.prevScale;
     const nextScrollLeft =
@@ -539,7 +556,7 @@ export default function PdfCanvasViewer({
     });
 
     pendingAnchorRef.current = null;
-  }, [scale]);
+  }, [pdfDoc, scale, rotation]);
 
   // 5A. Cancel in-flight renders when scale/rotation changes so active window re-renders cleanly
   useEffect(() => {
@@ -550,7 +567,7 @@ export default function PdfCanvasViewer({
     inFlightPagesRef.current.clear();
   }, [pdfDoc, scale, rotation]);
 
-  // 5B. Windowed Rendering: strictly render ONLY [currentPage - 5 .. currentPage + 5]
+  // 5B. Windowed Rendering: strictly render ONLY [currentPage - 10 .. currentPage + 10]
   useEffect(() => {
     if (!pdfDoc || scale === null) return;
     let cancelled = false;
@@ -591,7 +608,7 @@ export default function PdfCanvasViewer({
         }
 
         const intrinsicRotate = ((page.rotate % 360) + 360) % 360;
-        const effectiveRotate = (intrinsicRotate + rotation) % 360;
+        const effectiveRotate = (((intrinsicRotate + rotation) % 360) + 360) % 360;
 
         if (!pageSizesRef.current.has(pageNum)) {
           const baseVp = page.getViewport({
@@ -612,20 +629,23 @@ export default function PdfCanvasViewer({
           return;
         }
 
-        const viewport = page.getViewport({
+        // 1x CSS viewport — MUST match wrapper size, canvas CSS size & TextLayer
+        const cssViewport = page.getViewport({
           scale,
           rotation: effectiveRotate,
         });
 
         const rawDpr = window.devicePixelRatio || 1;
-        const totalCssPixels = viewport.width * viewport.height;
+        const totalCssPixels = cssViewport.width * cssViewport.height;
         const maxSafeDpr = Math.sqrt(
           MAX_CANVAS_AREA / Math.max(1, totalCssPixels)
         );
         const outputScale = Math.max(1, Math.min(rawDpr, maxSafeDpr, 2.5));
 
-        const targetW = Math.floor(viewport.width * outputScale);
-        const targetH = Math.floor(viewport.height * outputScale);
+        const targetW = Math.floor(cssViewport.width * outputScale);
+        const targetH = Math.floor(cssViewport.height * outputScale);
+        const cssW = Math.floor(cssViewport.width);
+        const cssH = Math.floor(cssViewport.height);
 
         const offscreen = document.createElement("canvas");
         offscreen.width = targetW;
@@ -647,7 +667,7 @@ export default function PdfCanvasViewer({
         const renderTask = page.render({
           canvasContext: offCtx,
           canvas: offscreen,
-          viewport,
+          viewport: cssViewport,
           transform,
         });
         activeRenderTasksRef.current.set(pageNum, renderTask);
@@ -664,8 +684,8 @@ export default function PdfCanvasViewer({
 
         canvas.width = targetW;
         canvas.height = targetH;
-        canvas.style.width = `${Math.floor(viewport.width)}px`;
-        canvas.style.height = `${Math.floor(viewport.height)}px`;
+        canvas.style.width = `${cssW}px`;
+        canvas.style.height = `${cssH}px`;
 
         const visibleCtx = canvas.getContext("2d", { alpha: false });
         if (visibleCtx) {
@@ -678,16 +698,17 @@ export default function PdfCanvasViewer({
         if (textLayerDiv && !cancelled) {
           activeTextLayersRef.current.get(pageNum)?.cancel();
           textLayerDiv.innerHTML = "";
-          textLayerDiv.style.width = `${Math.floor(viewport.width)}px`;
-          textLayerDiv.style.height = `${Math.floor(viewport.height)}px`;
+          textLayerDiv.style.width = `${cssW}px`;
+          textLayerDiv.style.height = `${cssH}px`;
           textLayerDiv.style.setProperty("--scale-factor", String(scale));
+          textLayerDiv.style.setProperty("--total-scale-factor", String(scale));
 
           const textContent = await page.getTextContent();
           if (!cancelled) {
             const textLayer = new pdfjsLib.TextLayer({
               textContentSource: textContent,
               container: textLayerDiv,
-              viewport,
+              viewport: cssViewport,
             });
             activeTextLayersRef.current.set(pageNum, textLayer);
             await textLayer.render();
@@ -725,7 +746,7 @@ export default function PdfCanvasViewer({
     };
   }, [pdfDoc, currentPage, scale, rotation]);
 
-  // 5C. 2-Minute RAM & GPU Eviction Sweep for pages outside [currentPage - 5 .. currentPage + 5]
+  // 5C. 2-Minute RAM & GPU Eviction Sweep for pages outside [currentPage - 10 .. currentPage + 10]
   useEffect(() => {
     if (!pdfDoc) return;
 
@@ -1234,6 +1255,19 @@ export default function PdfCanvasViewer({
       ref={containerRef}
       className="relative h-full w-full overflow-auto bg-[#0b0f19] select-text"
     >
+      <style>{`
+        .textLayer {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          user-select: text;
+          -webkit-user-select: text;
+        }
+        .textLayer ::selection {
+          background: rgba(99, 102, 241, 0.32);
+        }
+      `}</style>
+
       <div
         ref={contentRef}
         className="mx-auto flex w-fit min-w-full flex-col items-center gap-3 px-2 py-3 sm:gap-4 sm:px-4 sm:py-4"
@@ -1309,7 +1343,7 @@ export default function PdfCanvasViewer({
                 ref={(el) => {
                   textLayerRefs.current[idx] = el;
                 }}
-                className="textLayer absolute inset-0 z-20"
+                className="textLayer z-20"
               />
 
               <span className="pointer-events-none absolute right-2 bottom-1.5 z-30 rounded bg-black/55 px-1.5 py-0.5 font-mono text-[10px] text-slate-200">
