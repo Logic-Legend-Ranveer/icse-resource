@@ -3,7 +3,7 @@
     "name": "Study Assets",
     "type": "folder",
     "fileId": "",
-    "size": 6563985380,
+    "size": 6569497354,
     "children": [
       {
         "name": "Biology",
@@ -4704,7 +4704,7 @@
         "name": "Mathematics",
         "type": "folder",
         "fileId": "",
-        "size": 591532516,
+        "size": 597044490,
         "children": [
           {
             "name": "Chapterwise PYQs",
@@ -5021,8 +5021,15 @@
             "name": "Notes",
             "type": "folder",
             "fileId": "",
-            "size": 55218435,
+            "size": 60730409,
             "children": [
+              {
+                "name": "Math Formula Sheet.pdf",
+                "type": "file",
+                "fileId": "1jgVSZl4uWoH-HHpeHBTIVm_i1Tbh4pLj",
+                "size": 4811543,
+                "addedAt": "2026-12-24"
+              },
               {
                 "name": "Maths - Revision Notes.pdf",
                 "type": "file",
@@ -5043,6 +5050,13 @@
                 "fileId": "1T4C_73sQUdOLIGLJNK9mNtE4GpfNuJbd",
                 "size": 348458,
                 "addedAt": "2026-09-23"
+              },
+              {
+                "name": "Maths_Formula_Sheet .pdf",
+                "type": "file",
+                "fileId": "1w46JnQjZMceGo_xUJ8CKg-8kofoK9ZHy",
+                "size": 700431,
+                "addedAt": "2026-12-24"
               }
             ]
           },
