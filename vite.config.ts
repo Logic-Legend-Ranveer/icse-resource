@@ -11,4 +11,12 @@ export default defineConfig({
       "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
+  server: {
+    proxy: {
+      "/api/pdf": {
+        target: "https://icse-resource.pages.dev",
+        changeOrigin: true,
+      },
+    },
+  },
 })
