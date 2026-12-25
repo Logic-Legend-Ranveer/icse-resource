@@ -26,7 +26,7 @@ import MarkdownNotesViewer, {
 } from "./MarkdownNotesViewer";
 
 const PDF_STREAM_BASE = "/api/pdf";
-const SITE_ORIGIN = "[https://icse-resource.pages.dev](https://icse-resource.pages.dev)";
+const SITE_ORIGIN = "https://icse-resource.pages.dev";
 
 type Status = "loading" | "ready" | "error";
 
@@ -256,13 +256,13 @@ export default function ViewerModal() {
     : "#";
 
   const driveViewUrl = driveId
-    ? `[https://drive.google.com/file/d/$](https://drive.google.com/file/d/$){encodeURIComponent(driveId)}/view`
-    : "#";
+  ? `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/view`
+  : "#";
 
   const htmlDownloadHref =
-    isHtml && driveId
-      ? `[https://icse-file-proxy2.bybro.workers.dev/file?id=$](https://icse-file-proxy2.bybro.workers.dev/file?id=$){encodeURIComponent(driveId)}&download=true`
-      : "#";
+  isHtml && driveId
+    ? `https://icse-file-proxy2.bybro.workers.dev/file?id=${encodeURIComponent(driveId)}&download=true`
+    : "#";
 
   const actionsDisabled =
     !driveId ||
@@ -496,7 +496,7 @@ export default function ViewerModal() {
                 ) : (
                   <iframe
                     key={`${activeFile.id}-${driveId}`}
-                    src={`[https://drive.google.com/file/d/$](https://drive.google.com/file/d/$){encodeURIComponent(driveId)}/preview`}
+                    src={`https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`}
                     title={activeFile.name}
                     className="h-full w-full border-0 bg-[#05070d]"
                   />
