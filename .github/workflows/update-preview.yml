@@ -6,8 +6,6 @@ on:
       - main
     paths:
       - 'src/**'
-      - 'index.html'
-      - 'public/socials.txt'
       - '.github/workflows/update-preview.yml'
   workflow_dispatch:
 
